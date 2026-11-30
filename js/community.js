@@ -66,6 +66,22 @@ async function ensureFreshSession() {
 }
 
 let authMode = 'signin';
+let oauthProvidersPromise = null;
+
+function detectOAuthProviders() {
+  const { enabled } = getCfg();
+  if (!enabled) return Promise.resolve({ github: false, google: false });
+  if (!oauthProvidersPromise) {
+    oauthProvidersPromise = sbFetch('/auth/v1/settings')
+      .then(r => (r.ok ? r.json() : {}))
+      .then(d => ({
+        github: !!(d?.external?.github),
+        google: !!(d?.external?.google)
+      }))
+      .catch(() => ({ github: false, google: false }));
+  }
+  return oauthProvidersPromise;
+}
 
 function setNotice(msg, kind = '') {
   const notice = document.getElementById('authNotice');
@@ -136,9 +152,17 @@ export function syncAuthUI() {
     } else {
       titleEl.textContent = 'Sign in to Land of Myths';
       subEl.textContent = 'Join discussions across chapters and lore entries.';
-      tabs.hidden = false; form.hidden = false; oauth.hidden = !enabled; prof.hidden = true;
+      tabs.hidden = false; form.hidden = false; oauth.hidden = true; prof.hidden = true;
       if (!enabled) {
         setNotice('Reader accounts connect through Supabase. Add your Project URL and public anonKey in config.js (see SUPABASE_SETUP.md) to activate sign-in.');
+      } else {
+        detectOAuthProviders().then(ext => {
+          const gh = oauth.querySelector('[data-oauth="github"]');
+          const gg = oauth.querySelector('[data-oauth="google"]');
+          if (gh) gh.hidden = !ext.github;
+          if (gg) gg.hidden = !ext.google;
+          oauth.hidden = !(ext.github || ext.google);
+        });
       }
     }
   }

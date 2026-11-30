@@ -2,8 +2,8 @@
 // SECURITY: Never place a Supabase service_role key here. Only the Project URL
 // and public anon/publishable key belong in client-side code with RLS enabled.
 window.SITE_AUTH = window.SITE_AUTH || {
-  url: "",
-  anonKey: ""
+  url: "https://sugjmqnjvadvjyroqtda.supabase.co",
+  anonKey: "sb_publishable_XtB3Nqwhfu3pxdsE7T_cXg_FT0IUuC2"
 };
 
 window.SITE_CONFIG = {
