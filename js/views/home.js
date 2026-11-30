@@ -3,6 +3,7 @@
 import { getLibrary, getMostRecentRead, getBookmarks } from '../state.js';
 import { esc } from '../components.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
+import { newsletterHtml, mountNewsletter } from '../community.js';
 
 export async function renderHome() {
   const lib = await getLibrary();
@@ -155,9 +156,12 @@ export async function renderHome() {
           <span class="count">Relative manuscript mass across the four books</span>
         </div>
         <div class="panel desk-panel">${deskHtml}</div>
+        ${newsletterHtml('all', 'Follow the Library Dispatch')}
       </div>
     </section>
   `;
+
+  mountNewsletter();
 
   // Subtle interactive world-shift on card hover + 3D sigil tilt
   const sigil = document.getElementById('heroSigil');

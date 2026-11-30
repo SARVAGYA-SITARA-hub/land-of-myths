@@ -13,7 +13,41 @@
 
 ## 2. Run the SQL Schema
 
-Run the SQL schema from `My-Workspace-Novels-/Website/SUPABASE_SETUP.md` (tables: `public.profiles`, `public.comments`, `public.comment_likes`, plus RLS policies and `handle_new_user` / `sync_comment_likes_count` triggers).
+Run the SQL schema from `My-Workspace-Novels-/Website/SUPABASE_SETUP.md` (tables: `public.profiles`, `public.comments`, `public.comment_likes`, `public.newsletter_subscribers`, plus RLS policies and triggers).
+
+To enable the **Newsletter** form directly from the site, also run:
+
+```sql
+create table if not exists public.newsletter_subscribers (
+  id uuid primary key default gen_random_uuid(),
+  email text not null check (char_length(trim(email)) between 5 and 254),
+  book_scope text not null default 'all' check (book_scope in ('all', 'chronicles', 'atth', 'killerpetals', 'alettertogod')),
+  user_id uuid references auth.users(id) on delete set null,
+  status text not null default 'active' check (status in ('active', 'unsubscribed')),
+  created_at timestamptz not null default now(),
+  unique (email, book_scope)
+);
+
+alter table public.newsletter_subscribers enable row level security;
+
+create policy "Anyone can subscribe to newsletter"
+  on public.newsletter_subscribers for insert
+  to anon, authenticated
+  with check (email ~* '^[^@\s]+@[^@\s]+\.[^@\s]+$');
+
+create policy "Subscribers can view their own subscription"
+  on public.newsletter_subscribers for select
+  to authenticated
+  using (auth.uid() = user_id);
+
+create policy "Authors can view all newsletter subscribers"
+  on public.newsletter_subscribers for select
+  to authenticated
+  using (exists (
+    select 1 from public.profiles p
+    where p.id = auth.uid() and p.role in ('author', 'moderator')
+  ));
+```
 
 ## 3. Configure Auth Redirect URLs
 

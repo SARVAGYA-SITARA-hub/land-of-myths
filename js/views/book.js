@@ -3,6 +3,7 @@
 import { getLibrary, getBookPositions, getBookmarks } from '../state.js';
 import { esc } from '../components.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
+import { newsletterHtml, mountNewsletter } from '../community.js';
 
 export async function renderBook(bookKey) {
   const lib = await getLibrary();
@@ -120,7 +121,14 @@ export async function renderBook(bookKey) {
     </section>
 
     ${castHtml}
+    <section class="sec" style="padding-top:10px">
+      <div class="wrap">
+        ${newsletterHtml(book.key, `Follow ${book.short}`)}
+      </div>
+    </section>
   `;
+
+  mountNewsletter();
 
   if (!book.chapters.length) return;
 

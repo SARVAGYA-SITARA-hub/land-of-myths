@@ -589,3 +589,94 @@ export function mountComments() {
 
   load();
 }
+
+// ==========================================================================
+// Newsletter Subscription Block (Supabase REST)
+// ==========================================================================
+export function newsletterHtml(bookScope = 'all', title = 'Follow the Library Dispatch') {
+  const feedHref = bookScope === 'all' ? 'feed.xml' : `${bookScope}/feed.xml`;
+  return `
+    <section class="panel nl-card" data-nl-scope="${esc(bookScope)}" aria-label="Newsletter and RSS">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px">Dispatches &amp; Releases</div>
+        <h3>${esc(title)}</h3>
+        <p>Get notified when new chapters publish—or follow directly via <a href="${esc(feedHref)}" target="_blank" rel="noopener">Atom / RSS</a> or <a href="https://discord.gg/XD4VFunFCz" target="_blank" rel="noopener noreferrer">Nakshatra Discord</a>.</p>
+      </div>
+      <form class="nl-form" id="nlForm">
+        <input type="email" id="nlEmail" required placeholder="reader@example.com" autocomplete="email" aria-label="Email address for newsletter">
+        <button type="submit" class="btn primary" id="nlSubmit">Subscribe</button>
+        <div class="nl-msg" id="nlMsg" role="status"></div>
+      </form>
+    </section>
+  `;
+}
+
+export function mountNewsletter() {
+  const card = document.querySelector('[data-nl-scope]');
+  const form = document.getElementById('nlForm');
+  const emailIn = document.getElementById('nlEmail');
+  const btn = document.getElementById('nlSubmit');
+  const msgEl = document.getElementById('nlMsg');
+  if (!card || !form || !emailIn || !btn || !msgEl) return;
+
+  const scope = card.getAttribute('data-nl-scope') || 'all';
+  const { enabled } = getCfg();
+  const sess = loadSession();
+  if (sess?.user?.email && !emailIn.value) emailIn.value = sess.user.email;
+
+  if (!enabled) {
+    msgEl.textContent = 'Newsletter activates once Supabase url & anonKey are set in config.js (RSS & Discord work immediately).';
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!getCfg().enabled) {
+      msgEl.className = 'nl-msg err';
+      msgEl.textContent = 'Connect Supabase in config.js first (see SUPABASE_SETUP.md).';
+      return;
+    }
+    const email = emailIn.value.trim().toLowerCase();
+    if (!email) return;
+    btn.disabled = true;
+    msgEl.className = 'nl-msg';
+    msgEl.textContent = 'Subscribing…';
+
+    try {
+      const s = await ensureFreshSession();
+      const headers = { Prefer: 'return=minimal' };
+      if (s?.access_token) headers.Authorization = `Bearer ${s.access_token}`;
+      const r = await sbFetch('/rest/v1/newsletter_subscribers', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          email,
+          book_scope: scope,
+          user_id: s?.user?.id || null
+        })
+      });
+      if (r.status === 409) {
+        msgEl.className = 'nl-msg ok';
+        msgEl.textContent = 'You are already subscribed for updates.';
+        return;
+      }
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}));
+        if (d?.code === '23505') {
+          msgEl.className = 'nl-msg ok';
+          msgEl.textContent = 'You are already subscribed for updates.';
+          return;
+        }
+        throw new Error(d?.message || 'Subscription failed.');
+      }
+      emailIn.value = '';
+      msgEl.className = 'nl-msg ok';
+      msgEl.textContent = 'Subscribed! You will hear when new chapters arrive.';
+      toast('Subscribed to Land of Myths newsletter');
+    } catch (err) {
+      msgEl.className = 'nl-msg err';
+      msgEl.textContent = err.message || 'Could not subscribe right now.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}

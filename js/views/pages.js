@@ -3,6 +3,7 @@
 import { getLibrary } from '../state.js';
 import { esc } from '../components.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
+import { newsletterHtml, mountNewsletter } from '../community.js';
 
 const MOODS = [
   {
@@ -149,8 +150,10 @@ export async function renderAbout() {
           <p style="font-size:.86rem;color:var(--dim);margin:0">There is nothing to buy. Use the <a href="feed.xml" target="_blank" rel="noopener">Atom feed</a> in any RSS reader, or join <a href="${esc(lib.site.discordUrl)}" target="_blank" rel="noopener noreferrer">Discord</a> to discuss theories.</p>
         </aside>
       </div>
+      ${newsletterHtml('all', 'Subscribe to New Chapter Dispatches')}
     </div>
   `;
+  mountNewsletter();
 }
 
 export async function renderRights() {
