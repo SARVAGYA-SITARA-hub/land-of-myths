@@ -224,6 +224,42 @@ async function ensureFreshSession() {
   }
 }
 
+const OBSCENE_WORDS = [
+  'fuck', 'fucking', 'fucked', 'fucker', 'motherfucker',
+  'shit', 'shitty', 'bullshit', 'bitch', 'bitches',
+  'asshole', 'dumbass', 'jackass', 'bastard',
+  'dick', 'cock', 'pussy', 'cunt', 'whore', 'slut',
+  'fag', 'faggot', 'nigger', 'nigga', 'retard', 'retarded'
+];
+
+function normalizeLeet(token) {
+  return token
+    .toLowerCase()
+    .replace(/@/g, 'a')
+    .replace(/4/g, 'a')
+    .replace(/3/g, 'e')
+    .replace(/[1!|]/g, 'i')
+    .replace(/0/g, 'o')
+    .replace(/[$5]/g, 's')
+    .replace(/7/g, 't')
+    .replace(/[^a-z]/g, '');
+}
+
+export function censorObsceneText(input) {
+  if (!input) return { text: '', censored: false };
+  let censored = false;
+  const text = String(input).replace(/[A-Za-z0-9@!$*_|]+/g, tok => {
+    const clean = normalizeLeet(tok);
+    const squeezed = clean.replace(/(.)\1+/g, '$1');
+    if (OBSCENE_WORDS.includes(clean) || OBSCENE_WORDS.includes(squeezed)) {
+      censored = true;
+      return tok.charAt(0) + '*'.repeat(Math.max(2, tok.length - 1));
+    }
+    return tok;
+  });
+  return { text, censored };
+}
+
 let authMode = 'signin';
 let oauthProvidersPromise = null;
 const myProfileCache = {};
@@ -717,8 +753,10 @@ export function initAuthModal() {
 
   document.getElementById('profForm')?.addEventListener('submit', async e => {
     e.preventDefault();
-    const newName = document.getElementById('profNewName').value.trim();
-    const newBio = (document.getElementById('profBio')?.value || '').trim().slice(0, 300);
+    const rawName = document.getElementById('profNewName').value.trim();
+    const rawBio = (document.getElementById('profBio')?.value || '').trim().slice(0, 300);
+    const newName = censorObsceneText(rawName).text;
+    const newBio = censorObsceneText(rawBio).text;
     if (!newName || !getCfg().enabled) return;
     const saveBtn = document.getElementById('profSaveBtn');
     if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving…'; }
@@ -877,23 +915,25 @@ export function mountComments() {
       const role = c.author_role && c.author_role !== 'reader' ? `<span class="badge canon">${esc(c.author_role)}</span>` : '';
       const ini = (c.author_name || 'R').charAt(0).toUpperCase();
       const av = c.author_avatar
-        ? `<span class="cmt-av" title="${esc(c.author_bio || '')}"><img src="${esc(c.author_avatar)}" alt=""></span>`
-        : `<span class="cmt-av" title="${esc(c.author_bio || '')}">${esc(ini)}</span>`;
+        ? `<span class="cmt-av" data-cmt-prof="${esc(c.id)}" title="${esc(c.author_bio || c.author_name)}"><img src="${esc(c.author_avatar)}" alt=""></span>`
+        : `<span class="cmt-av" data-cmt-prof="${esc(c.id)}" title="${esc(c.author_bio || c.author_name)}">${esc(ini)}</span>`;
       const sp = c.is_spoiler ? '<span class="badge proposed" data-reveal style="cursor:pointer;margin-bottom:6px">Spoiler · click to reveal</span>' : '';
+      const editBtn = uid && c.user_id === uid ? `<button type="button" class="cmt-act" data-cmt-edit="${esc(c.id)}">Edit</button>` : '';
       const del = uid && c.user_id === uid ? `<button type="button" class="cmt-act" data-cmt-del="${esc(c.id)}">Delete</button>` : '';
       const rep = !isReply ? `<button type="button" class="cmt-act" data-cmt-reply="${esc(c.id)}" data-cmt-author="${esc(c.author_name)}">Reply</button>` : '';
+      const safeBody = censorObsceneText(c.body).text;
       return `
         <article class="cmt-item${isReply ? ' is-reply' : ''}">
           <div class="cmt-meta">
             ${av}
-            <span class="cmt-author" title="${esc(c.author_bio || '')}">${esc(c.author_name)}</span>${role}
+            <span class="cmt-author" data-cmt-prof="${esc(c.id)}" title="${esc(c.author_bio || '')}">${esc(c.author_name)}</span>${role}
             <span class="cmt-time">${esc(fmtDate(c.created_at))}</span>
           </div>
           ${sp}
-          <div class="cmt-body${c.is_spoiler ? ' spoiler-hidden' : ''}">${esc(c.body)}</div>
+          <div class="cmt-body${c.is_spoiler ? ' spoiler-hidden' : ''}">${esc(safeBody)}</div>
           <div class="cmt-actions">
             <button type="button" class="cmt-act${liked ? ' liked' : ''}" data-cmt-like="${esc(c.id)}">♥ ${c.likes_count || 0}</button>
-            ${rep}${del}
+            ${rep}${editBtn}${del}
           </div>
         </article>
       `;
@@ -950,8 +990,9 @@ export function mountComments() {
   cForm?.addEventListener('submit', async e => {
     e.preventDefault();
     if (!enabled) return;
-    const text = cInput.value.trim();
-    if (!text) return;
+    const rawText = cInput.value.trim();
+    if (!rawText) return;
+    const { text, censored } = censorObsceneText(rawText);
     cSend.disabled = true;
     try {
       const s = await ensureFreshSession();
@@ -973,7 +1014,7 @@ export function mountComments() {
       replyParentId = null;
       if (replyBar) replyBar.hidden = true;
       await load();
-      toast('Comment posted');
+      toast(censored ? 'Comment posted (obscene language censored)' : 'Comment posted');
     } catch (err) {
       toast(err.message);
     } finally {
@@ -1018,6 +1059,43 @@ export function mountComments() {
           if (row.id === cid) row.likes_count = Math.max(0, (row.likes_count || 0) + (was ? -1 : 1));
         });
         render();
+      }
+      return;
+    }
+    const pBtn = e.target.closest('[data-cmt-prof]');
+    if (pBtn) {
+      const cid = pBtn.getAttribute('data-cmt-prof');
+      const row = loadedRows.find(x => x.id === cid);
+      if (row) {
+        const bioTxt = row.author_bio ? ` — "${row.author_bio}"` : '';
+        const roleTxt = row.author_role && row.author_role !== 'reader' ? ` [${row.author_role}]` : '';
+        toast(`${row.author_name}${roleTxt}${bioTxt || ' (Reader)'}`);
+      }
+      return;
+    }
+    const eBtn = e.target.closest('[data-cmt-edit]');
+    if (eBtn) {
+      const editId = eBtn.getAttribute('data-cmt-edit');
+      const row = loadedRows.find(x => x.id === editId);
+      if (!row) return;
+      const updated = prompt('Edit your comment:', row.body || '');
+      if (updated === null) return;
+      const trimmed = updated.trim();
+      if (!trimmed) return;
+      const { text, censored } = censorObsceneText(trimmed);
+      const s = await ensureFreshSession();
+      if (!s || !enabled) return;
+      const r = await sbFetch(`/rest/v1/comments?id=eq.${encodeURIComponent(editId)}`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${s.access_token}` },
+        body: JSON.stringify({ body: text })
+      });
+      if (r.ok) {
+        row.body = text;
+        render();
+        toast(censored ? 'Comment updated (obscene language censored)' : 'Comment updated');
+      } else {
+        toast('Could not update comment.');
       }
       return;
     }

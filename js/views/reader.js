@@ -70,6 +70,7 @@ export async function renderReader(bookKey, chParam) {
           <button type="button" class="rt-btn${isBm ? ' on' : ''}" id="bmBtn" title="Bookmark chapter (b)">
             ${isBm ? '★ Bookmarked' : '☆ Bookmark'}
           </button>
+          <span class="read-meta-pill" id="readMetaPill"></span>
         </div>
 
         <div class="rt-group">
@@ -198,6 +199,26 @@ export async function renderReader(bookKey, chParam) {
       firstP.classList.add('no-drop');
     }
   }
+
+  // Word count & estimated reading time pill
+  const metaPill = document.getElementById('readMetaPill');
+  if (metaPill && proseEl) {
+    const words = (proseEl.textContent || '').trim().split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(1, Math.round(words / 220));
+    metaPill.textContent = `${mins} min read · ${words.toLocaleString()} words`;
+  }
+
+  // Floating Scroll-to-Top button for long chapters
+  const topBtn = document.createElement('button');
+  topBtn.type = 'button';
+  topBtn.className = 'back-top-btn';
+  topBtn.textContent = '↑ Top';
+  topBtn.setAttribute('aria-label', 'Scroll back to top');
+  topBtn.hidden = true;
+  topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+  document.body.appendChild(topBtn);
+  const onScrollTopBtn = () => { topBtn.hidden = window.scrollY < 500; };
+  window.addEventListener('scroll', onScrollTopBtn, { passive: true });
 
   const sheetEl = document.getElementById('readerSheet');
   applyTypography(sheetEl, typo);
@@ -408,6 +429,8 @@ export async function renderReader(bookKey, chParam) {
 
   activeCleanup = () => {
     window.removeEventListener('scroll', onScroll);
+    window.removeEventListener('scroll', onScrollTopBtn);
     document.removeEventListener('keydown', onKey);
+    topBtn.remove();
   };
 }
