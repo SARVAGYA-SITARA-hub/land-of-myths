@@ -69,3 +69,16 @@ window.SITE_AUTH = {
 ```
 
 Commit and push to `main`.
+
+## 5. Bot & Connection Verification
+
+The site ships with server-enforced bot protection via the **`verify-connection`** Supabase Edge Function (`https://sugjmqnjvadvjyroqtda.supabase.co/functions/v1/verify-connection`):
+
+- **Signed Single-Use Challenges (`public.bot_challenges`)**: Every auth and newsletter form fetches a short-lived HMAC-signed challenge consumed once on submission (blocking replay attacks).
+- **Timing & Honeypot Traps**: Instantaneous script submissions (`< 900 ms`) or filled hidden honeypot fields are rejected server-side (`403`/`429`).
+- **Protected Newsletter Writes**: Direct anonymous REST `INSERT`s to `public.newsletter_subscribers` are blocked by RLS; subscriptions must pass `verify-connection`.
+
+### Optional Upgrade: Cloudflare Turnstile / hCaptcha
+1. Create a Turnstile widget at Cloudflare and copy the **Site Key** and **Secret Key**.
+2. Set `window.SITE_CAPTCHA = { provider: "turnstile", siteKey: "YOUR_SITE_KEY" }` in `config.js`.
+3. Enable **Authentication → Bot and Abuse Protection (CAPTCHA)** in Supabase Dashboard with your Turnstile **Secret Key** (and optionally add `CLOUDFLARE_SECRET_KEY` in Edge Function Secrets for newsletter Turnstile validation).
