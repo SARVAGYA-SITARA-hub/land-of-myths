@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Land of Myths — The holy land of Sarvagya Sitara</title>
+  <meta name="color-scheme" content="dark">
+  <meta name="author" content="Sarvagya Sitara">
+  <meta name="copyright" content="© Sarvagya Sitara. All rights reserved.">
+  <meta name="rights" content="All rights reserved. Text, art and the peacock-feather sigil are the original work of Sarvagya Sitara and may not be reproduced, redistributed or used to train models without written permission.">
+  <meta name="description" content="Four novels, four worlds, four power systems that must never touch. The interactive reading library, lore codex, and art atelier of Sarvagya Sitara.">
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/sigil/sigil-icon.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/sigil/sigil-touch.png">
+  <link rel="manifest" href="site.webmanifest">
+  <link rel="alternate" type="application/atom+xml" title="Land of Myths — All Books" href="feed.xml">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Land of Myths">
+  <meta property="og:title" content="Land of Myths — The holy land of Sarvagya Sitara">
+  <meta property="og:description" content="Four novels, four worlds, four power systems that must never touch. Read chapters, explore the spoiler-shielded lore codex, pan the world atlas, and view character plates.">
+  <meta property="og:image" content="assets/sigil/sigil-glyph.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script>
+    /* Pre-paint preferences to avoid FOUC */
+    (function(){
+      try {
+        var surf = localStorage.getItem('lom-surface');
+        document.documentElement.setAttribute('data-surface', surf === 'opaque' ? 'opaque' : 'glass');
+        var sheet = localStorage.getItem('lom-sheet') || localStorage.getItem('th-sheet') || 'paper';
+        if (/^(paper|dusk|glass|night)$/.test(sheet)) document.documentElement.setAttribute('data-sheet', sheet);
+        var mot = localStorage.getItem('lom-motion') || localStorage.getItem('th-motion');
+        if (!mot && window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) mot = 'calm';
+        document.documentElement.setAttribute('data-motion', mot || 'full');
+      } catch(e) {
+        document.documentElement.setAttribute('data-surface', 'glass');
+        document.documentElement.setAttribute('data-motion', 'full');
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="styles/tokens.css">
+  <link rel="stylesheet" href="styles/app.css">
+</head>
+<body data-world="site">
+  <a class="skip-link" href="#appMain">Skip to content</a>
+
+  <!-- Ambient Living Sky + Interactive Particle Canvas -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <div class="sky-aurora sky-a"></div>
+    <div class="sky-aurora sky-b"></div>
+    <div class="sky-aurora sky-c"></div>
+    <canvas id="skyCanvas" class="sky-canvas"></canvas>
+    <div class="sky-grain"></div>
+  </div>
+
+  <!-- Reading Progress Bar (visible in Reader view) -->
+  <div class="read-prog-bar" id="readProgBar" aria-hidden="true"><span></span></div>
+
+  <!-- Collapsible Navigation Rail -->
+  <aside class="rail" id="rail" aria-label="Primary navigation">
+    <a class="rail-brand" href="#/" data-nav>
+      <span class="sigil-mini" aria-hidden="true">
+        <img class="sigil-bk" src="assets/sigil/sigil-icon.png" alt="">
+        <span class="sigil-ink sigil-ink-mini"><span class="sigil-flow"></span></span>
+      </span>
+      <span class="rail-brand-text">
+        <strong>Land of Myths</strong>
+        <small>Sarvagya Sitara</small>
+      </span>
+    </a>
+
+    <button type="button" class="rail-cmd-btn" id="openCmdRail" aria-label="Open quick search">
+      <span class="ic">⌕</span>
+      <span class="tx">Search &amp; jump…</span>
+      <kbd>/</kbd>
+    </button>
+
+    <nav class="rail-nav" id="railNav">
+      <div class="rail-group-label">Sanctuary</div>
+      <a href="#/" class="ri" data-route="home"><span class="ic">◇</span><span class="tx">Library</span></a>
+      <a href="#/start" class="ri" data-route="start"><span class="ic">▸</span><span class="tx">Start Here</span></a>
+      <a href="#/atlas" class="ri" data-route="atlas"><span class="ic">⌖</span><span class="tx">World Atlas</span></a>
+      <a href="#/gallery" class="ri" data-route="gallery"><span class="ic">▣</span><span class="tx">Art Atelier</span></a>
+
+      <div class="rail-group-label">Four Worlds</div>
+      <a href="#/book/chronicles" class="ri" data-route="book:chronicles" style="--dot:#c8a35a"><span class="ic world-dot"></span><span class="tx">Chronicles</span></a>
+      <a href="#/book/atth" class="ri" data-route="book:atth" style="--dot:#7f9fbf"><span class="ic world-dot"></span><span class="tx">Against the Heavens</span></a>
+      <a href="#/book/killerpetals" class="ri" data-route="book:killerpetals" style="--dot:#c2465e"><span class="ic world-dot"></span><span class="tx">Killer Petals</span></a>
+      <a href="#/book/alettertogod" class="ri" data-route="book:alettertogod" style="--dot:#8fa4bd"><span class="ic world-dot"></span><span class="tx">A Letter to God</span></a>
+
+      <div class="rail-group-label">Codex &amp; Info</div>
+      <a href="#/lore/chronicles" class="ri" data-route="lore"><span class="ic">✦</span><span class="tx">Lore Codex</span></a>
+      <a href="#/about" class="ri" data-route="about"><span class="ic">○</span><span class="tx">About</span></a>
+      <a href="#/rights" class="ri" data-route="rights"><span class="ic">§</span><span class="tx">Rights</span></a>
+    </nav>
+
+    <div class="rail-foot">
+      <button type="button" class="rail-acct-btn" data-auth-open>
+        <span class="acct-av" aria-hidden="true">◉</span>
+        <span class="acct-lbl">Reader Account</span>
+      </button>
+
+      <div class="pref-row">
+        <span class="pref-lbl">Motion</span>
+        <div class="seg" id="motionSwitch" role="group" aria-label="Motion preference">
+          <button type="button" data-motion-val="full">Full</button>
+          <button type="button" data-motion-val="calm">Calm</button>
+          <button type="button" data-motion-val="off">Off</button>
+        </div>
+      </div>
+
+      <div class="pref-row">
+        <span class="pref-lbl">UI Panel</span>
+        <div class="seg" id="surfaceSwitch" role="group" aria-label="UI surface">
+          <button type="button" data-surface-val="glass">Glass</button>
+          <button type="button" data-surface-val="opaque">Solid</button>
+        </div>
+      </div>
+
+      <div class="pref-row">
+        <span class="pref-lbl">Reader</span>
+        <!-- Reading surface, reachable without opening a chapter. `data-sheet` is a
+             DIFFERENT axis from the UI Panel switcher above: that one restyles the
+             chrome, this one restyles the prose sheet. Both persist via state.js. -->
+        <div class="seg" id="railSheetSwitch" role="group" aria-label="Reading surface">
+          <button type="button" data-sheet-val="paper">Paper</button>
+          <button type="button" data-sheet-val="dusk">Dusk</button>
+          <button type="button" data-sheet-val="glass">Glass</button>
+          <button type="button" data-sheet-val="night">Night</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div class="rail-backdrop" id="railBackdrop"></div>
+
+  <!-- Desktop rail trigger. The rail is permanently mounted and has no keyboard entry
+       point of its own on desktop, so it needs an explicit control rather than a hover
+       guess. aria-controls + aria-expanded keep it honest for screen readers. -->
+  <button type="button" class="rail-toggle" id="railToggleDesktop"
+          aria-label="Toggle navigation panel" aria-controls="rail"
+          aria-expanded="false" data-rail-toggle>☰</button>
+
+  <!-- Main Workspace Shell -->
+  <div class="shell" id="shell">
+    <header class="topbar" id="topbar">
+      <div class="topbar-left">
+        <button type="button" class="icon-btn mobile-menu-btn" id="railToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <nav class="crumbs" id="topbarCrumbs" aria-label="Breadcrumb">
+          <a href="#/">Land of Myths</a>
+        </nav>
+      </div>
+
+      <div class="topbar-center">
+        <button type="button" class="cmd-trigger" id="openCmdTop">
+          <span class="ic">⌕</span>
+          <span class="tx">Search chapters, lore, characters…</span>
+          <span class="kbds"><kbd>Ctrl</kbd><kbd>K</kbd></span>
+        </button>
+      </div>
+
+      <div class="topbar-right">
+        <button type="button" class="icon-btn focus-exit-btn" id="exitFocusBtn" hidden title="Exit Focus Mode (f)">✕ Exit Focus</button>
+        <a class="pill-btn" href="feed.xml" target="_blank" rel="noopener" title="Atom / RSS Feed">
+          <span aria-hidden="true">◉</span><span>Feed</span>
+        </a>
+        <button type="button" class="pill-btn acct-btn" data-auth-open>
+          <span class="acct-av" aria-hidden="true">◉</span>
+          <span class="acct-lbl">Sign in</span>
+        </button>
+      </div>
+    </header>
+
+    <main id="appMain" class="app-main" tabindex="-1">
+      <div class="boot-loader">
+        <div class="boot-spinner"></div>
+        <p>Opening the Archive…</p>
+      </div>
+    </main>
+
+    <footer class="site-footer" id="siteFooter">
+      <div class="wrap footer-inner">
+        <div class="footer-brand">
+          <strong>Land of Myths</strong>
+          <span>The holy land of Sarvagya Sitara</span>
+        </div>
+        <div class="footer-links">
+          <a href="#/start">Start Here</a>
+          <a href="#/atlas">Atlas</a>
+          <a href="#/gallery">Art</a>
+          <a href="feed.xml" target="_blank" rel="noopener">RSS / Atom</a>
+          <a href="https://discord.gg/XD4VFunFCz" target="_blank" rel="noopener noreferrer">◈ Nakshatra Discord</a>
+          <a href="#/rights">© 2026 Sarvagya Sitara</a>
+        </div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- Global Command Palette Modal -->
+  <div class="modal-overlay" id="cmdModal" hidden role="dialog" aria-modal="true" aria-label="Command palette and search">
+    <div class="modal-backdrop" data-cmd-close></div>
+    <div class="cmd-dialog">
+      <div class="cmd-head">
+        <span class="ic">⌕</span>
+        <input type="search" id="cmdInput" placeholder="Search 77 chapters, 46 lore entries, characters, or jump to a view…" autocomplete="off" spellcheck="false">
+        <button type="button" class="cmd-esc" data-cmd-close>ESC</button>
+      </div>
+      <div class="cmd-filters" id="cmdFilters">
+        <button type="button" class="on" data-cmd-filter="all">All</button>
+        <button type="button" data-cmd-filter="chapter">Chapters</button>
+        <button type="button" data-cmd-filter="lore">Lore</button>
+        <button type="button" data-cmd-filter="action">Actions</button>
+      </div>
+      <div class="cmd-results" id="cmdResults"></div>
+      <div class="cmd-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> Navigate</span>
+        <span><kbd>↵</kbd> Open</span>
+        <span><kbd>/</kbd> or <kbd>Ctrl+K</kbd> Search</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Inline Lore Peek Popover -->
+  <div class="lore-peek" id="lorePeek" hidden role="dialog" aria-label="Lore quick reference">
+    <div class="lp-head">
+      <span class="lp-world" id="lpWorld"></span>
+      <span class="lp-badge" id="lpStatus"></span>
+      <button type="button" class="lp-close" id="lpClose" aria-label="Close">&times;</button>
+    </div>
+    <h4 class="lp-title" id="lpTitle"></h4>
+    <p class="lp-summary" id="lpSummary"></p>
+    <div class="lp-meta" id="lpMeta"></div>
+    <div class="lp-actions">
+      <a class="btn-sm primary" id="lpOpenFull" href="#/">Open Codex Entry →</a>
+    </div>
+  </div>
+
+  <!-- Cinematic Lightbox -->
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Artwork viewer">
+    <button type="button" class="lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button type="button" class="lb-nav lb-prev" id="lbPrev" aria-label="Previous plate">&lsaquo;</button>
+    <button type="button" class="lb-nav lb-next" id="lbNext" aria-label="Next plate">&rsaquo;</button>
+    <figure class="lb-figure">
+      <div class="lb-stage" id="lbStage">
+        <img id="lbImg" src="" alt="">
+      </div>
+      <figcaption class="lb-cap">
+        <span id="lbText"></span>
+        <span class="lb-meta" id="lbMeta"></span>
+      </figcaption>
+    </figure>
+  </div>
+
+  <!-- Reader Account Modal (Supabase Auth + Profile) -->
+  <div class="modal-overlay" id="authModal" hidden role="dialog" aria-modal="true" aria-labelledby="authTitle">
+    <div class="modal-backdrop" data-auth-close></div>
+    <div class="auth-card">
+      <button type="button" class="auth-x" data-auth-close aria-label="Close">&times;</button>
+      <div class="eyebrow">Reader Sanctuary</div>
+      <h2 id="authTitle">Sign in to Land of Myths</h2>
+      <p class="auth-sub" id="authSub">Join discussions across chapters and lore entries.</p>
+
+      <div class="auth-notice" id="authNotice" hidden></div>
+
+      <div class="auth-tabs" id="authTabs" role="tablist">
+        <button type="button" class="on" data-auth-tab="signin" role="tab" aria-selected="true">Sign in</button>
+        <button type="button" data-auth-tab="signup" role="tab" aria-selected="false">Create account</button>
+        <button type="button" data-auth-tab="reset" role="tab" aria-selected="false">Reset</button>
+      </div>
+
+      <form class="auth-form" id="authForm">
+        <label class="auth-field" id="authNameWrap" hidden>
+          <span>Display name</span>
+          <input type="text" id="authName" maxlength="60" placeholder="How readers see you" autocomplete="nickname">
+        </label>
+        <label class="auth-field">
+          <span>Email</span>
+          <input type="email" id="authEmail" required placeholder="reader@example.com" autocomplete="email">
+        </label>
+        <label class="auth-field" id="authPassWrap">
+          <span>Password</span>
+          <input type="password" id="authPass" minlength="6" placeholder="At least 6 characters" autocomplete="current-password">
+        </label>
+        <button type="submit" class="btn primary auth-submit" id="authSubmit">Sign in</button>
+      </form>
+
+      <div class="auth-oauth" id="authOauth">
+        <div class="auth-or"><span>or continue with</span></div>
+        <div class="auth-oauth-row">
+          <button type="button" class="btn ghost auth-prov" data-oauth="github">GitHub</button>
+          <button type="button" class="btn ghost auth-prov" data-oauth="google">Google</button>
+        </div>
+      </div>
+
+      <div class="auth-profile" id="authProfile" hidden>
+        <div class="auth-prof-head">
+          <span class="auth-avatar" id="profAvatar">R</span>
+          <div>
+            <div class="auth-prof-name" id="profName">Reader</div>
+            <div class="auth-prof-email" id="profEmail"></div>
+          </div>
+        </div>
+        <form class="auth-form" id="profForm">
+          <label class="auth-field">
+            <span>Update display name</span>
+            <input type="text" id="profNewName" maxlength="60" required>
+          </label>
+          <div class="auth-prof-actions">
+            <button type="submit" class="btn primary">Save name</button>
+            <button type="button" class="btn ghost" id="authSignOut">Sign out</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Stack -->
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,706 @@
+// Reader accounts & threaded chapter/lore discussion powered by Supabase (REST + GoTrue).
+// Degrades cleanly when Supabase URL / anonKey are unset in config.js.
+
+import { esc, toast } from './components.js';
+
+const SESS_KEY = 'th-sb-session';
+
+function getCfg() {
+  const cfg = window.SITE_AUTH || {};
+  const url = String(cfg.url || '').replace(/\/+$/, '');
+  const key = String(cfg.anonKey || '');
+  return { url, key, enabled: !!(url && key) };
+}
+
+function loadSession() {
+  try { return JSON.parse(localStorage.getItem(SESS_KEY) || 'null'); } catch { return null; }
+}
+
+function saveSession(s) {
+  try {
+    if (s) localStorage.setItem(SESS_KEY, JSON.stringify(s));
+    else localStorage.removeItem(SESS_KEY);
+  } catch {}
+}
+
+function displayName(user) {
+  if (!user) return 'Reader';
+  const m = user.user_metadata || {};
+  return m.display_name || m.full_name || m.user_name || (user.email ? user.email.split('@')[0] : 'Reader');
+}
+
+function sbFetch(path, opts = {}) {
+  const { url, key } = getCfg();
+  const headers = Object.assign({ apikey: key }, opts.headers || {});
+  if (opts.body && !headers['Content-Type']) headers['Content-Type'] = 'application/json';
+  return fetch(`${url}${path}`, Object.assign({}, opts, { headers }));
+}
+
+async function ensureFreshSession() {
+  const { enabled } = getCfg();
+  const s = loadSession();
+  if (!s || !s.access_token) return null;
+  const now = Math.floor(Date.now() / 1000);
+  if (s.expires_at && s.expires_at - 60 > now) return s;
+  if (!s.refresh_token || !enabled) { saveSession(null); return null; }
+  try {
+    const r = await sbFetch('/auth/v1/token?grant_type=refresh_token', {
+      method: 'POST',
+      body: JSON.stringify({ refresh_token: s.refresh_token })
+    });
+    if (!r.ok) throw new Error('expired');
+    const data = await r.json();
+    const next = {
+      access_token: data.access_token,
+      refresh_token: data.refresh_token || s.refresh_token,
+      expires_at: Math.floor(Date.now() / 1000) + (data.expires_in || 3600),
+      user: data.user || s.user
+    };
+    saveSession(next);
+    return next;
+  } catch {
+    saveSession(null);
+    syncAuthUI();
+    return null;
+  }
+}
+
+let authMode = 'signin';
+let oauthProvidersPromise = null;
+
+function detectOAuthProviders() {
+  const { enabled } = getCfg();
+  if (!enabled) return Promise.resolve({ github: false, google: false });
+  if (!oauthProvidersPromise) {
+    oauthProvidersPromise = sbFetch('/auth/v1/settings')
+      .then(r => (r.ok ? r.json() : {}))
+      .then(d => ({
+        github: !!(d?.external?.github),
+        google: !!(d?.external?.google)
+      }))
+      .catch(() => ({ github: false, google: false }));
+  }
+  return oauthProvidersPromise;
+}
+
+function setNotice(msg, kind = '') {
+  const notice = document.getElementById('authNotice');
+  if (!notice) return;
+  if (!msg) { notice.hidden = true; notice.textContent = ''; notice.className = 'auth-notice'; return; }
+  notice.hidden = false;
+  notice.textContent = msg;
+  notice.className = `auth-notice${kind ? ' ' + kind : ''}`;
+}
+
+function setAuthMode(m) {
+  authMode = m;
+  setNotice('');
+  document.querySelectorAll('#authTabs button').forEach(b => {
+    const on = b.getAttribute('data-auth-tab') === m;
+    b.classList.toggle('on', on);
+    b.setAttribute('aria-selected', on ? 'true' : 'false');
+  });
+  const nameWrap = document.getElementById('authNameWrap');
+  const passWrap = document.getElementById('authPassWrap');
+  const nameIn = document.getElementById('authName');
+  const passIn = document.getElementById('authPass');
+  const submitBtn = document.getElementById('authSubmit');
+  if (nameWrap) nameWrap.hidden = m !== 'signup';
+  if (nameIn) nameIn.required = m === 'signup';
+  if (passWrap) passWrap.hidden = m === 'reset';
+  if (passIn) {
+    passIn.required = m !== 'reset';
+    passIn.setAttribute('autocomplete', m === 'signup' ? 'new-password' : 'current-password');
+  }
+  if (submitBtn) {
+    submitBtn.textContent = m === 'signup' ? 'Create account' : (m === 'reset' ? 'Send reset email' : 'Sign in');
+  }
+}
+
+export function syncAuthUI() {
+  const { enabled } = getCfg();
+  const s = loadSession();
+  const user = s?.user || null;
+  const name = user ? displayName(user) : 'Sign in';
+  const ini = user ? name.charAt(0).toUpperCase() : '◉';
+
+  document.querySelectorAll('[data-auth-open]').forEach(btn => {
+    btn.classList.toggle('signed', !!user);
+    const av = btn.querySelector('.acct-av');
+    const lbl = btn.querySelector('.acct-lbl');
+    if (av) av.textContent = user ? ini : '◉';
+    if (lbl) lbl.textContent = user ? name : (btn.classList.contains('rail-acct-btn') ? 'Reader Account' : 'Sign in');
+  });
+
+  const modal = document.getElementById('authModal');
+  if (modal && !modal.hidden) {
+    const titleEl = document.getElementById('authTitle');
+    const subEl = document.getElementById('authSub');
+    const tabs = document.getElementById('authTabs');
+    const form = document.getElementById('authForm');
+    const oauth = document.getElementById('authOauth');
+    const prof = document.getElementById('authProfile');
+    if (user) {
+      titleEl.textContent = 'Reader Account';
+      subEl.textContent = 'Signed in on this browser.';
+      tabs.hidden = true; form.hidden = true; oauth.hidden = true; prof.hidden = false;
+      document.getElementById('profAvatar').textContent = ini;
+      document.getElementById('profName').textContent = name;
+      document.getElementById('profEmail').textContent = user.email || '';
+      const pn = document.getElementById('profNewName');
+      if (pn && !pn.value) pn.value = name;
+    } else {
+      titleEl.textContent = 'Sign in to Land of Myths';
+      subEl.textContent = 'Join discussions across chapters and lore entries.';
+      tabs.hidden = false; form.hidden = false; oauth.hidden = true; prof.hidden = true;
+      if (!enabled) {
+        setNotice('Reader accounts connect through Supabase. Add your Project URL and public anonKey in config.js (see SUPABASE_SETUP.md) to activate sign-in.');
+      } else {
+        detectOAuthProviders().then(ext => {
+          const gh = oauth.querySelector('[data-oauth="github"]');
+          const gg = oauth.querySelector('[data-oauth="google"]');
+          if (gh) gh.hidden = !ext.github;
+          if (gg) gg.hidden = !ext.google;
+          oauth.hidden = !(ext.github || ext.google);
+        });
+      }
+    }
+  }
+
+  const cForm = document.getElementById('cmtForm');
+  const cCta = document.getElementById('cmtSigninCta');
+  const cBan = document.getElementById('cmtBanner');
+  if (cForm && cCta) {
+    if (!enabled) {
+      cForm.hidden = true;
+      cCta.hidden = true;
+      if (cBan) {
+        cBan.hidden = false;
+        cBan.textContent = 'Chapter & lore discussions activate once Supabase url and anonKey are set in config.js (see SUPABASE_SETUP.md).';
+      }
+    } else {
+      if (cBan) cBan.hidden = true;
+      cForm.hidden = !user;
+      cCta.hidden = !!user;
+    }
+  }
+
+  document.dispatchEvent(new CustomEvent('th:auth', { detail: { user } }));
+}
+
+export function openAuthModal(mode = 'signin') {
+  const modal = document.getElementById('authModal');
+  if (!modal) return;
+  setAuthMode(mode);
+  modal.hidden = false;
+  syncAuthUI();
+}
+
+export function initAuthModal() {
+  const modal = document.getElementById('authModal');
+  if (!modal) return;
+
+  // Handle OAuth hash redirect if present
+  if (location.hash.includes('access_token=')) {
+    const p = new URLSearchParams(location.hash.slice(1));
+    const at = p.get('access_token');
+    const rt = p.get('refresh_token') || '';
+    const { url, key, enabled } = getCfg();
+    if (at && enabled) {
+      fetch(`${url}/auth/v1/user`, { headers: { apikey: key, Authorization: `Bearer ${at}` } })
+        .then(r => r.ok ? r.json() : null)
+        .then(u => {
+          if (!u?.id) return;
+          saveSession({
+            access_token: at,
+            refresh_token: rt,
+            expires_at: Math.floor(Date.now() / 1000) + parseInt(p.get('expires_in') || '3600', 10),
+            user: u
+          });
+          location.hash = '#/';
+          syncAuthUI();
+          toast(`Signed in as ${displayName(u)}`);
+        }).catch(() => {});
+    }
+  }
+
+  document.addEventListener('click', e => {
+    if (e.target.closest('[data-auth-open]')) { e.preventDefault(); openAuthModal('signin'); }
+    if (e.target.closest('[data-auth-close]')) { modal.hidden = true; setNotice(''); }
+  });
+
+  document.getElementById('authTabs')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-auth-tab]');
+    if (b) setAuthMode(b.getAttribute('data-auth-tab'));
+  });
+
+  document.getElementById('authForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const { enabled } = getCfg();
+    if (!enabled) { setNotice('Add Supabase url and anonKey in config.js first.', 'err'); return; }
+    const email = document.getElementById('authEmail').value.trim();
+    const pass = document.getElementById('authPass').value;
+    const dname = document.getElementById('authName').value.trim();
+    const submitBtn = document.getElementById('authSubmit');
+    submitBtn.disabled = true;
+    setNotice('');
+
+    try {
+      if (authMode === 'reset') {
+        const r = await sbFetch('/auth/v1/recover', { method: 'POST', body: JSON.stringify({ email }) });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.msg || d.error_description || 'Could not send reset email.');
+        setNotice(`Password reset instructions sent to ${email}.`, 'ok');
+      } else if (authMode === 'signup') {
+        const r = await sbFetch('/auth/v1/signup', {
+          method: 'POST',
+          body: JSON.stringify({ email, password: pass, data: { display_name: dname } })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.msg || d.error_description || 'Sign-up failed.');
+        if (d.access_token) {
+          saveSession({
+            access_token: d.access_token,
+            refresh_token: d.refresh_token || '',
+            expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
+            user: d.user
+          });
+          syncAuthUI();
+          modal.hidden = true;
+          toast(`Welcome, ${displayName(d.user)}`);
+        } else {
+          setNotice(`Account created! Check ${email} to confirm before signing in.`, 'ok');
+        }
+      } else {
+        const r = await sbFetch('/auth/v1/token?grant_type=password', {
+          method: 'POST',
+          body: JSON.stringify({ email, password: pass })
+        });
+        const d = await r.json();
+        if (!r.ok) throw new Error(d.error_description || d.msg || 'Invalid email or password.');
+        saveSession({
+          access_token: d.access_token,
+          refresh_token: d.refresh_token || '',
+          expires_at: Math.floor(Date.now() / 1000) + (d.expires_in || 3600),
+          user: d.user
+        });
+        syncAuthUI();
+        modal.hidden = true;
+        toast(`Signed in as ${displayName(d.user)}`);
+      }
+    } catch (err) {
+      setNotice(err.message, 'err');
+    } finally {
+      submitBtn.disabled = false;
+    }
+  });
+
+  document.querySelectorAll('[data-oauth]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const { url, enabled } = getCfg();
+      if (!enabled) return;
+      const prov = btn.getAttribute('data-oauth');
+      const redir = location.href.split('#')[0];
+      location.href = `${url}/auth/v1/authorize?provider=${encodeURIComponent(prov)}&redirect_to=${encodeURIComponent(redir)}`;
+    });
+  });
+
+  document.getElementById('profForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const newName = document.getElementById('profNewName').value.trim();
+    if (!newName || !getCfg().enabled) return;
+    try {
+      const s = await ensureFreshSession();
+      if (!s) throw new Error('Please sign in again.');
+      const r = await sbFetch('/auth/v1/user', {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${s.access_token}` },
+        body: JSON.stringify({ data: { display_name: newName } })
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.msg || 'Could not update display name.');
+      s.user = d;
+      saveSession(s);
+      sbFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(s.user.id)}`, {
+        method: 'PATCH',
+        headers: { Authorization: `Bearer ${s.access_token}` },
+        body: JSON.stringify({ display_name: newName })
+      }).catch(() => {});
+      syncAuthUI();
+      setNotice('Display name updated.', 'ok');
+    } catch (err) {
+      setNotice(err.message, 'err');
+    }
+  });
+
+  document.getElementById('authSignOut')?.addEventListener('click', () => {
+    const s = loadSession();
+    if (getCfg().enabled && s?.access_token) {
+      sbFetch('/auth/v1/logout', { method: 'POST', headers: { Authorization: `Bearer ${s.access_token}` } }).catch(() => {});
+    }
+    saveSession(null);
+    syncAuthUI();
+    modal.hidden = true;
+    toast('Signed out');
+  });
+
+  ensureFreshSession().then(syncAuthUI);
+}
+
+// ==========================================================================
+// Comments Block HTML + Mounter
+// ==========================================================================
+export function commentsHtml(pageId, bookKey = '', heading = 'Reader Discussion') {
+  return `
+    <section class="cmt-wrap" id="comments" data-page-id="${esc(pageId)}" data-book-key="${esc(bookKey)}" aria-labelledby="cmtHeading">
+      <div class="cmt-head">
+        <div>
+          <div class="eyebrow" style="margin-bottom:4px">Discussion</div>
+          <h2 id="cmtHeading">${esc(heading)} <span class="badge" id="cmtCount">0</span></h2>
+        </div>
+        <div class="cmt-tools">
+          <div class="cmt-sort" role="group" aria-label="Sort comments">
+            <button type="button" class="on" data-cmt-sort="newest">Newest</button>
+            <button type="button" data-cmt-sort="top">Top</button>
+            <button type="button" data-cmt-sort="oldest">Oldest</button>
+          </div>
+          <button type="button" class="cmt-acct-pill" data-auth-open>
+            <span class="acct-lbl">Sign in</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="cmt-banner" id="cmtBanner" hidden></div>
+
+      <form class="cmt-compose" id="cmtForm" hidden>
+        <div id="cmtReplyBar" hidden style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;font-size:.82rem;color:var(--accent-2)">
+          <span>Replying to <strong id="cmtReplyTo"></strong></span>
+          <button type="button" id="cmtCancelReply" style="background:none;border:0;color:var(--dim);cursor:pointer">&times;</button>
+        </div>
+        <textarea id="cmtInput" rows="3" maxlength="2000" placeholder="Share a thought, theory, or reaction…"></textarea>
+        <div class="cmt-compose-foot">
+          <label class="cmt-spoiler-chk">
+            <input type="checkbox" id="cmtSpoiler">
+            <span>Contains spoilers</span>
+          </label>
+          <span class="cmt-char" id="cmtChar">0 / 2000</span>
+          <button type="submit" class="btn-sm primary" id="cmtSend">Post comment</button>
+        </div>
+      </form>
+
+      <div class="cmt-signin-cta" id="cmtSigninCta" hidden>
+        <span>Sign in to join the conversation or reply to readers.</span>
+        <button type="button" class="btn-sm primary" data-auth-open>Sign in / Create account</button>
+      </div>
+
+      <div class="cmt-list" id="cmtList">
+        <div class="cmt-empty">Loading discussion…</div>
+      </div>
+    </section>
+  `;
+}
+
+export function mountComments() {
+  const wrap = document.getElementById('comments');
+  if (!wrap) return;
+  const { enabled } = getCfg();
+  const pageId = wrap.getAttribute('data-page-id');
+  const bookKey = wrap.getAttribute('data-book-key') || '';
+  const listEl = document.getElementById('cmtList');
+  const countEl = document.getElementById('cmtCount');
+  const cInput = document.getElementById('cmtInput');
+  const cChar = document.getElementById('cmtChar');
+  const cForm = document.getElementById('cmtForm');
+  const cSend = document.getElementById('cmtSend');
+  const cSpoiler = document.getElementById('cmtSpoiler');
+  const replyBar = document.getElementById('cmtReplyBar');
+  const replyTo = document.getElementById('cmtReplyTo');
+
+  let sortMode = 'newest';
+  let replyParentId = null;
+  let likedIds = {};
+  let loadedRows = [];
+
+  syncAuthUI();
+
+  cInput?.addEventListener('input', () => {
+    if (cChar) cChar.textContent = `${cInput.value.length} / 2000`;
+  });
+  document.getElementById('cmtCancelReply')?.addEventListener('click', () => {
+    replyParentId = null;
+    if (replyBar) replyBar.hidden = true;
+  });
+
+  function fmtDate(iso) {
+    try { return new Date(iso).toLocaleDateString(undefined, { month: 'short', day: 'numeric', year: 'numeric' }); }
+    catch { return ''; }
+  }
+
+  function render() {
+    if (countEl) countEl.textContent = String(loadedRows.length);
+    if (!loadedRows.length) {
+      listEl.innerHTML = enabled
+        ? '<div class="cmt-empty">No comments yet. Be the first to leave a note.</div>'
+        : '<div class="cmt-empty">Comments will appear here once Supabase is connected in config.js.</div>';
+      return;
+    }
+    const uid = loadSession()?.user?.id || null;
+    const parents = loadedRows.filter(r => !r.parent_id);
+    const repliesByParent = {};
+    for (const r of loadedRows) {
+      if (r.parent_id) (repliesByParent[r.parent_id] = repliesByParent[r.parent_id] || []).push(r);
+    }
+    parents.sort((a, b) => {
+      if (sortMode === 'top') return (b.likes_count || 0) - (a.likes_count || 0) || b.created_at.localeCompare(a.created_at);
+      if (sortMode === 'oldest') return a.created_at.localeCompare(b.created_at);
+      return b.created_at.localeCompare(a.created_at);
+    });
+
+    const card = (c, isReply) => {
+      const liked = !!likedIds[c.id];
+      const role = c.author_role && c.author_role !== 'reader' ? `<span class="badge canon">${esc(c.author_role)}</span>` : '';
+      const sp = c.is_spoiler ? '<span class="badge proposed" data-reveal style="cursor:pointer;margin-bottom:6px">Spoiler · click to reveal</span>' : '';
+      const del = uid && c.user_id === uid ? `<button type="button" class="cmt-act" data-cmt-del="${esc(c.id)}">Delete</button>` : '';
+      const rep = !isReply ? `<button type="button" class="cmt-act" data-cmt-reply="${esc(c.id)}" data-cmt-author="${esc(c.author_name)}">Reply</button>` : '';
+      return `
+        <article class="cmt-item${isReply ? ' is-reply' : ''}">
+          <div class="cmt-meta">
+            <span class="cmt-author">${esc(c.author_name)}</span>${role}
+            <span class="cmt-time">${esc(fmtDate(c.created_at))}</span>
+          </div>
+          ${sp}
+          <div class="cmt-body${c.is_spoiler ? ' spoiler-hidden' : ''}">${esc(c.body)}</div>
+          <div class="cmt-actions">
+            <button type="button" class="cmt-act${liked ? ' liked' : ''}" data-cmt-like="${esc(c.id)}">♥ ${c.likes_count || 0}</button>
+            ${rep}${del}
+          </div>
+        </article>
+      `;
+    };
+
+    const html = [];
+    for (const p of parents) {
+      html.push(card(p, false));
+      const kids = (repliesByParent[p.id] || []).slice().sort((a, b) => a.created_at.localeCompare(b.created_at));
+      for (const k of kids) html.push(card(k, true));
+    }
+    listEl.innerHTML = html.join('');
+  }
+
+  async function load() {
+    if (!enabled) { render(); return; }
+    try {
+      const r = await sbFetch(`/rest/v1/comments?page_id=eq.${encodeURIComponent(pageId)}&select=id,page_id,parent_id,user_id,author_name,body,is_spoiler,likes_count,created_at&order=created_at.desc`);
+      if (!r.ok) throw new Error('load failed');
+      const rows = await r.json();
+      loadedRows = Array.isArray(rows) ? rows : [];
+      const uids = [...new Set(loadedRows.map(x => x.user_id).filter(Boolean))];
+      const s = loadSession();
+      const [roles, likes] = await Promise.all([
+        uids.length ? sbFetch(`/rest/v1/profiles?id=in.(${uids.join(',')})&select=id,role`).then(x => x.ok ? x.json() : []).catch(() => []) : Promise.resolve([]),
+        s?.user && loadedRows.length
+          ? sbFetch(`/rest/v1/comment_likes?user_id=eq.${encodeURIComponent(s.user.id)}&comment_id=in.(${loadedRows.map(x => x.id).join(',')})&select=comment_id`, {
+              headers: { Authorization: `Bearer ${s.access_token}` }
+            }).then(x => x.ok ? x.json() : []).catch(() => [])
+          : Promise.resolve([])
+      ]);
+      const roleMap = Object.fromEntries((roles || []).map(p => [p.id, p.role]));
+      loadedRows.forEach(row => { row.author_role = roleMap[row.user_id] || ''; });
+      likedIds = Object.fromEntries((likes || []).map(l => [l.comment_id, true]));
+      render();
+    } catch {
+      listEl.innerHTML = '<div class="cmt-empty">Could not load comments right now.</div>';
+    }
+  }
+
+  wrap.querySelectorAll('[data-cmt-sort]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      sortMode = btn.getAttribute('data-cmt-sort');
+      wrap.querySelectorAll('[data-cmt-sort]').forEach(b => b.classList.toggle('on', b === btn));
+      render();
+    });
+  });
+
+  cForm?.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!enabled) return;
+    const text = cInput.value.trim();
+    if (!text) return;
+    cSend.disabled = true;
+    try {
+      const s = await ensureFreshSession();
+      if (!s) { openAuthModal('signin'); return; }
+      const r = await sbFetch('/rest/v1/comments', {
+        method: 'POST',
+        headers: { Authorization: `Bearer ${s.access_token}`, Prefer: 'return=representation' },
+        body: JSON.stringify({
+          page_id: pageId, book_key: bookKey, parent_id: replyParentId || null,
+          user_id: s.user.id, author_name: displayName(s.user), body: text,
+          is_spoiler: !!cSpoiler?.checked
+        })
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d?.message || 'Could not post comment.');
+      cInput.value = '';
+      if (cChar) cChar.textContent = '0 / 2000';
+      if (cSpoiler) cSpoiler.checked = false;
+      replyParentId = null;
+      if (replyBar) replyBar.hidden = true;
+      await load();
+      toast('Comment posted');
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      cSend.disabled = false;
+    }
+  });
+
+  listEl.addEventListener('click', async e => {
+    const sp = e.target.closest('[data-reveal], .cmt-body.spoiler-hidden');
+    if (sp) {
+      const cardEl = sp.closest('.cmt-item');
+      cardEl?.querySelector('.cmt-body')?.classList.remove('spoiler-hidden');
+      cardEl?.querySelector('[data-reveal]')?.remove();
+      return;
+    }
+    const rBtn = e.target.closest('[data-cmt-reply]');
+    if (rBtn) {
+      if (!loadSession()) { openAuthModal('signin'); return; }
+      replyParentId = rBtn.getAttribute('data-cmt-reply');
+      if (replyTo) replyTo.textContent = rBtn.getAttribute('data-cmt-author') || 'reader';
+      if (replyBar) replyBar.hidden = false;
+      cInput?.focus();
+      return;
+    }
+    const lBtn = e.target.closest('[data-cmt-like]');
+    if (lBtn) {
+      const cid = lBtn.getAttribute('data-cmt-like');
+      const s = await ensureFreshSession();
+      if (!s || !enabled) { openAuthModal('signin'); return; }
+      const was = !!likedIds[cid];
+      const r = was
+        ? await sbFetch(`/rest/v1/comment_likes?comment_id=eq.${encodeURIComponent(cid)}&user_id=eq.${encodeURIComponent(s.user.id)}`, {
+            method: 'DELETE', headers: { Authorization: `Bearer ${s.access_token}` }
+          })
+        : await sbFetch('/rest/v1/comment_likes', {
+            method: 'POST', headers: { Authorization: `Bearer ${s.access_token}` },
+            body: JSON.stringify({ comment_id: cid, user_id: s.user.id })
+          });
+      if (r.ok) {
+        likedIds[cid] = !was;
+        loadedRows.forEach(row => {
+          if (row.id === cid) row.likes_count = Math.max(0, (row.likes_count || 0) + (was ? -1 : 1));
+        });
+        render();
+      }
+      return;
+    }
+    const dBtn = e.target.closest('[data-cmt-del]');
+    if (dBtn && confirm('Delete this comment?')) {
+      const delId = dBtn.getAttribute('data-cmt-del');
+      const s = await ensureFreshSession();
+      if (!s || !enabled) return;
+      const r = await sbFetch(`/rest/v1/comments?id=eq.${encodeURIComponent(delId)}`, {
+        method: 'DELETE', headers: { Authorization: `Bearer ${s.access_token}` }
+      });
+      if (r.ok) {
+        loadedRows = loadedRows.filter(row => row.id !== delId && row.parent_id !== delId);
+        render();
+        toast('Comment deleted');
+      }
+    }
+  });
+
+  load();
+}
+
+// ==========================================================================
+// Newsletter Subscription Block (Supabase REST)
+// ==========================================================================
+export function newsletterHtml(bookScope = 'all', title = 'Follow the Library Dispatch') {
+  const feedHref = bookScope === 'all' ? 'feed.xml' : `${bookScope}/feed.xml`;
+  return `
+    <section class="panel nl-card" data-nl-scope="${esc(bookScope)}" aria-label="Newsletter and RSS">
+      <div>
+        <div class="eyebrow" style="margin-bottom:4px">Dispatches &amp; Releases</div>
+        <h3>${esc(title)}</h3>
+        <p>Get notified when new chapters publish—or follow directly via <a href="${esc(feedHref)}" target="_blank" rel="noopener">Atom / RSS</a> or <a href="https://discord.gg/XD4VFunFCz" target="_blank" rel="noopener noreferrer">Nakshatra Discord</a>.</p>
+      </div>
+      <form class="nl-form" id="nlForm">
+        <input type="email" id="nlEmail" required placeholder="reader@example.com" autocomplete="email" aria-label="Email address for newsletter">
+        <button type="submit" class="btn primary" id="nlSubmit">Subscribe</button>
+        <div class="nl-msg" id="nlMsg" role="status"></div>
+      </form>
+    </section>
+  `;
+}
+
+export function mountNewsletter() {
+  const card = document.querySelector('[data-nl-scope]');
+  const form = document.getElementById('nlForm');
+  const emailIn = document.getElementById('nlEmail');
+  const btn = document.getElementById('nlSubmit');
+  const msgEl = document.getElementById('nlMsg');
+  if (!card || !form || !emailIn || !btn || !msgEl) return;
+
+  const scope = card.getAttribute('data-nl-scope') || 'all';
+  const { enabled } = getCfg();
+  const sess = loadSession();
+  if (sess?.user?.email && !emailIn.value) emailIn.value = sess.user.email;
+
+  if (!enabled) {
+    msgEl.textContent = 'Newsletter activates once Supabase url & anonKey are set in config.js (RSS & Discord work immediately).';
+  }
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!getCfg().enabled) {
+      msgEl.className = 'nl-msg err';
+      msgEl.textContent = 'Connect Supabase in config.js first (see SUPABASE_SETUP.md).';
+      return;
+    }
+    const email = emailIn.value.trim().toLowerCase();
+    if (!email) return;
+    btn.disabled = true;
+    msgEl.className = 'nl-msg';
+    msgEl.textContent = 'Subscribing…';
+
+    try {
+      const s = await ensureFreshSession();
+      const headers = { Prefer: 'return=minimal' };
+      if (s?.access_token) headers.Authorization = `Bearer ${s.access_token}`;
+      const r = await sbFetch('/rest/v1/newsletter_subscribers', {
+        method: 'POST',
+        headers,
+        body: JSON.stringify({
+          email,
+          book_scope: scope,
+          user_id: s?.user?.id || null
+        })
+      });
+      if (r.status === 409) {
+        msgEl.className = 'nl-msg ok';
+        msgEl.textContent = 'You are already subscribed for updates.';
+        return;
+      }
+      if (!r.ok) {
+        const d = await r.json().catch(() => ({}));
+        if (d?.code === '23505') {
+          msgEl.className = 'nl-msg ok';
+          msgEl.textContent = 'You are already subscribed for updates.';
+          return;
+        }
+        throw new Error(d?.message || 'Subscription failed.');
+      }
+      emailIn.value = '';
+      msgEl.className = 'nl-msg ok';
+      msgEl.textContent = 'Subscribed! You will hear when new chapters arrive.';
+      toast('Subscribed to Land of Myths newsletter');
+    } catch (err) {
+      msgEl.className = 'nl-msg err';
+      msgEl.textContent = err.message || 'Could not subscribe right now.';
+    } finally {
+      btn.disabled = false;
+    }
+  });
+}

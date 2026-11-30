@@ -1,0 +1,99 @@
+:root {
+  /* Core Palette — Nocturnal Obsidian & Peacock Gold */
+  --bg: #07090e;
+  --bg-elev: #0d111a;
+  --panel: rgba(15, 20, 30, 0.72);
+  --panel-solid: #101520;
+  --panel-hover: rgba(24, 31, 46, 0.84);
+  --line: rgba(201, 164, 92, 0.22);
+  --line-soft: rgba(255, 255, 255, 0.08);
+
+  --fg: #ede7db;
+  --ink-2: #c9c1b2;
+  --dim: #9aa3b4;
+  --faint: #6b7485;
+
+  /* Active World Accent (dynamically overridden per world) */
+  --accent: #c9a45c;
+  --accent-2: #e7c985;
+  --accent-soft: rgba(201, 164, 92, 0.16);
+  --aur-a: rgba(201, 164, 92, 0.50);
+  --aur-b: rgba(88, 118, 168, 0.52);
+  --aur-c: rgba(150, 112, 56, 0.42);
+
+  /* Typography */
+  --font-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
+  --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+  --font-mono: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
+
+  /* Layout */
+  --rail-w: 244px;
+  /* Rail hover-expand. The rail is permanently visible on desktop, so there was
+     nothing to "open" - and 244px of standing furniture costs a quarter of the
+     window before the prose starts. It now rests as an icon column and expands to
+     full width on hover or keyboard focus. The collapsed width lives in
+     --rail-w-collapsed; everything else (shell margin, progress bar) already
+     derives from --rail-w, so it follows the expanded value for free. */
+  --rail-w-collapsed: 68px;
+  --topbar-h: 58px;
+  --wrap-max: 1180px;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --blur: blur(18px) saturate(135%);
+  --shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
+}
+
+/* World-Specific Color Systems (kept strictly separate) */
+body[data-world="chronicles"] {
+  --accent: #c8a35a;
+  --accent-2: #ebd094;
+  --accent-soft: rgba(200, 163, 90, 0.16);
+  --aur-a: rgba(200, 163, 90, 0.52);
+  --aur-b: rgba(88, 118, 168, 0.50);
+  --aur-c: rgba(150, 112, 56, 0.42);
+}
+
+body[data-world="atth"] {
+  --accent: #7f9fbf;
+  --accent-2: #b4cde6;
+  --accent-soft: rgba(127, 159, 191, 0.18);
+  --aur-a: rgba(127, 159, 191, 0.24);
+  --aur-b: rgba(27, 38, 55, 0.34);
+  --aur-c: rgba(61, 90, 122, 0.24);
+}
+
+body[data-world="killerpetals"] {
+  --accent: #c2465e;
+  --accent-2: #e78194;
+  --accent-soft: rgba(194, 70, 94, 0.18);
+  --aur-a: rgba(192, 57, 43, 0.24);
+  --aur-b: rgba(42, 22, 32, 0.42);
+  --aur-c: rgba(122, 31, 40, 0.24);
+}
+
+body[data-world="alettertogod"] {
+  --accent: #8fa4bd;
+  --accent-2: #c2d2e3;
+  --accent-soft: rgba(143, 164, 189, 0.16);
+  --aur-a: rgba(143, 164, 189, 0.20);
+  --aur-b: rgba(26, 32, 41, 0.36);
+  --aur-c: rgba(74, 92, 114, 0.22);
+}
+
+/* Solid UI Surface Mode */
+html[data-surface="opaque"] {
+  --panel: var(--panel-solid);
+  --panel-hover: #171e2d;
+  --blur: none;
+}
+
+/* Motion Reduction */
+html[data-motion="calm"] .sky-aurora {
+  animation: none !important;
+}
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation: none !important;
+  transition-duration: 0.01ms !important;
+}
