@@ -36,8 +36,8 @@
       }
     })();
   </script>
-  <link rel="stylesheet" href="styles/tokens.css">
-  <link rel="stylesheet" href="styles/app.css">
+  <link rel="stylesheet" href="styles/tokens.css?v=2">
+  <link rel="stylesheet" href="styles/app.css?v=2">
 </head>
 <body data-world="site">
   <a class="skip-link" href="#appMain">Skip to content</a>
@@ -56,16 +56,19 @@
 
   <!-- Collapsible Navigation Rail -->
   <aside class="rail" id="rail" aria-label="Primary navigation">
-    <a class="rail-brand" href="#/" data-nav>
-      <span class="sigil-mini" aria-hidden="true">
-        <img class="sigil-bk" src="assets/sigil/sigil-icon.png" alt="">
-        <span class="sigil-ink sigil-ink-mini"><span class="sigil-flow"></span></span>
-      </span>
-      <span class="rail-brand-text">
-        <strong>Land of Myths</strong>
-        <small>Sarvagya Sitara</small>
-      </span>
-    </a>
+    <div class="rail-head">
+      <a class="rail-brand" href="#/" data-nav>
+        <span class="sigil-mini" aria-hidden="true">
+          <img class="sigil-bk" src="assets/sigil/sigil-icon.png" alt="">
+          <span class="sigil-ink sigil-ink-mini"><span class="sigil-flow"></span></span>
+        </span>
+        <span class="rail-brand-text">
+          <strong>Land of Myths</strong>
+          <small>Sarvagya Sitara</small>
+        </span>
+      </a>
+      <button type="button" class="icon-btn rail-close-btn" id="railCloseMobile" aria-label="Close navigation">✕</button>
+    </div>
 
     <button type="button" class="rail-cmd-btn" id="openCmdRail" aria-label="Open quick search" title="Search &amp; jump (/)">
       <span class="ic">⌕</span>

@@ -97,6 +97,7 @@ function initShellPreferences() {
     setRail(open);
   });
   backdrop?.addEventListener('click', () => setRail(false));
+  document.getElementById('railCloseMobile')?.addEventListener('click', () => setRail(false));
   window.addEventListener('resize', syncRail);
 
   document.addEventListener('keydown', e => {
