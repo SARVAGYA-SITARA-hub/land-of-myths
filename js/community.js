@@ -226,6 +226,74 @@ async function ensureFreshSession() {
 
 let authMode = 'signin';
 let oauthProvidersPromise = null;
+const myProfileCache = {};
+const myProfilePending = {};
+
+async function loadMyProfile(userId, force = false) {
+  const { enabled } = getCfg();
+  if (!enabled || !userId) return null;
+  if (!force && myProfileCache[userId]) return myProfileCache[userId];
+  if (!force && myProfilePending[userId]) return myProfilePending[userId];
+  myProfilePending[userId] = sbFetch(
+    `/rest/v1/profiles?id=eq.${encodeURIComponent(userId)}&select=id,display_name,bio,avatar_url,role`
+  )
+    .then(r => (r.ok ? r.json() : []))
+    .then(rows => {
+      const row = Array.isArray(rows) && rows[0] ? rows[0] : null;
+      if (row) myProfileCache[userId] = row;
+      return row;
+    })
+    .catch(() => null)
+    .finally(() => { delete myProfilePending[userId]; });
+  return myProfilePending[userId];
+}
+
+async function upsertProfileRow(accessToken, row) {
+  const r = await sbFetch('/rest/v1/profiles', {
+    method: 'POST',
+    headers: {
+      Authorization: `Bearer ${accessToken}`,
+      Prefer: 'resolution=merge-duplicates,return=representation'
+    },
+    body: JSON.stringify(row)
+  });
+  if (!r.ok) {
+    const d = await r.json().catch(() => ({}));
+    throw new Error(d?.message || 'Could not save profile.');
+  }
+  const rows = await r.json().catch(() => []);
+  const saved = Array.isArray(rows) && rows[0] ? rows[0] : row;
+  if (saved?.id) myProfileCache[saved.id] = { ...(myProfileCache[saved.id] || {}), ...saved };
+  return saved;
+}
+
+function resizeAvatarToJpegBlob(file, size = 256) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onerror = () => reject(new Error('Could not read the selected image.'));
+    reader.onload = () => {
+      const img = new Image();
+      img.onerror = () => reject(new Error('Unsupported or corrupted image file.'));
+      img.onload = () => {
+        const minSide = Math.min(img.width, img.height);
+        const sx = Math.max(0, Math.floor((img.width - minSide) / 2));
+        const sy = Math.max(0, Math.floor((img.height - minSide) / 2));
+        const canvas = document.createElement('canvas');
+        canvas.width = size;
+        canvas.height = size;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, sx, sy, minSide, minSide, 0, 0, size, size);
+        canvas.toBlob(
+          blob => (blob ? resolve(blob) : reject(new Error('Could not encode image.'))),
+          'image/jpeg',
+          0.86
+        );
+      };
+      img.src = String(reader.result || '');
+    };
+    reader.readAsDataURL(file);
+  });
+}
 
 function detectOAuthProviders() {
   const { enabled } = getCfg();
@@ -280,16 +348,32 @@ export function syncAuthUI() {
   const { enabled } = getCfg();
   const s = loadSession();
   const user = s?.user || null;
-  const name = user ? displayName(user) : 'Sign in';
+  const cached = user ? myProfileCache[user.id] : null;
+  const name = user ? (cached?.display_name || displayName(user)) : 'Sign in';
+  const avatarUrl = user ? (cached?.avatar_url || user.user_metadata?.avatar_url || '') : '';
+  const bio = user ? (cached?.bio ?? user.user_metadata?.bio ?? '') : '';
+  const role = user ? (cached?.role || '') : '';
   const ini = user ? name.charAt(0).toUpperCase() : '◉';
 
   document.querySelectorAll('[data-auth-open]').forEach(btn => {
     btn.classList.toggle('signed', !!user);
     const av = btn.querySelector('.acct-av');
     const lbl = btn.querySelector('.acct-lbl');
-    if (av) av.textContent = user ? ini : '◉';
+    if (av) {
+      if (user && avatarUrl) {
+        av.innerHTML = `<img src="${esc(avatarUrl)}" alt="">`;
+      } else {
+        av.textContent = user ? ini : '◉';
+      }
+    }
     if (lbl) lbl.textContent = user ? name : (btn.classList.contains('rail-acct-btn') ? 'Reader Account' : 'Sign in');
   });
+
+  if (user && enabled && !cached && !myProfilePending[user.id]) {
+    loadMyProfile(user.id).then(row => {
+      if (row) syncAuthUI();
+    });
+  }
 
   const modal = document.getElementById('authModal');
   if (modal && !modal.hidden) {
@@ -300,14 +384,54 @@ export function syncAuthUI() {
     const oauth = document.getElementById('authOauth');
     const prof = document.getElementById('authProfile');
     if (user) {
-      titleEl.textContent = 'Reader Account';
-      subEl.textContent = 'Signed in on this browser.';
+      titleEl.textContent = 'Reader Profile';
+      subEl.textContent = 'Manage your display name, bio, and profile picture.';
       tabs.hidden = true; form.hidden = true; oauth.hidden = true; prof.hidden = false;
-      document.getElementById('profAvatar').textContent = ini;
+
+      const initEl = document.getElementById('profAvatarInit');
+      const imgEl = document.getElementById('profAvatarImg');
+      const remBtn = document.getElementById('profAvatarRemove');
+      if (initEl) {
+        initEl.textContent = ini;
+        initEl.hidden = !!avatarUrl;
+      }
+      if (imgEl) {
+        if (avatarUrl) {
+          if (imgEl.getAttribute('src') !== avatarUrl) imgEl.setAttribute('src', avatarUrl);
+          imgEl.hidden = false;
+        } else {
+          imgEl.removeAttribute('src');
+          imgEl.hidden = true;
+        }
+      }
+      if (remBtn) remBtn.hidden = !avatarUrl;
+
       document.getElementById('profName').textContent = name;
       document.getElementById('profEmail').textContent = user.email || '';
+
+      const roleBadge = document.getElementById('profRoleBadge');
+      if (roleBadge) {
+        if (role && role !== 'reader') {
+          roleBadge.textContent = role;
+          roleBadge.className = 'badge canon';
+          roleBadge.hidden = false;
+        } else {
+          roleBadge.hidden = true;
+        }
+      }
+
+      const bioPrev = document.getElementById('profBioPreview');
+      if (bioPrev) {
+        bioPrev.textContent = bio;
+        bioPrev.hidden = !bio;
+      }
+
       const pn = document.getElementById('profNewName');
-      if (pn && !pn.value) pn.value = name;
+      if (pn && document.activeElement !== pn) pn.value = name;
+      const pb = document.getElementById('profBio');
+      const pbc = document.getElementById('profBioCount');
+      if (pb && document.activeElement !== pb) pb.value = bio;
+      if (pbc) pbc.textContent = `${(pb ? pb.value : bio).length} / 300`;
     } else {
       titleEl.textContent = 'Sign in to Land of Myths';
       subEl.textContent = 'Join discussions across chapters and lore entries.';
@@ -350,7 +474,12 @@ export function syncAuthUI() {
 export function openAuthModal(mode = 'signin') {
   const modal = document.getElementById('authModal');
   if (!modal) return;
-  setAuthMode(mode);
+  const user = loadSession()?.user || null;
+  if (user) {
+    setNotice('');
+  } else {
+    setAuthMode(mode);
+  }
   modal.hidden = false;
   syncAuthUI();
 }
@@ -444,7 +573,7 @@ export function initAuthModal() {
             user: d.user
           });
           syncAuthUI();
-          modal.hidden = true;
+          setNotice('Welcome! Customize your profile below.', 'ok');
           toast(`Welcome, ${displayName(d.user)}`);
         } else {
           setNotice(`Account created! Check ${email} to confirm before signing in.`, 'ok');
@@ -463,7 +592,7 @@ export function initAuthModal() {
           user: d.user
         });
         syncAuthUI();
-        modal.hidden = true;
+        setNotice('Signed in! Customize your profile below.', 'ok');
         toast(`Signed in as ${displayName(d.user)}`);
       }
     } catch (err) {
@@ -484,36 +613,144 @@ export function initAuthModal() {
     });
   });
 
+  const profBioEl = document.getElementById('profBio');
+  const profBioCountEl = document.getElementById('profBioCount');
+  profBioEl?.addEventListener('input', () => {
+    if (profBioCountEl) profBioCountEl.textContent = `${profBioEl.value.length} / 300`;
+  });
+
+  const avatarFileEl = document.getElementById('profAvatarFile');
+  const avatarPickBtn = document.getElementById('profAvatarPick');
+  const avatarRemBtn = document.getElementById('profAvatarRemove');
+
+  avatarPickBtn?.addEventListener('click', () => avatarFileEl?.click());
+
+  avatarFileEl?.addEventListener('change', async () => {
+    const file = avatarFileEl.files?.[0];
+    avatarFileEl.value = '';
+    if (!file || !getCfg().enabled) return;
+    if (file.size > 2 * 1024 * 1024) {
+      setNotice('Image must be 2 MB or smaller.', 'err');
+      return;
+    }
+    if (avatarPickBtn) { avatarPickBtn.disabled = true; avatarPickBtn.textContent = 'Uploading…'; }
+    setNotice('');
+    try {
+      const s = await ensureFreshSession();
+      if (!s) throw new Error('Please sign in again.');
+      const blob = await resizeAvatarToJpegBlob(file, 256);
+      const { url, key } = getCfg();
+      const objPath = `${encodeURIComponent(s.user.id)}/avatar.jpg`;
+      const up = await fetch(`${url}/storage/v1/object/avatars/${objPath}`, {
+        method: 'POST',
+        headers: {
+          apikey: key,
+          Authorization: `Bearer ${s.access_token}`,
+          'x-upsert': 'true',
+          'Content-Type': 'image/jpeg'
+        },
+        body: blob
+      });
+      if (!up.ok) {
+        const errD = await up.json().catch(() => ({}));
+        throw new Error(errD?.message || errD?.error || 'Could not upload profile picture.');
+      }
+      const publicUrl = `${url}/storage/v1/object/public/avatars/${objPath}?v=${Date.now()}`;
+      const r = await sbFetch('/auth/v1/user', {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${s.access_token}` },
+        body: JSON.stringify({ data: { avatar_url: publicUrl } })
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.msg || 'Could not save profile picture.');
+      s.user = d;
+      saveSession(s);
+      await upsertProfileRow(s.access_token, {
+        id: s.user.id,
+        display_name: displayName(s.user),
+        avatar_url: publicUrl
+      });
+      syncAuthUI();
+      setNotice('Profile picture updated.', 'ok');
+    } catch (err) {
+      setNotice(err.message || 'Upload failed.', 'err');
+    } finally {
+      if (avatarPickBtn) { avatarPickBtn.disabled = false; avatarPickBtn.textContent = 'Upload photo'; }
+    }
+  });
+
+  avatarRemBtn?.addEventListener('click', async () => {
+    if (!getCfg().enabled) return;
+    avatarRemBtn.disabled = true;
+    setNotice('');
+    try {
+      const s = await ensureFreshSession();
+      if (!s) throw new Error('Please sign in again.');
+      const { url, key } = getCfg();
+      const objPath = `${encodeURIComponent(s.user.id)}/avatar.jpg`;
+      fetch(`${url}/storage/v1/object/avatars/${objPath}`, {
+        method: 'DELETE',
+        headers: { apikey: key, Authorization: `Bearer ${s.access_token}` }
+      }).catch(() => {});
+      const r = await sbFetch('/auth/v1/user', {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${s.access_token}` },
+        body: JSON.stringify({ data: { avatar_url: '' } })
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.msg || 'Could not remove profile picture.');
+      s.user = d;
+      saveSession(s);
+      await upsertProfileRow(s.access_token, {
+        id: s.user.id,
+        display_name: displayName(s.user),
+        avatar_url: ''
+      });
+      syncAuthUI();
+      setNotice('Profile picture removed.', 'ok');
+    } catch (err) {
+      setNotice(err.message || 'Could not remove photo.', 'err');
+    } finally {
+      avatarRemBtn.disabled = false;
+    }
+  });
+
   document.getElementById('profForm')?.addEventListener('submit', async e => {
     e.preventDefault();
     const newName = document.getElementById('profNewName').value.trim();
+    const newBio = (document.getElementById('profBio')?.value || '').trim().slice(0, 300);
     if (!newName || !getCfg().enabled) return;
+    const saveBtn = document.getElementById('profSaveBtn');
+    if (saveBtn) { saveBtn.disabled = true; saveBtn.textContent = 'Saving…'; }
     try {
       const s = await ensureFreshSession();
       if (!s) throw new Error('Please sign in again.');
       const r = await sbFetch('/auth/v1/user', {
         method: 'PUT',
         headers: { Authorization: `Bearer ${s.access_token}` },
-        body: JSON.stringify({ data: { display_name: newName } })
+        body: JSON.stringify({ data: { display_name: newName, bio: newBio } })
       });
       const d = await r.json();
-      if (!r.ok) throw new Error(d.msg || 'Could not update display name.');
+      if (!r.ok) throw new Error(d.msg || 'Could not update profile.');
       s.user = d;
       saveSession(s);
-      sbFetch(`/rest/v1/profiles?id=eq.${encodeURIComponent(s.user.id)}`, {
-        method: 'PATCH',
-        headers: { Authorization: `Bearer ${s.access_token}` },
-        body: JSON.stringify({ display_name: newName })
-      }).catch(() => {});
+      await upsertProfileRow(s.access_token, {
+        id: s.user.id,
+        display_name: newName,
+        bio: newBio
+      });
       syncAuthUI();
-      setNotice('Display name updated.', 'ok');
+      setNotice('Profile saved.', 'ok');
     } catch (err) {
       setNotice(err.message, 'err');
+    } finally {
+      if (saveBtn) { saveBtn.disabled = false; saveBtn.textContent = 'Save profile'; }
     }
   });
 
   document.getElementById('authSignOut')?.addEventListener('click', () => {
     const s = loadSession();
+    if (s?.user?.id) delete myProfileCache[s.user.id];
     if (getCfg().enabled && s?.access_token) {
       sbFetch('/auth/v1/logout', { method: 'POST', headers: { Authorization: `Bearer ${s.access_token}` } }).catch(() => {});
     }
@@ -638,13 +875,18 @@ export function mountComments() {
     const card = (c, isReply) => {
       const liked = !!likedIds[c.id];
       const role = c.author_role && c.author_role !== 'reader' ? `<span class="badge canon">${esc(c.author_role)}</span>` : '';
+      const ini = (c.author_name || 'R').charAt(0).toUpperCase();
+      const av = c.author_avatar
+        ? `<span class="cmt-av" title="${esc(c.author_bio || '')}"><img src="${esc(c.author_avatar)}" alt=""></span>`
+        : `<span class="cmt-av" title="${esc(c.author_bio || '')}">${esc(ini)}</span>`;
       const sp = c.is_spoiler ? '<span class="badge proposed" data-reveal style="cursor:pointer;margin-bottom:6px">Spoiler · click to reveal</span>' : '';
       const del = uid && c.user_id === uid ? `<button type="button" class="cmt-act" data-cmt-del="${esc(c.id)}">Delete</button>` : '';
       const rep = !isReply ? `<button type="button" class="cmt-act" data-cmt-reply="${esc(c.id)}" data-cmt-author="${esc(c.author_name)}">Reply</button>` : '';
       return `
         <article class="cmt-item${isReply ? ' is-reply' : ''}">
           <div class="cmt-meta">
-            <span class="cmt-author">${esc(c.author_name)}</span>${role}
+            ${av}
+            <span class="cmt-author" title="${esc(c.author_bio || '')}">${esc(c.author_name)}</span>${role}
             <span class="cmt-time">${esc(fmtDate(c.created_at))}</span>
           </div>
           ${sp}
@@ -676,15 +918,20 @@ export function mountComments() {
       const uids = [...new Set(loadedRows.map(x => x.user_id).filter(Boolean))];
       const s = loadSession();
       const [roles, likes] = await Promise.all([
-        uids.length ? sbFetch(`/rest/v1/profiles?id=in.(${uids.join(',')})&select=id,role`).then(x => x.ok ? x.json() : []).catch(() => []) : Promise.resolve([]),
+        uids.length ? sbFetch(`/rest/v1/profiles?id=in.(${uids.join(',')})&select=id,role,avatar_url,bio`).then(x => x.ok ? x.json() : []).catch(() => []) : Promise.resolve([]),
         s?.user && loadedRows.length
           ? sbFetch(`/rest/v1/comment_likes?user_id=eq.${encodeURIComponent(s.user.id)}&comment_id=in.(${loadedRows.map(x => x.id).join(',')})&select=comment_id`, {
               headers: { Authorization: `Bearer ${s.access_token}` }
             }).then(x => x.ok ? x.json() : []).catch(() => [])
           : Promise.resolve([])
       ]);
-      const roleMap = Object.fromEntries((roles || []).map(p => [p.id, p.role]));
-      loadedRows.forEach(row => { row.author_role = roleMap[row.user_id] || ''; });
+      const profMap = Object.fromEntries((roles || []).map(p => [p.id, p]));
+      loadedRows.forEach(row => {
+        const p = profMap[row.user_id];
+        row.author_role = p?.role || '';
+        row.author_avatar = p?.avatar_url || '';
+        row.author_bio = p?.bio || '';
+      });
       likedIds = Object.fromEntries((likes || []).map(l => [l.comment_id, true]));
       render();
     } catch {

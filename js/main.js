@@ -3,7 +3,7 @@
 import { initSkyCanvas } from './canvas.js';
 import { setMotionPref, setSurfacePref, setSheetPref } from './state.js';
 import { initCommandPalette, openCommandPalette, initLorePeek, initLightbox } from './components.js';
-import { initAuthModal } from './community.js';
+import { initAuthModal, openAuthModal } from './community.js';
 import { addRoute, dispatchRoute } from './router.js';
 import { renderHome } from './views/home.js';
 import { renderBook } from './views/book.js';
@@ -147,6 +147,7 @@ addRoute(/^\/gallery(?:\/([a-z0-9]+))?$/, ([book]) => renderGallery(book || 'all
 addRoute(/^\/start$/, () => renderStart());
 addRoute(/^\/about$/, () => renderAbout());
 addRoute(/^\/rights$/, () => renderRights());
+addRoute(/^\/profile$/, () => { renderHome(); openAuthModal(); });
 
 // Bootstrap
 initSkyCanvas();
