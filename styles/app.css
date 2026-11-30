@@ -1289,3 +1289,20 @@ html[data-sheet="paper"] .prose p:first-of-type::first-letter { color: #7a5c28; 
   box-shadow: var(--shadow); transition: transform .16s ease, background .16s ease;
 }
 .back-top-btn:hover { transform: translateY(-2px); background: var(--panel-hover); }
+
+/* Content Protection (deters casual copying/saving of chapters & artwork) */
+.reader-prose,
+.book-cover-lg img,
+.world-cover img,
+.art-card img,
+.lightbox-img {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+.book-cover-lg img,
+.world-cover img,
+.art-card img,
+.lightbox-img {
+  -webkit-user-drag: none;
+}

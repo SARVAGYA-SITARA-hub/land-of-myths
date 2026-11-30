@@ -115,6 +115,21 @@ function initShellPreferences() {
   });
 
 
+  // Deter casual copying/saving of chapter prose and artwork (inputs/comments stay unaffected)
+  const isProtectedTarget = el => !!(
+    el?.closest?.('.reader-prose') ||
+    el?.closest?.('.book-cover-lg, .world-cover, .art-card, .lightbox-dialog')
+  );
+  document.addEventListener('contextmenu', e => {
+    if (isProtectedTarget(e.target)) e.preventDefault();
+  });
+  document.addEventListener('dragstart', e => {
+    if (e.target?.tagName === 'IMG' || isProtectedTarget(e.target)) e.preventDefault();
+  });
+  document.addEventListener('copy', e => {
+    if (e.target?.closest?.('.reader-prose')) e.preventDefault();
+  });
+
   // Focus mode exit button
   document.getElementById('exitFocusBtn')?.addEventListener('click', () => {
     document.body.classList.remove('focus-mode');
