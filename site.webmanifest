@@ -1,15 +1,21 @@
 {
   "name": "Land of Myths",
   "short_name": "Land of Myths",
-  "description": "The holy land of Sarvagya Sitara",
+  "description": "The holy land of Sarvagya Sitara — four worlds, four power systems that must never touch.",
   "start_url": "./",
   "display": "standalone",
-  "background_color": "#0a0c11",
-  "theme_color": "#0a0c11",
+  "background_color": "#07090e",
+  "theme_color": "#07090e",
   "icons": [
     {
-      "src": "https://sarvagya-sitara-hub.github.io/land-of-myths/assets/sigil/sigil-glyph.png",
+      "src": "assets/sigil/sigil-glyph.png",
       "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/sigil/sigil-touch.png",
+      "sizes": "180x180",
       "type": "image/png",
       "purpose": "any"
     }
