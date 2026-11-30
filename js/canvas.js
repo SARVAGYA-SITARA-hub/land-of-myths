@@ -20,15 +20,19 @@ function makeParticle(w, h) {
   return {
     x: Math.random() * w,
     y: Math.random() * h,
-    r: pal.mode === 'petals' ? 2.5 + Math.random() * 3.5 : 0.8 + Math.random() * 1.8,
-    vx: (Math.random() - 0.5) * (pal.mode === 'petals' ? 0.35 : 0.14),
-    vy: pal.mode === 'embers' ? -(0.12 + Math.random() * 0.32)
-      : pal.mode === 'petals' ? (0.22 + Math.random() * 0.42)
-      : pal.mode === 'rain' ? (0.45 + Math.random() * 0.55)
-      : (Math.random() - 0.5) * 0.12,
-    alpha: 0.16 + Math.random() * 0.48,
+    r: pal.mode === 'petals' ? 3.2 + Math.random() * 4.2
+      : pal.mode === 'embers' ? 1.4 + Math.random() * 2.4
+      : 1.0 + Math.random() * 2.0,
+    vx: pal.mode === 'rain' ? -0.32
+      : (Math.random() - 0.5) * (pal.mode === 'petals' ? 0.45 : 0.18),
+    vy: pal.mode === 'embers' ? -(0.22 + Math.random() * 0.42)
+      : pal.mode === 'petals' ? (0.30 + Math.random() * 0.48)
+      : pal.mode === 'rain' ? (1.1 + Math.random() * 0.9)
+      : (Math.random() - 0.5) * 0.14,
+    alpha: 0.28 + Math.random() * 0.56,
+    phase: Math.random() * Math.PI * 2,
     rot: Math.random() * Math.PI * 2,
-    vrot: (Math.random() - 0.5) * 0.02,
+    vrot: (Math.random() - 0.5) * 0.025,
     color
   };
 }
@@ -53,10 +57,14 @@ function draw() {
   const px = (pointer.x - 0.5) * 14;
   const py = (pointer.y - 0.5) * 14;
 
+  const t = performance.now() * 0.001;
   for (let i = 0; i < particles.length; i++) {
     const p = particles[i];
     if (mot === 'full') {
-      p.x += p.vx;
+      const sway = (pal.mode === 'embers' || pal.mode === 'petals')
+        ? Math.sin(t * 1.2 + p.phase) * 0.25
+        : 0;
+      p.x += p.vx + sway;
       p.y += p.vy;
       p.rot += p.vrot;
       if (p.x < -20) p.x = w + 20;
@@ -65,11 +73,12 @@ function draw() {
       if (p.y > h + 20) p.y = -20;
     }
 
-    const dx = p.x + px * (p.r * 0.4);
-    const dy = p.y + py * (p.r * 0.4);
+    const dx = p.x + px * (p.r * 0.45);
+    const dy = p.y + py * (p.r * 0.45);
+    const twinkle = mot === 'full' ? (0.82 + 0.18 * Math.sin(t * 1.6 + p.phase)) : 1;
 
     ctx.save();
-    ctx.globalAlpha = p.alpha;
+    ctx.globalAlpha = p.alpha * twinkle;
     ctx.fillStyle = p.color;
     ctx.strokeStyle = p.color;
 
@@ -77,15 +86,17 @@ function draw() {
       ctx.translate(dx, dy);
       ctx.rotate(p.rot);
       ctx.beginPath();
-      ctx.ellipse(0, 0, p.r * 1.4, p.r * 0.72, 0, 0, Math.PI * 2);
+      ctx.ellipse(0, 0, p.r * 1.45, p.r * 0.72, 0, 0, Math.PI * 2);
       ctx.fill();
     } else if (pal.mode === 'rain') {
-      ctx.lineWidth = 1;
+      ctx.lineWidth = 1.15;
       ctx.beginPath();
       ctx.moveTo(dx, dy);
-      ctx.lineTo(dx - 1.5, dy + 9);
+      ctx.lineTo(dx - 2.4, dy + 13);
       ctx.stroke();
     } else {
+      ctx.shadowColor = p.color;
+      ctx.shadowBlur = pal.mode === 'embers' ? 10 : 6;
       ctx.beginPath();
       ctx.arc(dx, dy, p.r, 0, Math.PI * 2);
       ctx.fill();

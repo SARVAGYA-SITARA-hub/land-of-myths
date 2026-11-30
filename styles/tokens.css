@@ -2,11 +2,12 @@
   /* Core Palette — Nocturnal Obsidian & Peacock Gold */
   --bg: #07090e;
   --bg-elev: #0d111a;
-  --panel: rgba(15, 20, 30, 0.72);
+  --panel: rgba(14, 20, 34, 0.36);
   --panel-solid: #101520;
-  --panel-hover: rgba(24, 31, 46, 0.84);
-  --line: rgba(201, 164, 92, 0.22);
-  --line-soft: rgba(255, 255, 255, 0.08);
+  --panel-hover: rgba(24, 34, 56, 0.52);
+  --line: rgba(201, 164, 92, 0.28);
+  --line-soft: rgba(255, 255, 255, 0.11);
+  --glass-edge: inset 0 1px 0 rgba(255, 255, 255, 0.14), inset 0 0 0 1px rgba(255, 255, 255, 0.04);
 
   --fg: #ede7db;
   --ink-2: #c9c1b2;
@@ -39,7 +40,7 @@
   --wrap-max: 1180px;
   --radius: 14px;
   --radius-sm: 9px;
-  --blur: blur(18px) saturate(135%);
+  --blur: blur(22px) saturate(170%);
   --shadow: 0 22px 60px rgba(0, 0, 0, 0.55);
 }
 
@@ -57,27 +58,27 @@ body[data-world="atth"] {
   --accent: #7f9fbf;
   --accent-2: #b4cde6;
   --accent-soft: rgba(127, 159, 191, 0.18);
-  --aur-a: rgba(127, 159, 191, 0.24);
-  --aur-b: rgba(27, 38, 55, 0.34);
-  --aur-c: rgba(61, 90, 122, 0.24);
+  --aur-a: rgba(96, 152, 214, 0.46);
+  --aur-b: rgba(58, 92, 148, 0.52);
+  --aur-c: rgba(120, 176, 224, 0.36);
 }
 
 body[data-world="killerpetals"] {
   --accent: #c2465e;
   --accent-2: #e78194;
   --accent-soft: rgba(194, 70, 94, 0.18);
-  --aur-a: rgba(192, 57, 43, 0.24);
-  --aur-b: rgba(42, 22, 32, 0.42);
-  --aur-c: rgba(122, 31, 40, 0.24);
+  --aur-a: rgba(194, 62, 88, 0.48);
+  --aur-b: rgba(112, 28, 52, 0.50);
+  --aur-c: rgba(214, 96, 118, 0.34);
 }
 
 body[data-world="alettertogod"] {
   --accent: #8fa4bd;
   --accent-2: #c2d2e3;
   --accent-soft: rgba(143, 164, 189, 0.16);
-  --aur-a: rgba(143, 164, 189, 0.20);
-  --aur-b: rgba(26, 32, 41, 0.36);
-  --aur-c: rgba(74, 92, 114, 0.22);
+  --aur-a: rgba(143, 168, 200, 0.42);
+  --aur-b: rgba(68, 86, 112, 0.46);
+  --aur-c: rgba(168, 188, 214, 0.32);
 }
 
 /* Solid UI Surface Mode */
@@ -85,6 +86,8 @@ html[data-surface="opaque"] {
   --panel: var(--panel-solid);
   --panel-hover: #171e2d;
   --blur: none;
+  --glass-edge: none;
+  --line-soft: rgba(255, 255, 255, 0.08);
 }
 
 /* Motion Reduction */
