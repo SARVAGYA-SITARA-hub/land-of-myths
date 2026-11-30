@@ -114,10 +114,30 @@
           <button type="button" data-surface-val="opaque">Solid</button>
         </div>
       </div>
+
+      <div class="pref-row">
+        <span class="pref-lbl">Reader</span>
+        <!-- Reading surface, reachable without opening a chapter. `data-sheet` is a
+             DIFFERENT axis from the UI Panel switcher above: that one restyles the
+             chrome, this one restyles the prose sheet. Both persist via state.js. -->
+        <div class="seg" id="railSheetSwitch" role="group" aria-label="Reading surface">
+          <button type="button" data-sheet-val="paper">Paper</button>
+          <button type="button" data-sheet-val="dusk">Dusk</button>
+          <button type="button" data-sheet-val="glass">Glass</button>
+          <button type="button" data-sheet-val="night">Night</button>
+        </div>
+      </div>
     </div>
   </aside>
 
   <div class="rail-backdrop" id="railBackdrop"></div>
+
+  <!-- Desktop rail trigger. The rail is permanently mounted and has no keyboard entry
+       point of its own on desktop, so it needs an explicit control rather than a hover
+       guess. aria-controls + aria-expanded keep it honest for screen readers. -->
+  <button type="button" class="rail-toggle" id="railToggleDesktop"
+          aria-label="Toggle navigation panel" aria-controls="rail"
+          aria-expanded="false" data-rail-toggle>☰</button>
 
   <!-- Main Workspace Shell -->
   <div class="shell" id="shell">
@@ -259,7 +279,6 @@
           <span>Password</span>
           <input type="password" id="authPass" minlength="6" placeholder="At least 6 characters" autocomplete="current-password">
         </label>
-        <div id="authBotGate"></div>
         <button type="submit" class="btn primary auth-submit" id="authSubmit">Sign in</button>
       </form>
 

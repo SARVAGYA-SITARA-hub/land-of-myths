@@ -209,6 +209,8 @@ export async function renderReader(bookKey, chParam) {
     const val = btn.getAttribute('data-sheet-val');
     setSheetPref(val);
     document.querySelectorAll('#sheetSwitch button').forEach(b => b.classList.toggle('on', b === btn));
+    // tell the rail switcher to re-sync; it lives outside the reader
+    document.dispatchEvent(new CustomEvent('lom-sheet-change'));
   });
 
   // Typography Studio Drawer

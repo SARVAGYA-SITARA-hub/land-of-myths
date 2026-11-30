@@ -17,9 +17,9 @@
   --accent: #c9a45c;
   --accent-2: #e7c985;
   --accent-soft: rgba(201, 164, 92, 0.16);
-  --aur-a: rgba(201, 164, 92, 0.22);
-  --aur-b: rgba(74, 96, 132, 0.22);
-  --aur-c: rgba(122, 90, 42, 0.18);
+  --aur-a: rgba(201, 164, 92, 0.50);
+  --aur-b: rgba(88, 118, 168, 0.52);
+  --aur-c: rgba(150, 112, 56, 0.42);
 
   /* Typography */
   --font-serif: Georgia, 'Palatino Linotype', 'Book Antiqua', 'Times New Roman', serif;
@@ -28,6 +28,13 @@
 
   /* Layout */
   --rail-w: 244px;
+  /* Rail hover-expand. The rail is permanently visible on desktop, so there was
+     nothing to "open" - and 244px of standing furniture costs a quarter of the
+     window before the prose starts. It now rests as an icon column and expands to
+     full width on hover or keyboard focus. The collapsed width lives in
+     --rail-w-collapsed; everything else (shell margin, progress bar) already
+     derives from --rail-w, so it follows the expanded value for free. */
+  --rail-w-collapsed: 68px;
   --topbar-h: 58px;
   --wrap-max: 1180px;
   --radius: 14px;
@@ -41,9 +48,9 @@ body[data-world="chronicles"] {
   --accent: #c8a35a;
   --accent-2: #ebd094;
   --accent-soft: rgba(200, 163, 90, 0.16);
-  --aur-a: rgba(200, 163, 90, 0.24);
-  --aur-b: rgba(36, 50, 71, 0.30);
-  --aur-c: rgba(111, 82, 34, 0.20);
+  --aur-a: rgba(200, 163, 90, 0.52);
+  --aur-b: rgba(88, 118, 168, 0.50);
+  --aur-c: rgba(150, 112, 56, 0.42);
 }
 
 body[data-world="atth"] {

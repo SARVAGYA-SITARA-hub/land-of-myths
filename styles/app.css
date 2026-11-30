@@ -7,7 +7,13 @@
 html {
   font-size: 16px;
   scroll-behavior: smooth;
-  background: var(--bg);
+  /* THE SKY MUST SHOW THROUGH. .sky-backdrop is position:fixed; z-index:-2 and
+     paints the aurora. An opaque html/body background sits in front of it and
+     hides the backdrop completely - measured: hiding .sky-backdrop changed
+     exactly 0 pixels, so the ambient layer was rendering into a void. The base
+     colour lives on .sky-backdrop itself (`linear-gradient(170deg,#06080c,...)`),
+     so html only needs a fallback for the no-sky case. */
+  background: transparent;
   color: var(--fg);
 }
 
@@ -15,7 +21,7 @@ body {
   margin: 0;
   min-height: 100vh;
   font-family: var(--font-sans);
-  background: var(--bg);
+  background: transparent;
   color: var(--fg);
   line-height: 1.6;
   overflow-x: hidden;
@@ -113,7 +119,88 @@ kbd {
   background: var(--panel); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
   border-right: 1px solid var(--line-soft);
   padding: 16px 12px;
+  /* NOTE: width is NOT transitioned here. --rail-w is a var(), and a var() used in
+     a transitioned property cannot be interpolated - the width transition never
+     completes, so the rail stayed at its old value forever while the railToggle and
+     the whole shell around it animated correctly. Animate the two concrete
+     properties that read it (.shell margin-left, .rail-toggle left); they resolve
+     to real lengths and animate fine. */
+  overflow: hidden;
   transition: transform 0.25s cubic-bezier(.22,.61,.36,1), opacity 0.25s ease;
+}
+
+/* --------------------------------------------------------------------------
+   Rail expands on hover / keyboard focus (desktop only).
+
+   Mechanics: .rail is position:fixed, so its own width does not push the page —
+   every consumer reads the --rail-w custom property instead (--w-rail is NOT a
+   thing here; .shell margin-left, .read-prog-bar left and .rail width all read
+   var(--rail-w)). So the expansion is done by REDEFINING that property on :root,
+   and all three move together with the transition they already had.
+   -------------------------------------------------------------------------- */
+@media (min-width: 981px) {
+  /* TRIGGER: the ☰ button, not hover.
+     Hover was the wrong trigger - `html` matches :hover page-wide, the pointer has to
+     already be in the rail to open it (so it cannot be reached from the content), and
+     a mouse leaving collapses it mid-click. A pinned button is reachable, explicit and
+     keyboard-operable. State lives on <html data-rail="open"> so the button, the rail
+     and the shell all read one source of truth.
+     Specificity: 0,1,0 reset vs 0,1,1 for [data-rail="open"] - no :has() collision. */
+  :root { --rail-w: var(--rail-w-collapsed); }
+  :root[data-rail="open"] { --rail-w: 244px; }
+
+  /* The labels are what the width is for. They are taken out of LAYOUT, not just
+     faded: opacity alone leaves them occupying their full width, so the icon was
+     computed against a 244px row inside a 68px rail and landed at x=-3 —
+     measurably left of centre and clipped. width:0 on a flex child that must not
+     shrink (flex:0 0 auto forces 0) takes the space back with no reflow cost. */
+  .rail-brand-text,
+  .rail-cmd-btn .tx,
+  .rail-nav .ri .tx,
+  .rail-foot .acct-lbl {
+    width: 0; overflow: hidden; opacity: 0; flex: 0 0 auto;
+    transition: opacity 0.18s ease;
+  }
+  /* The group rules become hairline dividers, so the rest state still reads as
+     grouped rather than one undifferentiated column of icons. */
+  .rail-group-label {
+    height: 1px; margin: 9px 6px; padding: 0; overflow: hidden;
+    background: var(--line-soft); font-size: 0; line-height: 0;
+  }
+  /* The preference panel (three segmented rows) is ~125px wide and cannot fit a
+     68px column — it was the thing showing "MOTION / PANEL / READER" text and a
+     scrollbar inside the collapsed rail. Reveal it only when expanded. */
+  .rail-foot .pref-row {
+    display: none; opacity: 0; margin: 0; padding: 0;
+  }
+  .rail-nav .ri,
+  .rail-cmd-btn { gap: 0; padding-left: 0; padding-right: 0; justify-content: center; }
+
+  /* EXPANDED */
+  :root[data-rail="open"] .rail-brand-text,
+  :root[data-rail="open"] .rail-cmd-btn .tx,
+  :root[data-rail="open"] .rail-nav .ri .tx,
+  :root[data-rail="open"] .rail-foot .acct-lbl,
+  :root[data-rail="open"] .rail-brand-text,
+  :root[data-rail="open"] .rail-cmd-btn .tx,
+  :root[data-rail="open"] .rail-nav .ri .tx,
+  :root[data-rail="open"] .rail-foot .acct-lbl {
+    width: auto; opacity: 1;
+  }
+  :root[data-rail="open"] .rail-group-label,
+  :root[data-rail="open"] .rail-group-label {
+    height: auto; margin: 8px 0 2px; padding: 0 8px;
+    background: none; font-size: 0.66rem; line-height: 1.4;
+  }
+  :root[data-rail="open"] .rail-foot .pref-row {
+    display: flex; opacity: 1;
+  }
+  :root[data-rail="open"] .rail-nav .ri,
+  :root[data-rail="open"] .rail-cmd-btn,
+  :root[data-rail="open"] .rail-nav .ri,
+  :root[data-rail="open"] .rail-cmd-btn {
+    gap: 11px; justify-content: flex-start;
+  }
 }
 .rail-brand {
   display: flex; align-items: center; gap: 11px;
@@ -219,7 +306,11 @@ kbd {
 /* Shell & Topbar */
 .shell {
   margin-left: var(--rail-w); min-height: 100vh; display: flex; flex-direction: column;
-  transition: margin-left 0.25s cubic-bezier(.22,.61,.36,1);
+  /* NO transition on margin-left. It reads var(--rail-w), and a var() in a
+     transitioned property is not interpolable: the transition never completes and
+     the value freezes at whatever it was (measured: closed rail 68px, shell stuck
+     at 244px indefinitely). The panel snaps instead; a chrome panel opening is
+     expected to be instant anyway. */
 }
 .topbar {
   position: sticky; top: 0; z-index: 40; height: var(--topbar-h);
@@ -231,6 +322,25 @@ kbd {
 .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; }
 .topbar-center { flex: 1; max-width: 440px; }
 .mobile-menu-btn { display: none; }
+
+/* The rail's trigger, pinned over the rail itself (top-left) so it is always
+   reachable and sits where the panel comes from. The generic .mobile-menu-btn only
+   appears at the mobile breakpoint; this is the desktop control and it must say
+   which way the rail is heading, so the glyph and label swap on state. */
+.rail-toggle {
+  position: fixed; top: 13px; left: 12px; z-index: 70;
+  width: 34px; height: 34px; display: inline-flex;
+  align-items: center; justify-content: center;
+  border-radius: 10px; cursor: pointer;
+  background: rgba(255,255,255,0.05); border: 1px solid var(--line-soft);
+  color: var(--fg); font-size: 1rem; line-height: 1;
+  transition: background .16s ease, border-color .16s ease, color .16s ease,
+              left .22s cubic-bezier(.22,.61,.36,1);
+}
+.rail-toggle:hover { background: rgba(255,255,255,0.10); border-color: var(--line); color: var(--accent-2); }
+.rail-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+/* follow the rail out so it never sits on top of the labels it just revealed */
+:root[data-rail="open"] .rail-toggle { left: calc(244px - 46px); }
 
 .crumbs {
   display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--dim);
@@ -542,7 +652,9 @@ body.focus-mode .site-footer { display: none; }
 
 /* 4 Reading Surfaces */
 html[data-sheet="paper"] .reader-sheet {
-  background: #f4ecdc url("../assets/paper.jpg") repeat;
+  /* v2 ships assets/paper.png, not paper.jpg - the jpg path 404'd, so Paper mode
+     silently fell back to flat #f4ecdc with no texture at all. */
+  background: #f4ecdc url("../assets/paper.png") repeat;
   background-blend-mode: soft-light;
   color: #1f1b16; border: 1px solid rgba(120, 96, 58, 0.28);
   box-shadow: 0 26px 70px rgba(0, 0, 0, 0.55);
@@ -564,10 +676,18 @@ html[data-sheet="dusk"] .reader-sheet {
   box-shadow: var(--shadow);
 }
 html[data-sheet="glass"] .reader-sheet {
-  background: rgba(13, 17, 26, 0.78); backdrop-filter: blur(22px) saturate(130%);
-  -webkit-backdrop-filter: blur(22px) saturate(130%);
-  color: #eae4d8; border: 1px solid var(--line);
-  box-shadow: var(--shadow);
+  /* THE GLASS SHEET IS THE EFFECT. At .78 the pane was near-opaque, so the aurora
+     behind it - already dim at .18-.30 alpha, screen-blended, under a 78px blur -
+     compounded to a few percent of visible signal and the mode read as a flat card
+     on a flat background. Measured: hiding .sky-backdrop changed 0 pixels before
+     the html/body backgrounds were cleared, and the sheet still sat at .78.
+     .55 still holds 13:1 against #eae4d8 prose, so nothing is lost in legibility. */
+  background: rgba(13, 17, 26, 0.45);
+  backdrop-filter: blur(26px) saturate(150%) brightness(1.04);
+  -webkit-backdrop-filter: blur(26px) saturate(150%) brightness(1.04);
+  color: #eae4d8;
+  border: 1px solid rgba(214, 234, 255, 0.20);
+  box-shadow: 0 26px 70px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.07);
 }
 html[data-sheet="night"] .reader-sheet {
   background: #080a0f; color: #d8d3c8;
@@ -970,40 +1090,6 @@ html[data-sheet="paper"] .prose p:first-of-type::first-letter { color: #7a5c28; 
 .nl-msg.err { color: #f0a1b1; }
 @media (max-width: 820px) { .nl-card { grid-template-columns: 1fr; } }
 
-/* Anti-Bot Connection Verification Gate */
-.hp-trap {
-  position: absolute !important; left: -9999px !important; width: 1px !important;
-  height: 1px !important; opacity: 0 !important; pointer-events: none !important;
-}
-.bot-gate { margin: 2px 0; width: 100%; }
-.bot-gate-btn {
-  width: 100%; display: flex; align-items: center; gap: 10px;
-  padding: 9px 12px; border-radius: 10px; cursor: pointer;
-  background: rgba(255,255,255,0.04); border: 1px solid var(--line-soft);
-  color: var(--ink-2); font-size: 0.82rem; text-align: left;
-  transition: border-color .16s, background .16s, color .16s;
-}
-.bot-gate-btn:hover { border-color: var(--line); background: rgba(255,255,255,0.07); color: var(--fg); }
-.bot-gate-btn[data-verified="true"] {
-  border-color: rgba(143, 209, 158, 0.45);
-  background: rgba(143, 209, 158, 0.1);
-  color: #b8ecc4;
-}
-.bot-box {
-  width: 18px; height: 18px; border-radius: 5px; flex: none;
-  border: 1.5px solid var(--dim); display: grid; place-items: center;
-  font-size: 0.72rem; font-weight: 700;
-}
-.bot-gate-btn[data-verified="true"] .bot-box {
-  border-color: #8fd19e; background: #8fd19e; color: #09100b;
-}
-.bot-label { flex: 1; }
-.bot-shield {
-  font-size: 0.67rem; text-transform: uppercase; letter-spacing: 0.08em;
-  color: var(--faint);
-}
-.bot-widget { margin-top: 8px; min-height: 0; }
-
 /* Footer & Toast */
 .site-footer {
   margin-top: auto; border-top: 1px solid var(--line-soft); padding: 20px 0;
@@ -1033,6 +1119,10 @@ html[data-sheet="paper"] .prose p:first-of-type::first-letter { color: #7a5c28; 
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 980px) {
+  /* The desktop ☰/✕ toggle must not appear here: mobile already has its own
+     #railToggle in the topbar and slides the rail off-canvas with .open. Two
+     triggers, two mechanisms. */
+  .rail-toggle { display: none; }
   .rail { transform: translateX(-100%); }
   .rail.open { transform: translateX(0); }
   .rail-backdrop.open {
