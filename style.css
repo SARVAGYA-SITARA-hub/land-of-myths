@@ -8,6 +8,7 @@
   --line:#232936;
   --line-soft:#1c2230;
   --ink:#e9eaf0;
+  --fg:#e9eaf0;
   --ink-2:#c2c7d4;
   --dim:#8b94a6;
   --faint:#606a7d;
@@ -36,6 +37,21 @@ body{
 a{color:var(--gold-2);text-decoration:none;transition:color .12s}
 a:hover{color:#fff}
 img{max-width:100%;display:block}
+main{display:block}
+.shell>main{flex:1 0 auto}
+.skip-link{
+  position:fixed;left:14px;top:-80px;z-index:250;
+  padding:9px 14px;border-radius:7px;font-size:.82rem;font-weight:500;
+  background:#141821;color:var(--gold-2);border:1px solid var(--gold);
+  box-shadow:0 10px 28px rgba(0,0,0,.6);transition:top .15s;
+}
+.skip-link:focus{top:12px;outline:2px solid var(--gold-2);outline-offset:2px}
+.btn:focus-visible,.book:focus-visible,.chap:focus-visible,.ri:focus-visible,
+.bm-btn:focus-visible,.chend-top a:focus-visible,.toc-tab:focus-visible,
+.toc-row:focus-visible,.chchip:focus-visible,.cc:focus-visible,.dp-row:focus-visible,
+.rail-toggle:focus-visible,.follow-row a:focus-visible{
+  outline:2px solid var(--gold);outline-offset:2px;
+}
 ::selection{background:rgba(201,164,92,.28);color:#fff}
 
 /* scrollbars */
@@ -198,14 +214,14 @@ h1.display em{font-style:italic;color:var(--gold-2)}
 .btn.ghost:hover{border-color:var(--gold);color:var(--gold-2)}
 
 /* ============================================================ book landing hero */
-.hero-grid{
+.bookhero .hero-grid{
   display:grid;grid-template-columns:236px minmax(0,1fr);
   gap:52px;align-items:center;
 }
 @media(max-width:760px){
-  .hero-grid{grid-template-columns:1fr;gap:28px;justify-items:center;text-align:center}
-  .hero-grid .hero-txt{text-align:center}
-  .hero-grid .cta{justify-content:center}
+  .bookhero .hero-grid{grid-template-columns:1fr;gap:28px;justify-items:center;text-align:center}
+  .bookhero .hero-grid .hero-txt{text-align:center}
+  .bookhero .hero-grid .cta{justify-content:center}
 }
 .hero-cover{display:flex;flex-direction:column;align-items:center;gap:14px}
 .hero-cover img{
@@ -236,6 +252,7 @@ h1.display em{font-style:italic;color:var(--gold-2)}
 
 /* ============================================================ book cards */
 .books{display:grid;grid-template-columns:repeat(auto-fit,minmax(360px,1fr));gap:24px;padding:60px 0}
+.books:has(> #continueCard[style*="display:none"]:only-child){display:none;padding:0;margin:0}
 /* a 360px minimum cannot fit a 380px phone once .wrap padding is counted */
 @media(max-width:560px){
   .books{grid-template-columns:minmax(0,1fr);gap:18px;padding:36px 0}
@@ -2118,7 +2135,7 @@ html[data-motion="calm"] body.home .win .lamp2{animation-duration:47s,180s}
 }
 
 /* ---- placement: the home hero */
-.hero-grid{
+.home .hero-grid{
   display:grid;
   grid-template-columns:minmax(0,1fr) auto;
   gap:clamp(20px,4vw,64px);
@@ -2133,7 +2150,7 @@ html[data-motion="calm"] body.home .win .lamp2{animation-duration:47s,180s}
   50%    {transform:translateY(-14px)}
 }
 @media (max-width:900px){
-  .hero-grid{grid-template-columns:minmax(0,1fr)}
+  .home .hero-grid{grid-template-columns:minmax(0,1fr)}
   .hero-sigil{
     justify-self:center;order:-1;
     width:clamp(180px,46vw,260px);
@@ -2235,10 +2252,10 @@ html[data-motion="calm"] .sigil-flow-b{display:none}
    pages you read prose on. `:has` is supported everywhere `backdrop-filter` is. */
 html[data-sheet="glass"]:has(body.reading){
   background:
-    radial-gradient(circle 43.7px at 18.32% 56.49%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),radial-gradient(circle 43.3px at 73.35% 93.16%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),radial-gradient(circle 26.8px at 50.10% 95.87%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),radial-gradient(circle 24.5px at 69.53% 24.94%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),radial-gradient(circle 40.1px at 52.44% 31.73%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),radial-gradient(circle 27.5px at 75.95% 26.16%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),radial-gradient(circle 31.7px at 31.58% 81.83%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),radial-gradient(circle 32.3px at 47.17% 63.38%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),radial-gradient(circle 36.3px at 23.84% 97.21%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),radial-gradient(circle 27.6px at 52.95% 29.72%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),radial-gradient(circle 29.1px at 42.98% 73.87%,rgba(244,248,255,.14) 0%,rgba(244,248,255,.14) 34%,transparent 96%),
-    radial-gradient(circle 24.7px at 28.52% 90.21%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 25.4px at 25.79% 79.84%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 25.9px at 5.58% 28.63%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 25.9px at 96.05% 19.46%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 24.7px at 32.88% 71.21%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 18.0px at 28.55% 47.88%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 22.3px at 0.66% 96.19%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 16.4px at 12.25% 43.02%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 16.3px at 72.60% 81.01%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 19.2px at 72.27% 99.92%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 19.7px at 12.38% 81.67%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 20.2px at 71.01% 60.18%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 15.4px at 73.92% 56.57%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 17.5px at 42.71% 11.16%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 19.1px at 62.82% 3.95%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 19.7px at 90.41% 11.26%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 19.2px at 81.00% 9.25%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 24.6px at 40.67% 68.32%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 23.9px at 65.10% 10.71%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),radial-gradient(circle 18.5px at 84.85% 70.82%,rgba(226,236,255,.22) 0%,rgba(226,236,255,.22) 35%,transparent 100%),
-    radial-gradient(circle 14.6px at 81.16% 63.33%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 12.1px at 15.71% 86.40%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 13.8px at 32.62% 90.87%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 10.4px at 77.17% 54.50%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 12.9px at 58.80% 44.65%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 10.2px at 63.27% 77.00%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 9.7px at 19.06% 2.27%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 13.6px at 70.81% 90.54%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 14.4px at 76.60% 44.53%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 11.9px at 74.67% 97.20%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 12.6px at 67.26% 33.19%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 10.6px at 58.53% 95.38%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 9.5px at 67.68% 85.69%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 9.8px at 46.71% 46.84%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 14.0px at 47.14% 16.75%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 14.0px at 92.49% 84.38%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 14.2px at 8.36% 95.01%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 11.7px at 81.95% 34.24%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 10.5px at 50.86% 41.75%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 10.2px at 52.21% 5.22%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 9.7px at 74.32% 31.05%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 12.3px at 47.27% 97.48%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 12.1px at 2.58% 69.79%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 12.9px at 62.01% 5.58%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 11.4px at 86.36% 1.01%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 13.9px at 37.07% 0.08%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 9.8px at 72.38% 68.39%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 12.1px at 47.65% 88.18%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 11.7px at 63.04% 30.49%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 14.5px at 29.91% 27.16%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 12.8px at 35.14% 11.79%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 11.7px at 30.73% 14.78%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 13.3px at 32.04% 97.73%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),radial-gradient(circle 13.0px at 72.67% 41.44%,rgba(206,224,255,.30) 0%,rgba(206,224,255,.30) 35%,transparent 100%),
-    radial-gradient(60% 45% at 78% 12%,rgba(96,132,178,.16),transparent 68%),radial-gradient(55% 40% at 18% 82%,rgba(150,120,70,.10),transparent 70%),radial-gradient(120% 90% at 50% 50%,#0a0f1a 0%,#070a12 55%,#05070d 100%);
+    url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='320' height='320'><circle cx='34' cy='52' r='1.1' fill='%23dce8ff' fill-opacity='.34'/><circle cx='118' cy='28' r='.8' fill='%23ffffff' fill-opacity='.22'/><circle cx='210' cy='76' r='1.3' fill='%23dce8ff' fill-opacity='.28'/><circle cx='286' cy='42' r='.9' fill='%23ffffff' fill-opacity='.26'/><circle cx='66' cy='148' r='.9' fill='%23ffffff' fill-opacity='.24'/><circle cx='164' cy='132' r='1.4' fill='%23cfe0ff' fill-opacity='.30'/><circle cx='252' cy='174' r='1.0' fill='%23ffffff' fill-opacity='.22'/><circle cx='48' cy='238' r='1.2' fill='%23dce8ff' fill-opacity='.29'/><circle cx='142' cy='264' r='.8' fill='%23ffffff' fill-opacity='.21'/><circle cx='232' cy='248' r='1.3' fill='%23cfe0ff' fill-opacity='.32'/><circle cx='298' cy='292' r='.9' fill='%23ffffff' fill-opacity='.24'/><circle cx='188' cy='296' r='1.0' fill='%23dce8ff' fill-opacity='.20'/></svg>") 0 0 / 320px 320px repeat fixed,
+    radial-gradient(60% 45% at 78% 12%,rgba(96,132,178,.16),transparent 68%),
+    radial-gradient(55% 40% at 18% 82%,rgba(150,120,70,.10),transparent 70%),
+    radial-gradient(120% 90% at 50% 50%,#0a0f1a 0%,#070a12 55%,#05070d 100%);
   background-attachment:fixed;
 }
 /* the body must not paint over the sky */
@@ -2280,7 +2297,7 @@ html[data-sheet="glass"] body.reading .reader{
   margin-bottom:clamp(24px,4vh,56px);
   background:
     linear-gradient(158deg,rgba(214,234,255,.07),rgba(214,234,255,.015) 44%,transparent 74%),
-    rgba(11,16,25,.56);
+    rgba(11,16,25,.68);
   border:1px solid rgba(196,220,250,.17);
   border-radius:15px;
   box-shadow:
@@ -2289,18 +2306,9 @@ html[data-sheet="glass"] body.reading .reader{
     inset 0 0 60px rgba(120,160,210,.06),
     0 26px 74px rgba(3,6,14,.58),
     0 2px 10px rgba(3,6,14,.34);
-  -webkit-backdrop-filter:blur(7px) saturate(118%);
-          backdrop-filter:blur(7px) saturate(118%);
-/* Blur RADIUS is not what costs: 7px, 4px, 2px and saturate-only all measured
-   ~35ms per frame in glass mode. The cost is the filtered AREA - this pane is
-   720 x ~13,600px, so ~9.8 megapixels are filtered when only ~1080 rows are ever
-   visible. `will-change:backdrop-filter` was tried here and made it worse (37ms
-   vs 31ms), so it is deliberately absent.
-
-   What is left is the intrinsic price of a full-column frosted pane on this GPU
-   (measured: glass ~31ms/frame vs paper ~17ms on Intel UHD 620). It is a
-   tenth of what it was - the 260s starfield repaint was 270ms of the 301 - and
-   the remaining gap is the blur itself. Removing it would stop it being glass. */
+  /* .paper already provides the full-viewport frosted backdrop-filter over the
+     starfield; omitting a second 9.8-megapixel backdrop-filter on .reader avoids
+     double-blurring every scroll frame while keeping the exact glass plate look. */
 }
 /* a sheen across the top-left corner, the way light catches a pane edge */
 html[data-sheet="glass"] body.reading .reader::before{
@@ -2429,45 +2437,61 @@ html[data-sheet="night"] body.reading .bm-btn{
 }
 /* the label must sit OUTSIDE the bordered pill. As a ::before on .sheet-sw it
    landed inside the border and read as a fourth option. */
-.sheet-wrap{
+.sheet-wrap,.fs-wrap{
   display:flex;align-items:center;justify-content:center;gap:10px;
   margin:22px 0 0;flex-wrap:wrap;
 }
-.sheet-wrap .lbl{
+.fs-wrap{margin-top:10px}
+.sheet-wrap .lbl,.fs-wrap .lbl{
   font-size:.6rem;letter-spacing:.17em;text-transform:uppercase;
   color:#8a7444;white-space:nowrap;
 }
-html[data-sheet="glass"] .sheet-wrap .lbl{color:#9fb0c6}
-html[data-sheet="night"] .sheet-wrap .lbl{color:#948872}
+html[data-sheet="glass"] .sheet-wrap .lbl,
+html[data-sheet="glass"] .fs-wrap .lbl{color:#9fb0c6}
+html[data-sheet="night"] .sheet-wrap .lbl,
+html[data-sheet="night"] .fs-wrap .lbl{color:#948872}
 .sheet-sw{margin:0}
-.sheet-sw button{
+.fs-sw{
+  display:inline-flex;align-items:center;gap:2px;margin:0;padding:3px;
+  border:1px solid rgba(120,98,60,.34);border-radius:999px;
+  background:rgba(255,255,255,.10);
+}
+.sheet-sw button,.fs-sw button{
   font:inherit;font-size:.68rem;letter-spacing:.10em;text-transform:uppercase;
   padding:5px 13px;border:0;border-radius:999px;cursor:pointer;
-  background:none;color:#7a6437;transition:background .15s,color .15s;
+  background:none;color:#7a6437;transition:background .15s,color .15s,opacity .15s;
 }
-.sheet-sw button:hover{color:#5b4a28;background:rgba(120,98,60,.10)}
+.fs-sw button{padding:4px 11px;font-variant-numeric:tabular-nums}
+.fs-sw button:disabled{opacity:.4;cursor:default}
+.sheet-sw button:hover,.fs-sw button:hover:not(:disabled){color:#5b4a28;background:rgba(120,98,60,.10)}
 /* the active state must be unmistakable - it is a persisted setting, not a hover */
 .sheet-sw button.on{
   background:#7d5a1c;color:#fdf6e6;font-weight:600;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 1px 3px rgba(0,0,0,.28);
 }
 /* on glass and night the control rides on the dark pane, so it inverts with it */
-html[data-sheet="glass"] .sheet-sw{
+html[data-sheet="glass"] .sheet-sw,
+html[data-sheet="glass"] .fs-sw{
   border-color:rgba(196,220,250,.22);background:rgba(196,220,250,.07);
 }
 html[data-sheet="glass"] .sheet-sw::before{color:#9fb0c6}
-html[data-sheet="glass"] .sheet-sw button{color:#b6a98f}
-html[data-sheet="glass"] .sheet-sw button:hover{color:#e2d6be;background:rgba(196,220,250,.10)}
+html[data-sheet="glass"] .sheet-sw button,
+html[data-sheet="glass"] .fs-sw button{color:#b6a98f}
+html[data-sheet="glass"] .sheet-sw button:hover,
+html[data-sheet="glass"] .fs-sw button:hover:not(:disabled){color:#e2d6be;background:rgba(196,220,250,.10)}
 html[data-sheet="glass"] .sheet-sw button.on{
   background:rgba(217,184,120,.92);color:#241a08;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.40),0 1px 4px rgba(0,0,0,.30);
 }
-html[data-sheet="night"] .sheet-sw{
+html[data-sheet="night"] .sheet-sw,
+html[data-sheet="night"] .fs-sw{
   border-color:rgba(255,255,255,.15);background:rgba(255,255,255,.05);
 }
 html[data-sheet="night"] .sheet-sw::before{color:#948872}
-html[data-sheet="night"] .sheet-sw button{color:#a3967d}
-html[data-sheet="night"] .sheet-sw button:hover{color:#d8cbb2;background:rgba(255,255,255,.07)}
+html[data-sheet="night"] .sheet-sw button,
+html[data-sheet="night"] .fs-sw button{color:#a3967d}
+html[data-sheet="night"] .sheet-sw button:hover,
+html[data-sheet="night"] .fs-sw button:hover:not(:disabled){color:#d8cbb2;background:rgba(255,255,255,.07)}
 html[data-sheet="night"] .sheet-sw button.on{
   background:rgba(217,184,120,.90);color:#241a08;
   box-shadow:inset 0 1px 0 rgba(255,255,255,.36),0 1px 4px rgba(0,0,0,.28);
