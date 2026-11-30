@@ -140,21 +140,13 @@ kbd {
    and all three move together with the transition they already had.
    -------------------------------------------------------------------------- */
 @media (min-width: 981px) {
-  /* TRIGGER: the ☰ button, not hover.
-     Hover was the wrong trigger - `html` matches :hover page-wide, the pointer has to
-     already be in the rail to open it (so it cannot be reached from the content), and
-     a mouse leaving collapses it mid-click. A pinned button is reachable, explicit and
-     keyboard-operable. State lives on <html data-rail="open"> so the button, the rail
-     and the shell all read one source of truth.
-     Specificity: 0,1,0 reset vs 0,1,1 for [data-rail="open"] - no :has() collision. */
   :root { --rail-w: var(--rail-w-collapsed); }
   :root[data-rail="open"] { --rail-w: 244px; }
 
-  /* The labels are what the width is for. They are taken out of LAYOUT, not just
-     faded: opacity alone leaves them occupying their full width, so the icon was
-     computed against a 244px row inside a 68px rail and landed at x=-3 —
-     measurably left of centre and clipped. width:0 on a flex child that must not
-     shrink (flex:0 0 auto forces 0) takes the space back with no reflow cost. */
+  .rail { padding: 14px 10px; }
+  .rail-brand {
+    justify-content: center; gap: 0; padding: 4px 0 14px;
+  }
   .rail-brand-text,
   .rail-cmd-btn .tx,
   .rail-nav .ri .tx,
@@ -162,45 +154,63 @@ kbd {
     width: 0; overflow: hidden; opacity: 0; flex: 0 0 auto;
     transition: opacity 0.18s ease;
   }
-  /* The group rules become hairline dividers, so the rest state still reads as
-     grouped rather than one undifferentiated column of icons. */
+  .rail-cmd-btn kbd { display: none; }
   .rail-group-label {
-    height: 1px; margin: 9px 6px; padding: 0; overflow: hidden;
+    width: 24px; height: 1px; margin: 8px auto; padding: 0; overflow: hidden;
     background: var(--line-soft); font-size: 0; line-height: 0;
   }
-  /* The preference panel (three segmented rows) is ~125px wide and cannot fit a
-     68px column — it was the thing showing "MOTION / PANEL / READER" text and a
-     scrollbar inside the collapsed rail. Reveal it only when expanded. */
   .rail-foot .pref-row {
     display: none; opacity: 0; margin: 0; padding: 0;
   }
-  .rail-nav .ri,
-  .rail-cmd-btn { gap: 0; padding-left: 0; padding-right: 0; justify-content: center; }
+  .rail-nav { scrollbar-width: none; }
+  .rail-nav::-webkit-scrollbar { display: none; }
+  .rail-cmd-btn {
+    width: 42px; height: 38px; margin: 12px auto 8px; padding: 0;
+    gap: 0; justify-content: center; border-radius: 10px;
+  }
+  .rail-nav .ri {
+    width: 42px; height: 38px; margin: 0 auto; padding: 0;
+    gap: 0; justify-content: center; border-radius: 10px;
+  }
+  .rail-nav .world-dot { margin: 0; }
+  .rail-foot { align-items: center; }
+  .rail-foot .rail-acct-btn {
+    width: 42px; height: 40px; margin: 0 auto; padding: 0;
+    gap: 0; justify-content: center; border-radius: 10px;
+  }
 
   /* EXPANDED */
-  :root[data-rail="open"] .rail-brand-text,
-  :root[data-rail="open"] .rail-cmd-btn .tx,
-  :root[data-rail="open"] .rail-nav .ri .tx,
-  :root[data-rail="open"] .rail-foot .acct-lbl,
+  :root[data-rail="open"] .rail { padding: 16px 12px; }
+  :root[data-rail="open"] .rail-brand {
+    justify-content: flex-start; gap: 11px; padding: 6px 8px 14px;
+  }
   :root[data-rail="open"] .rail-brand-text,
   :root[data-rail="open"] .rail-cmd-btn .tx,
   :root[data-rail="open"] .rail-nav .ri .tx,
   :root[data-rail="open"] .rail-foot .acct-lbl {
     width: auto; opacity: 1;
   }
-  :root[data-rail="open"] .rail-group-label,
+  :root[data-rail="open"] .rail-cmd-btn kbd { display: inline-block; }
   :root[data-rail="open"] .rail-group-label {
-    height: auto; margin: 8px 0 2px; padding: 0 8px;
+    width: auto; height: auto; margin: 8px 0 2px; padding: 0 8px;
     background: none; font-size: 0.66rem; line-height: 1.4;
   }
+  :root[data-rail="open"] .rail-foot { align-items: stretch; }
   :root[data-rail="open"] .rail-foot .pref-row {
     display: flex; opacity: 1;
   }
-  :root[data-rail="open"] .rail-nav .ri,
-  :root[data-rail="open"] .rail-cmd-btn,
-  :root[data-rail="open"] .rail-nav .ri,
   :root[data-rail="open"] .rail-cmd-btn {
-    gap: 11px; justify-content: flex-start;
+    width: 100%; height: auto; margin: 12px 0 8px; padding: 8px 10px;
+    gap: 8px; justify-content: flex-start; border-radius: var(--radius-sm);
+  }
+  :root[data-rail="open"] .rail-nav .ri {
+    width: auto; height: auto; margin: 0; padding: 8px 10px;
+    gap: 10px; justify-content: flex-start; border-radius: var(--radius-sm);
+  }
+  :root[data-rail="open"] .rail-nav .world-dot { margin: 0 4px; }
+  :root[data-rail="open"] .rail-foot .rail-acct-btn {
+    width: 100%; height: auto; margin: 0; padding: 8px 10px;
+    gap: 9px; justify-content: flex-start; border-radius: var(--radius-sm);
   }
 }
 .rail-brand {
@@ -322,26 +332,11 @@ kbd {
 }
 .topbar-left, .topbar-right { display: flex; align-items: center; gap: 10px; }
 .topbar-center { flex: 1; max-width: 440px; }
-.mobile-menu-btn { display: none; }
-
-/* The rail's trigger, pinned over the rail itself (top-left) so it is always
-   reachable and sits where the panel comes from. The generic .mobile-menu-btn only
-   appears at the mobile breakpoint; this is the desktop control and it must say
-   which way the rail is heading, so the glyph and label swap on state. */
-.rail-toggle {
-  position: fixed; top: 13px; left: 12px; z-index: 70;
-  width: 34px; height: 34px; display: inline-flex;
-  align-items: center; justify-content: center;
-  border-radius: 10px; cursor: pointer;
-  background: rgba(255,255,255,0.05); border: 1px solid var(--line-soft);
-  color: var(--fg); font-size: 1rem; line-height: 1;
-  transition: background .16s ease, border-color .16s ease, color .16s ease,
-              left .22s cubic-bezier(.22,.61,.36,1);
+.rail-menu-btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  width: 34px; height: 34px; padding: 0; border-radius: 10px;
+  font-size: 1rem; line-height: 1; flex: none;
 }
-.rail-toggle:hover { background: rgba(255,255,255,0.10); border-color: var(--line); color: var(--accent-2); }
-.rail-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-/* follow the rail out so it never sits on top of the labels it just revealed */
-:root[data-rail="open"] .rail-toggle { left: calc(244px - 46px); }
 
 .crumbs {
   display: flex; align-items: center; gap: 8px; font-size: 0.84rem; color: var(--dim);
@@ -1120,10 +1115,6 @@ html[data-sheet="paper"] .prose p:first-of-type::first-letter { color: #7a5c28; 
    Responsive Breakpoints
    ========================================================================== */
 @media (max-width: 980px) {
-  /* The desktop ☰/✕ toggle must not appear here: mobile already has its own
-     #railToggle in the topbar and slides the rail off-canvas with .open. Two
-     triggers, two mechanisms. */
-  .rail-toggle { display: none; }
   .rail { transform: translateX(-100%); }
   .rail.open { transform: translateX(0); }
   .rail-backdrop.open {
@@ -1131,7 +1122,6 @@ html[data-sheet="paper"] .prose p:first-of-type::first-letter { color: #7a5c28; 
   }
   .shell { margin-left: 0; }
   .read-prog-bar { left: 0; }
-  .mobile-menu-btn { display: inline-flex; }
   .hero-grid, .world-grid, .book-hero-grid, .codex-layout, .explorer-strip {
     grid-template-columns: 1fr;
   }

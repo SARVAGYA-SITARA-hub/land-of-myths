@@ -67,7 +67,7 @@
       </span>
     </a>
 
-    <button type="button" class="rail-cmd-btn" id="openCmdRail" aria-label="Open quick search">
+    <button type="button" class="rail-cmd-btn" id="openCmdRail" aria-label="Open quick search" title="Search &amp; jump (/)">
       <span class="ic">⌕</span>
       <span class="tx">Search &amp; jump…</span>
       <kbd>/</kbd>
@@ -75,25 +75,25 @@
 
     <nav class="rail-nav" id="railNav">
       <div class="rail-group-label">Sanctuary</div>
-      <a href="#/" class="ri" data-route="home"><span class="ic">◇</span><span class="tx">Library</span></a>
-      <a href="#/start" class="ri" data-route="start"><span class="ic">▸</span><span class="tx">Start Here</span></a>
-      <a href="#/atlas" class="ri" data-route="atlas"><span class="ic">⌖</span><span class="tx">World Atlas</span></a>
-      <a href="#/gallery" class="ri" data-route="gallery"><span class="ic">▣</span><span class="tx">Art Atelier</span></a>
+      <a href="#/" class="ri" data-route="home" title="Library"><span class="ic">◇</span><span class="tx">Library</span></a>
+      <a href="#/start" class="ri" data-route="start" title="Start Here"><span class="ic">▸</span><span class="tx">Start Here</span></a>
+      <a href="#/atlas" class="ri" data-route="atlas" title="World Atlas"><span class="ic">⌖</span><span class="tx">World Atlas</span></a>
+      <a href="#/gallery" class="ri" data-route="gallery" title="Art Atelier"><span class="ic">▣</span><span class="tx">Art Atelier</span></a>
 
       <div class="rail-group-label">Four Worlds</div>
-      <a href="#/book/chronicles" class="ri" data-route="book:chronicles" style="--dot:#c8a35a"><span class="ic world-dot"></span><span class="tx">Chronicles</span></a>
-      <a href="#/book/atth" class="ri" data-route="book:atth" style="--dot:#7f9fbf"><span class="ic world-dot"></span><span class="tx">Against the Heavens</span></a>
-      <a href="#/book/killerpetals" class="ri" data-route="book:killerpetals" style="--dot:#c2465e"><span class="ic world-dot"></span><span class="tx">Killer Petals</span></a>
-      <a href="#/book/alettertogod" class="ri" data-route="book:alettertogod" style="--dot:#8fa4bd"><span class="ic world-dot"></span><span class="tx">A Letter to God</span></a>
+      <a href="#/book/chronicles" class="ri" data-route="book:chronicles" title="Chronicles" style="--dot:#c8a35a"><span class="ic world-dot"></span><span class="tx">Chronicles</span></a>
+      <a href="#/book/atth" class="ri" data-route="book:atth" title="Against the Heavens" style="--dot:#7f9fbf"><span class="ic world-dot"></span><span class="tx">Against the Heavens</span></a>
+      <a href="#/book/killerpetals" class="ri" data-route="book:killerpetals" title="Killer Petals" style="--dot:#c2465e"><span class="ic world-dot"></span><span class="tx">Killer Petals</span></a>
+      <a href="#/book/alettertogod" class="ri" data-route="book:alettertogod" title="A Letter to God" style="--dot:#8fa4bd"><span class="ic world-dot"></span><span class="tx">A Letter to God</span></a>
 
       <div class="rail-group-label">Codex &amp; Info</div>
-      <a href="#/lore/chronicles" class="ri" data-route="lore"><span class="ic">✦</span><span class="tx">Lore Codex</span></a>
-      <a href="#/about" class="ri" data-route="about"><span class="ic">○</span><span class="tx">About</span></a>
-      <a href="#/rights" class="ri" data-route="rights"><span class="ic">§</span><span class="tx">Rights</span></a>
+      <a href="#/lore/chronicles" class="ri" data-route="lore" title="Lore Codex"><span class="ic">✦</span><span class="tx">Lore Codex</span></a>
+      <a href="#/about" class="ri" data-route="about" title="About"><span class="ic">○</span><span class="tx">About</span></a>
+      <a href="#/rights" class="ri" data-route="rights" title="Rights"><span class="ic">§</span><span class="tx">Rights</span></a>
     </nav>
 
     <div class="rail-foot">
-      <button type="button" class="rail-acct-btn" data-auth-open>
+      <button type="button" class="rail-acct-btn" data-auth-open title="Reader Account">
         <span class="acct-av" aria-hidden="true">◉</span>
         <span class="acct-lbl">Reader Account</span>
       </button>
@@ -132,18 +132,11 @@
 
   <div class="rail-backdrop" id="railBackdrop"></div>
 
-  <!-- Desktop rail trigger. The rail is permanently mounted and has no keyboard entry
-       point of its own on desktop, so it needs an explicit control rather than a hover
-       guess. aria-controls + aria-expanded keep it honest for screen readers. -->
-  <button type="button" class="rail-toggle" id="railToggleDesktop"
-          aria-label="Toggle navigation panel" aria-controls="rail"
-          aria-expanded="false" data-rail-toggle>☰</button>
-
   <!-- Main Workspace Shell -->
   <div class="shell" id="shell">
     <header class="topbar" id="topbar">
       <div class="topbar-left">
-        <button type="button" class="icon-btn mobile-menu-btn" id="railToggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+        <button type="button" class="icon-btn rail-menu-btn" id="railToggle" aria-label="Toggle navigation panel" aria-controls="rail" aria-expanded="false" data-rail-toggle>☰</button>
         <nav class="crumbs" id="topbarCrumbs" aria-label="Breadcrumb">
           <a href="#/">Land of Myths</a>
         </nav>

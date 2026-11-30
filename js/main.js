@@ -55,40 +55,32 @@ function initShellPreferences() {
   // the reader's own pills change data-sheet directly; keep the rail in step
   document.addEventListener('lom-sheet-change', syncButtons);
 
-  // Mobile rail drawer toggle
+  // Unified sidebar / rail toggle (topbar #railToggle works on both desktop and mobile)
   const rail = document.getElementById('rail');
   const backdrop = document.getElementById('railBackdrop');
   const toggleBtn = document.getElementById('railToggle');
-  function toggleRail(open) {
-    rail?.classList.toggle('open', open);
-    backdrop?.classList.toggle('open', open);
-    toggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
-  }
-  toggleBtn?.addEventListener('click', () => toggleRail(!rail?.classList.contains('open')));
-  backdrop?.addEventListener('click', () => toggleRail(false));
-
-  /* Desktop rail panel: a pinned click toggle, NOT hover.
-     Kept as its own function because the two breakpoints have genuinely different
-     mechanisms - this one resizes the rail in place (data-rail on <html>, read by
-     app.css), the mobile one slides it off-canvas with .open. */
-  const railDesktopBtn = document.getElementById('railToggleDesktop');
   const railKey = 'lom-rail-open';
+  const isMobile = () => window.matchMedia('(max-width: 980px)').matches;
 
   function syncRail() {
-    const open = document.documentElement.getAttribute('data-rail') === 'open';
-    railDesktopBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
-    // say which way it will go, not what it currently is
-    if (railDesktopBtn) railDesktopBtn.textContent = open ? '✕' : '☰';
+    const open = isMobile()
+      ? !!rail?.classList.contains('open')
+      : document.documentElement.getAttribute('data-rail') === 'open';
+    toggleBtn?.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (toggleBtn) toggleBtn.textContent = open ? '✕' : '☰';
   }
 
   function setRail(open) {
-    document.documentElement.setAttribute('data-rail', open ? 'open' : 'closed');
-    try { localStorage.setItem(railKey, open ? '1' : '0'); } catch {}
+    if (isMobile()) {
+      rail?.classList.toggle('open', open);
+      backdrop?.classList.toggle('open', open);
+    } else {
+      document.documentElement.setAttribute('data-rail', open ? 'open' : 'closed');
+      try { localStorage.setItem(railKey, open ? '1' : '0'); } catch {}
+    }
     syncRail();
   }
 
-  // restore before first paint would be ideal, but a wrong paint of one frame is
-  // cheaper than inlining this into the head for a chrome preference.
   try {
     if (localStorage.getItem(railKey) === '1') {
       document.documentElement.setAttribute('data-rail', 'open');
@@ -98,19 +90,24 @@ function initShellPreferences() {
     document.documentElement.setAttribute('data-rail', 'closed');
   syncRail();
 
-  railDesktopBtn?.addEventListener('click', () =>
-    setRail(document.documentElement.getAttribute('data-rail') !== 'open'));
+  toggleBtn?.addEventListener('click', () => {
+    const open = isMobile()
+      ? !rail?.classList.contains('open')
+      : document.documentElement.getAttribute('data-rail') !== 'open';
+    setRail(open);
+  });
+  backdrop?.addEventListener('click', () => setRail(false));
+  window.addEventListener('resize', syncRail);
 
-  // Escape closes it, matching every other overlay in the shell.
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && document.documentElement.getAttribute('data-rail') === 'open') {
-      setRail(false);
+    if (e.key === 'Escape') {
+      if (isMobile() && rail?.classList.contains('open')) setRail(false);
+      else if (!isMobile() && document.documentElement.getAttribute('data-rail') === 'open') setRail(false);
     }
   });
 
-  // Clicking away closes it. Ignore clicks inside the rail itself (so using the
-  // panel does not dismiss it) and on the toggle (which handles itself).
   document.addEventListener('click', e => {
+    if (isMobile()) return;
     if (document.documentElement.getAttribute('data-rail') !== 'open') return;
     if (e.target.closest('.rail') || e.target.closest('[data-rail-toggle]')) return;
     setRail(false);
