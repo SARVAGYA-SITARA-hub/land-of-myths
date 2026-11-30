@@ -7,9 +7,168 @@ const SESS_KEY = 'th-sb-session';
 
 function getCfg() {
   const cfg = window.SITE_AUTH || {};
+  const cap = window.SITE_CAPTCHA || {};
   const url = String(cfg.url || '').replace(/\/+$/, '');
   const key = String(cfg.anonKey || '');
-  return { url, key, enabled: !!(url && key) };
+  return {
+    url,
+    key,
+    enabled: !!(url && key),
+    captchaProvider: cap.provider === 'hcaptcha' ? 'hcaptcha' : 'turnstile',
+    captchaSiteKey: String(cap.siteKey || '').trim()
+  };
+}
+
+let captchaLoader = null;
+function loadCaptchaScript(provider) {
+  if (captchaLoader) return captchaLoader;
+  captchaLoader = new Promise((resolve, reject) => {
+    const s = document.createElement('script');
+    s.async = true;
+    s.defer = true;
+    s.src = provider === 'hcaptcha'
+      ? 'https://js.hcaptcha.com/1/api.js?render=explicit'
+      : 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('Could not load CAPTCHA script'));
+    document.head.appendChild(s);
+  });
+  return captchaLoader;
+}
+
+// Shared anti-bot connection verification gate (server HMAC challenge + timing + honeypot + optional Turnstile/hCaptcha)
+function createBotGate(container) {
+  const state = {
+    mountedAt: Date.now(),
+    challenge: null,
+    humanClicked: false,
+    captchaToken: '',
+    widgetId: null
+  };
+
+  if (!container) {
+    return {
+      reset() {},
+      isReady: () => true,
+      payload: () => ({})
+    };
+  }
+
+  container.innerHTML = `
+    <div class="bot-gate">
+      <input type="text" class="hp-trap" name="website_url" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button type="button" class="bot-gate-btn" data-bot-verify data-verified="false">
+        <span class="bot-box" aria-hidden="true"></span>
+        <span class="bot-label">Verify connection (anti-bot check)</span>
+        <span class="bot-shield">Protected</span>
+      </button>
+      <div class="bot-widget" data-bot-widget hidden></div>
+    </div>
+  `;
+
+  const hpIn = container.querySelector('.hp-trap');
+  const btn = container.querySelector('[data-bot-verify]');
+  const box = container.querySelector('.bot-box');
+  const lbl = container.querySelector('.bot-label');
+  const widgetEl = container.querySelector('[data-bot-widget]');
+
+  async function fetchChallenge() {
+    const { url, key, enabled } = getCfg();
+    if (!enabled) return;
+    try {
+      const r = await fetch(`${url}/functions/v1/verify-connection`, {
+        method: 'GET',
+        headers: { apikey: key }
+      });
+      if (r.ok) state.challenge = await r.json();
+    } catch {}
+  }
+
+  async function initExternalCaptcha() {
+    const { captchaProvider, captchaSiteKey } = getCfg();
+    if (!captchaSiteKey) return;
+    widgetEl.hidden = false;
+    btn.hidden = true;
+    try {
+      await loadCaptchaScript(captchaProvider);
+      if (captchaProvider === 'hcaptcha' && window.hcaptcha) {
+        state.widgetId = window.hcaptcha.render(widgetEl, {
+          sitekey: captchaSiteKey,
+          theme: 'dark',
+          callback: tok => { state.captchaToken = tok; state.humanClicked = true; }
+        });
+      } else if (window.turnstile) {
+        state.widgetId = window.turnstile.render(widgetEl, {
+          sitekey: captchaSiteKey,
+          theme: 'dark',
+          callback: tok => { state.captchaToken = tok; state.humanClicked = true; }
+        });
+      }
+    } catch {
+      widgetEl.hidden = true;
+      btn.hidden = false;
+    }
+  }
+
+  btn?.addEventListener('click', async e => {
+    if (!e.isTrusted) return;
+    if (!state.challenge) {
+      lbl.textContent = 'Checking connection…';
+      await fetchChallenge();
+    }
+    state.humanClicked = true;
+    btn.setAttribute('data-verified', 'true');
+    box.textContent = '✓';
+    lbl.textContent = 'Connection verified';
+  });
+
+  fetchChallenge();
+  initExternalCaptcha();
+
+  return {
+    reset() {
+      state.mountedAt = Date.now();
+      state.humanClicked = false;
+      state.captchaToken = '';
+      state.challenge = null;
+      if (btn) {
+        btn.setAttribute('data-verified', 'false');
+        box.textContent = '';
+        lbl.textContent = 'Verify connection (anti-bot check)';
+      }
+      const { captchaProvider, captchaSiteKey } = getCfg();
+      if (captchaSiteKey && state.widgetId !== null) {
+        try {
+          if (captchaProvider === 'hcaptcha' && window.hcaptcha) window.hcaptcha.reset(state.widgetId);
+          else if (window.turnstile) window.turnstile.reset(state.widgetId);
+        } catch {}
+      }
+      fetchChallenge();
+    },
+    isReady() {
+      const { captchaSiteKey } = getCfg();
+      if (captchaSiteKey) return !!state.captchaToken;
+      return !!(state.humanClicked && state.challenge);
+    },
+    getCaptchaToken() {
+      return state.captchaToken;
+    },
+    payload(action) {
+      const c = state.challenge || {};
+      return {
+        action,
+        honeypot: hpIn ? hpIn.value : '',
+        elapsed_ms: Date.now() - state.mountedAt,
+        challenge_id: c.challenge_id || '',
+        exp: c.exp || 0,
+        a: c.a || 0,
+        b: c.b || 0,
+        answer: (c.a || 0) + (c.b || 0),
+        sig: c.sig || '',
+        turnstile_token: state.captchaToken || ''
+      };
+    }
+  };
 }
 
 function loadSession() {
@@ -199,6 +358,7 @@ export function openAuthModal(mode = 'signin') {
 export function initAuthModal() {
   const modal = document.getElementById('authModal');
   if (!modal) return;
+  const authGate = createBotGate(document.getElementById('authBotGate'));
 
   // Handle OAuth hash redirect if present
   if (location.hash.includes('access_token=')) {
@@ -225,19 +385,23 @@ export function initAuthModal() {
   }
 
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-auth-open]')) { e.preventDefault(); openAuthModal('signin'); }
+    if (e.target.closest('[data-auth-open]')) { e.preventDefault(); authGate.reset(); openAuthModal('signin'); }
     if (e.target.closest('[data-auth-close]')) { modal.hidden = true; setNotice(''); }
   });
 
   document.getElementById('authTabs')?.addEventListener('click', e => {
     const b = e.target.closest('[data-auth-tab]');
-    if (b) setAuthMode(b.getAttribute('data-auth-tab'));
+    if (b) { setAuthMode(b.getAttribute('data-auth-tab')); authGate.reset(); }
   });
 
   document.getElementById('authForm')?.addEventListener('submit', async e => {
     e.preventDefault();
-    const { enabled } = getCfg();
+    const { enabled, captchaSiteKey } = getCfg();
     if (!enabled) { setNotice('Add Supabase url and anonKey in config.js first.', 'err'); return; }
+    if (!authGate.isReady()) {
+      setNotice('Please complete the connection verification check first.', 'err');
+      return;
+    }
     const email = document.getElementById('authEmail').value.trim();
     const pass = document.getElementById('authPass').value;
     const dname = document.getElementById('authName').value.trim();
@@ -246,15 +410,29 @@ export function initAuthModal() {
     setNotice('');
 
     try {
+      const capTok = authGate.getCaptchaToken();
+      if (!captchaSiteKey) {
+        const vRes = await sbFetch('/functions/v1/verify-connection', {
+          method: 'POST',
+          body: JSON.stringify(authGate.payload('auth_' + authMode))
+        });
+        const vJson = await vRes.json().catch(() => ({}));
+        if (!vRes.ok) throw new Error(vJson.error || 'Connection verification failed.');
+      }
+      const secMeta = capTok ? { gotrue_meta_security: { captcha_token: capTok } } : {};
+
       if (authMode === 'reset') {
-        const r = await sbFetch('/auth/v1/recover', { method: 'POST', body: JSON.stringify({ email }) });
+        const r = await sbFetch('/auth/v1/recover', {
+          method: 'POST',
+          body: JSON.stringify(Object.assign({ email }, secMeta))
+        });
         const d = await r.json();
         if (!r.ok) throw new Error(d.msg || d.error_description || 'Could not send reset email.');
         setNotice(`Password reset instructions sent to ${email}.`, 'ok');
       } else if (authMode === 'signup') {
         const r = await sbFetch('/auth/v1/signup', {
           method: 'POST',
-          body: JSON.stringify({ email, password: pass, data: { display_name: dname } })
+          body: JSON.stringify(Object.assign({ email, password: pass, data: { display_name: dname } }, secMeta))
         });
         const d = await r.json();
         if (!r.ok) throw new Error(d.msg || d.error_description || 'Sign-up failed.');
@@ -274,7 +452,7 @@ export function initAuthModal() {
       } else {
         const r = await sbFetch('/auth/v1/token?grant_type=password', {
           method: 'POST',
-          body: JSON.stringify({ email, password: pass })
+          body: JSON.stringify(Object.assign({ email, password: pass }, secMeta))
         });
         const d = await r.json();
         if (!r.ok) throw new Error(d.error_description || d.msg || 'Invalid email or password.');
@@ -291,6 +469,7 @@ export function initAuthModal() {
     } catch (err) {
       setNotice(err.message, 'err');
     } finally {
+      authGate.reset();
       submitBtn.disabled = false;
     }
   });
@@ -629,6 +808,7 @@ export function newsletterHtml(bookScope = 'all', title = 'Follow the Library Di
       <form class="nl-form" id="nlForm">
         <input type="email" id="nlEmail" required placeholder="reader@example.com" autocomplete="email" aria-label="Email address for newsletter">
         <button type="submit" class="btn primary" id="nlSubmit">Subscribe</button>
+        <div id="nlBotGate" style="width:100%"></div>
         <div class="nl-msg" id="nlMsg" role="status"></div>
       </form>
     </section>
@@ -643,6 +823,7 @@ export function mountNewsletter() {
   const msgEl = document.getElementById('nlMsg');
   if (!card || !form || !emailIn || !btn || !msgEl) return;
 
+  const nlGate = createBotGate(document.getElementById('nlBotGate'));
   const scope = card.getAttribute('data-nl-scope') || 'all';
   const { enabled } = getCfg();
   const sess = loadSession();
@@ -659,38 +840,37 @@ export function mountNewsletter() {
       msgEl.textContent = 'Connect Supabase in config.js first (see SUPABASE_SETUP.md).';
       return;
     }
+    if (!nlGate.isReady()) {
+      msgEl.className = 'nl-msg err';
+      msgEl.textContent = 'Please complete the connection verification check first.';
+      return;
+    }
     const email = emailIn.value.trim().toLowerCase();
     if (!email) return;
     btn.disabled = true;
     msgEl.className = 'nl-msg';
-    msgEl.textContent = 'Subscribing…';
+    msgEl.textContent = 'Verifying connection & subscribing…';
 
     try {
       const s = await ensureFreshSession();
-      const headers = { Prefer: 'return=minimal' };
+      const headers = {};
       if (s?.access_token) headers.Authorization = `Bearer ${s.access_token}`;
-      const r = await sbFetch('/rest/v1/newsletter_subscribers', {
+      const r = await sbFetch('/functions/v1/verify-connection', {
         method: 'POST',
         headers,
-        body: JSON.stringify({
+        body: JSON.stringify(Object.assign(nlGate.payload('newsletter'), {
           email,
-          book_scope: scope,
-          user_id: s?.user?.id || null
-        })
+          book_scope: scope
+        }))
       });
-      if (r.status === 409) {
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) {
+        throw new Error(d?.error || d?.message || 'Subscription failed.');
+      }
+      if (d.status === 'already_subscribed') {
         msgEl.className = 'nl-msg ok';
         msgEl.textContent = 'You are already subscribed for updates.';
         return;
-      }
-      if (!r.ok) {
-        const d = await r.json().catch(() => ({}));
-        if (d?.code === '23505') {
-          msgEl.className = 'nl-msg ok';
-          msgEl.textContent = 'You are already subscribed for updates.';
-          return;
-        }
-        throw new Error(d?.message || 'Subscription failed.');
       }
       emailIn.value = '';
       msgEl.className = 'nl-msg ok';
@@ -700,6 +880,7 @@ export function mountNewsletter() {
       msgEl.className = 'nl-msg err';
       msgEl.textContent = err.message || 'Could not subscribe right now.';
     } finally {
+      nlGate.reset();
       btn.disabled = false;
     }
   });
