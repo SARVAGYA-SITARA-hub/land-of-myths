@@ -56,10 +56,9 @@ export async function dispatchRoute() {
   document.getElementById('rail')?.classList.remove('open');
   document.getElementById('railBackdrop')?.classList.remove('open');
 
-  // If URL hash contains Supabase OAuth access_token, keep home
+  // If URL hash contains Supabase OAuth / recovery access_token, let initAuthModal process it
   const rawHash = location.hash || '#/';
   if (rawHash.includes('access_token=')) {
-    location.hash = '#/';
     return;
   }
 

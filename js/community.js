@@ -541,6 +541,23 @@ export async function getAuthContext() {
   return { ...cfg, session: s, role };
 }
 
+export function getProfileHelpers() {
+  return {
+    getCfg,
+    loadSession,
+    saveSession,
+    displayName,
+    sbFetch,
+    ensureFreshSession,
+    loadMyProfile,
+    upsertProfileRow,
+    resizeAvatarToJpegBlob,
+    censorObsceneText,
+    myProfileCache,
+    syncAuthUI
+  };
+}
+
 export function openAuthModal(mode = 'signin') {
   const modal = document.getElementById('authModal');
   if (!modal) return;
@@ -559,11 +576,12 @@ export function initAuthModal() {
   if (!modal) return;
   const authGate = createBotGate(document.getElementById('authBotGate'));
 
-  // Handle OAuth hash redirect if present
+  // Handle OAuth / Password Recovery hash redirect if present
   if (location.hash.includes('access_token=')) {
     const p = new URLSearchParams(location.hash.slice(1));
     const at = p.get('access_token');
     const rt = p.get('refresh_token') || '';
+    const hashType = p.get('type') || '';
     const { url, key, enabled } = getCfg();
     if (at && enabled) {
       fetch(`${url}/auth/v1/user`, { headers: { apikey: key, Authorization: `Bearer ${at}` } })
@@ -576,15 +594,30 @@ export function initAuthModal() {
             expires_at: Math.floor(Date.now() / 1000) + parseInt(p.get('expires_in') || '3600', 10),
             user: u
           });
-          location.hash = '#/';
           syncAuthUI();
-          toast(`Signed in as ${displayName(u)}`);
+          if (hashType === 'recovery') {
+            sessionStorage.setItem('lom-pw-recovery', '1');
+            location.hash = '#/profile';
+            toast('Recovery verified — set your new password below.');
+          } else {
+            location.hash = '#/profile';
+            toast(`Signed in as ${displayName(u)}`);
+          }
         }).catch(() => {});
     }
   }
 
   document.addEventListener('click', e => {
-    if (e.target.closest('[data-auth-open]')) { e.preventDefault(); authGate.reset(); openAuthModal('signin'); }
+    if (e.target.closest('[data-auth-open]')) {
+      e.preventDefault();
+      if (loadSession()?.user) {
+        modal.hidden = true;
+        location.hash = '#/profile';
+      } else {
+        authGate.reset();
+        openAuthModal('signin');
+      }
+    }
     if (e.target.closest('[data-auth-close]')) { modal.hidden = true; setNotice(''); }
   });
 
@@ -621,13 +654,14 @@ export function initAuthModal() {
       const secMeta = capTok ? { gotrue_meta_security: { captcha_token: capTok } } : {};
 
       if (authMode === 'reset') {
-        const r = await sbFetch('/auth/v1/recover', {
+        const redir = `${location.origin}${location.pathname}`;
+        const r = await sbFetch(`/auth/v1/recover?redirect_to=${encodeURIComponent(redir)}`, {
           method: 'POST',
           body: JSON.stringify(Object.assign({ email }, secMeta))
         });
-        const d = await r.json();
+        const d = await r.json().catch(() => ({}));
         if (!r.ok) throw new Error(d.msg || d.error_description || 'Could not send reset email.');
-        setNotice(`Password reset instructions sent to ${email}.`, 'ok');
+        setNotice(`Reset email requested for ${email}. Check Inbox & Spam (if using default Supabase mail, wait a few minutes or note the 2/hr limit).`, 'ok');
       } else if (authMode === 'signup') {
         const r = await sbFetch('/auth/v1/signup', {
           method: 'POST',
@@ -643,7 +677,8 @@ export function initAuthModal() {
             user: d.user
           });
           syncAuthUI();
-          setNotice('Welcome! Customize your profile below.', 'ok');
+          modal.hidden = true;
+          location.hash = '#/profile';
           toast(`Welcome, ${displayName(d.user)}`);
         } else {
           setNotice(`Account created! Check ${email} to confirm before signing in.`, 'ok');
@@ -662,7 +697,8 @@ export function initAuthModal() {
           user: d.user
         });
         syncAuthUI();
-        setNotice('Signed in! Customize your profile below.', 'ok');
+        modal.hidden = true;
+        location.hash = '#/profile';
         toast(`Signed in as ${displayName(d.user)}`);
       }
     } catch (err) {

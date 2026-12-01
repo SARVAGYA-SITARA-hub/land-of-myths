@@ -3,7 +3,7 @@
 import { initSkyCanvas } from './canvas.js';
 import { setMotionPref, setSurfacePref, setSheetPref } from './state.js';
 import { initCommandPalette, openCommandPalette, initLorePeek, initLightbox } from './components.js';
-import { initAuthModal, openAuthModal } from './community.js';
+import { initAuthModal } from './community.js';
 import { addRoute, dispatchRoute } from './router.js';
 import { renderHome } from './views/home.js';
 import { renderBook } from './views/book.js';
@@ -13,6 +13,7 @@ import { renderAtlas } from './views/atlas.js';
 import { renderCosmos } from './views/cosmos.js';
 import { renderFranchise } from './views/franchise.js';
 import { renderAdmin } from './views/admin.js';
+import { renderProfile } from './views/profile.js';
 import { renderGallery } from './views/gallery.js';
 import { renderGazette } from './views/gazette.js';
 import { renderStart, renderAbout, renderRights } from './views/pages.js';
@@ -168,7 +169,7 @@ addRoute(/^\/feed(?:\/([a-z0-9-]+))?$/, ([id]) => renderGazette(id || ''));
 addRoute(/^\/start$/, () => renderStart());
 addRoute(/^\/about$/, () => renderAbout());
 addRoute(/^\/rights$/, () => renderRights());
-addRoute(/^\/profile$/, () => { renderHome(); openAuthModal(); });
+addRoute(/^\/profile$/, () => renderProfile());
 
 // Bootstrap
 initSkyCanvas();
