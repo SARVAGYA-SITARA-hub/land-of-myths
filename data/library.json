@@ -2003,7 +2003,7 @@
                                    }
                                ],
                       "franchiseKey":  "sevendoors",
-                      "cover":  "assets/sevendoors/Child of the moon cover.png",
+                      "cover":  "assets/sevendoors/Child of the moon cover.jpg",
                       "blurb":  "Book I of the Seven Doors flagship franchise. Three arcs — cosmic transmigrator Shishya, Mountain Shrine acolyte Sesha, and Narak prisoner Karan — converge across seven planes of consciousness where even gods cannot be trusted.",
                       "epigraph":  [
                                        "Do you dare to come this far,",
@@ -2041,7 +2041,7 @@
                                          "alt":  "The Child of the Moon Cover",
                                          "bookTitle":  "The Child of the Moon",
                                          "book":  "childofthemoon",
-                                         "src":  "assets/sevendoors/Child of the moon cover.png"
+                                         "src":  "assets/sevendoors/Child of the moon cover.jpg"
                                      },
                                      {
                                          "caption":  "Sigil of Volume One — Seven Doors",
@@ -2093,7 +2093,7 @@
                                          "src":  "assets/sevendoors/Narad.png"
                                      }
                                  ],
-                      "coverThumb":  "assets/sevendoors/Child of the moon cover.png",
+                      "coverThumb":  "assets/sevendoors/Child of the moon cover.jpg",
                       "lore":  [
                                    {
                                        "appearsIn":  [
