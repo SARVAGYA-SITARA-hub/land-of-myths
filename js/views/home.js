@@ -14,8 +14,10 @@ export async function renderHome() {
   setBreadcrumbs([{ label: 'Land of Myths' }]);
   document.title = `${lib.site.title} — ${lib.site.tagline}`;
 
+  const mainBooks = lib.books.filter(b => !b.isFranchise);
+  const franchiseBook = lib.books.find(b => b.isFranchise);
   const recent = getMostRecentRead(lib);
-  const maxWords = Math.max(...lib.books.map(b => b.words), 1);
+  const maxWords = Math.max(...mainBooks.map(b => b.words), 1);
 
   const resumeHtml = recent ? `
     <div class="panel resume-banner">
@@ -31,7 +33,7 @@ export async function renderHome() {
     </div>
   ` : '';
 
-  const cardsHtml = lib.books.map(b => {
+  const cardsHtml = mainBooks.map(b => {
     const bms = getBookmarks(b.key).length;
     const firstCh = b.chapters.length ? b.chapters[0].n : null;
     const readLink = firstCh !== null ? `#/read/${b.key}/${firstCh}` : `#/book/${b.key}`;
@@ -62,7 +64,7 @@ export async function renderHome() {
     `;
   }).join('');
 
-  const deskHtml = lib.books.map(b => {
+  const deskHtml = mainBooks.map(b => {
     const pct = (b.words / maxWords * 100).toFixed(1);
     const latest = b.chapters.length ? b.chapters[b.chapters.length - 1] : null;
     const latestHref = latest ? `#/read/${b.key}/${latest.n}` : `#/book/${b.key}`;
@@ -115,7 +117,42 @@ export async function renderHome() {
     <section class="sec" style="padding-top:10px">
       <div class="wrap">
         ${resumeHtml}
-        <div class="sec-head">
+        ${franchiseBook ? `
+          <div class="sec-head">
+            <h2>Flagship Franchise — Seven Doors</h2>
+            <span class="count">Book I: The Child of the Moon · Separate Cosmic Saga</span>
+          </div>
+          <div class="panel franchise-home-card" style="--card-accent:${esc(franchiseBook.accent)}">
+            <a class="wc-cover" href="#/book/${esc(franchiseBook.key)}">
+              <img src="${esc(franchiseBook.cover)}" alt="${esc(franchiseBook.title)}" loading="lazy">
+            </a>
+            <div class="wc-body">
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:4px">
+                <span class="badge serialising">Flagship Franchise</span>
+                <span class="wc-sub" style="margin:0">${esc(franchiseBook.subtitle)}</span>
+              </div>
+              <h3 class="wc-title" style="font-size:1.5rem">
+                <a href="#/franchise/sevendoors" style="color:var(--fg)">Seven Doors</a> —
+                <a href="#/book/${esc(franchiseBook.key)}" style="color:var(--accent-2)">${esc(franchiseBook.title)}</a>
+              </h3>
+              <p class="wc-blurb">${esc(franchiseBook.blurb)}</p>
+              <div class="wc-tags">
+                <span class="wc-tag">Shishya · Linked Axis</span>
+                <span class="wc-tag">Sesha · Mountain Shrine</span>
+                <span class="wc-tag">Karan · Divine Maya</span>
+              </div>
+              <div class="wc-foot">
+                <span>${franchiseBook.chaptersCount} sample ch · ${franchiseBook.loreCount} lore entries</span>
+                <div class="wc-actions">
+                  <a class="btn-sm ghost" href="#/franchise/sevendoors">Franchise Hub</a>
+                  <a class="btn-sm ghost" href="#/lore/${esc(franchiseBook.key)}">Codex</a>
+                  <a class="btn-sm primary" href="#/read/${esc(franchiseBook.key)}/1">Read Sample</a>
+                </div>
+              </div>
+            </div>
+          </div>
+        ` : ''}
+        <div class="sec-head" style="margin-top:28px">
           <h2>Four Separate Worlds</h2>
           <span class="count">${lib.site.totalChapters} chapters · ${lib.site.totalWords.toLocaleString()} words · ${lib.site.totalLore} lore entries</span>
         </div>

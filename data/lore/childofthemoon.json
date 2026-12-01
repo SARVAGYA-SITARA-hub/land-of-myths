@@ -1,0 +1,200 @@
+﻿{
+    "short":  "The Child of the Moon",
+    "title":  "The Child of the Moon",
+    "key":  "childofthemoon",
+    "entries":  [
+                    {
+                        "toc":  [
+                                    {
+                                        "id":  "overview",
+                                        "label":  "Overview"
+                                    },
+                                    {
+                                        "id":  "linked-axis",
+                                        "label":  "Linked Axis"
+                                    }
+                                ],
+                        "slug":  "shishya",
+                        "html":  "\u003ch2 id=\"overview\"\u003eOverview\u003c/h2\u003e\u003cp\u003eShishya awakens in a warped countryside with bruised purple skies and two setting suns. Protecting a fleeing boy during a bandit raid triggers a translucent prompt: \u003cstrong\u003eOBJECTIVE COMPLETE\u003c/strong\u003e.\u003c/p\u003e\u003ch2 id=\"linked-axis\"\u003eLinked Axis\u003c/h2\u003e\u003cp\u003eAllows Shishya to connect along consciousness with one chosen individual for 60 heartbeats. Only one active life-bond is permitted, and his body rejects Panch-tattva energies due to causality overspend.\u003c/p\u003e",
+                        "section":  "Main Cast",
+                        "words":  140,
+                        "appearsIn":  [
+                                          1
+                                      ],
+                        "summary":  "Cosmic transmigrator carrying the anomalous Linked Axis copy ability under severe karmic restrictions.",
+                        "links":  [
+                                      "linked-axis",
+                                      "sesha",
+                                      "karan"
+                                  ],
+                        "status":  "protagonist",
+                        "title":  "Shishya",
+                        "revealedIn":  1
+                    },
+                    {
+                        "toc":  [
+                                    {
+                                        "id":  "overview",
+                                        "label":  "Overview"
+                                    }
+                                ],
+                        "slug":  "sesha",
+                        "html":  "\u003ch2 id=\"overview\"\u003eOverview\u003c/h2\u003e\u003cp\u003eServing at the Mountain Shrine under Elder Jana, Sesha performs rituals amidst sandalwood incense and the jade-eyed Stone Dragon while sensing impossible smoke and blood on the wind.\u003c/p\u003e",
+                        "section":  "Main Cast",
+                        "words":  120,
+                        "appearsIn":  [
+                                          2
+                                      ],
+                        "summary":  "Acolyte at the Mountain Shrine haunted by dreams of crimson altar flames and a lone murali flute.",
+                        "links":  [
+                                      "mountain-shrine",
+                                      "shishya",
+                                      "karan"
+                                  ],
+                        "status":  "protagonist",
+                        "title":  "Sesha",
+                        "revealedIn":  2
+                    },
+                    {
+                        "toc":  [
+                                    {
+                                        "id":  "overview",
+                                        "label":  "Overview"
+                                    },
+                                    {
+                                        "id":  "divine-maya",
+                                        "label":  "Divine Maya"
+                                    }
+                                ],
+                        "slug":  "karan",
+                        "html":  "\u003ch2 id=\"overview\"\u003eOverview\u003c/h2\u003e\u003cp\u003eWrongfully dragged to Narak after being caught stealing food, Karan refuses to bow at prison altars: \u003cem\u003e\"A father who cannot give bread to his children has no right to be called a father.\"\u003c/em\u003e\u003c/p\u003e\u003ch2 id=\"divine-maya\"\u003eDivine Maya\u003c/h2\u003e\u003cp\u003eHis occult Divya-Maya bends perception first, then probability, and at high Doors temporarily rewrites reality into law.\u003c/p\u003e",
+                        "section":  "Main Cast",
+                        "words":  135,
+                        "appearsIn":  [
+
+                                      ],
+                        "summary":  "Orphan condemned to the underworld prison Narak, wielding Divya-Maya against indifferent gods.",
+                        "links":  [
+                                      "divine-maya",
+                                      "narak",
+                                      "shishya"
+                                  ],
+                        "status":  "protagonist",
+                        "title":  "Karan",
+                        "revealedIn":  null
+                    },
+                    {
+                        "toc":  [
+                                    {
+                                        "id":  "planes",
+                                        "label":  "Ascending Planes"
+                                    }
+                                ],
+                        "slug":  "the-seven-doors",
+                        "html":  "\u003ch2 id=\"planes\"\u003eAscending Planes\u003c/h2\u003e\u003cul\u003e\u003cli\u003e\u003cstrong\u003eDoor 1:\u003c/strong\u003e Awakening of the Witness (Physical-Vital)\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eDoor 2:\u003c/strong\u003e Integration of Heart and Mind (Manas)\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eDoor 3:\u003c/strong\u003e Psychic Flame \u0026amp; Swadharma\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eDoor 4:\u003c/strong\u003e Illumined Mind \u0026amp; World-Lessons\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eDoor 5:\u003c/strong\u003e Overmental God-Worlds\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eDoor 6:\u003c/strong\u003e Supramental Truth-Consciousness\u003c/li\u003e\u003cli\u003e\u003cstrong\u003eDoor 7:\u003c/strong\u003e Beyond the Threshold\u003c/li\u003e\u003c/ul\u003e",
+                        "section":  "Cosmology \u0026 Metaphysics",
+                        "words":  180,
+                        "appearsIn":  [
+
+                                      ],
+                        "summary":  "Ascending planes of consciousness from Awakening of the Witness (Door 1) to Supramental Truth-Consciousness (Door 6) and beyond.",
+                        "links":  [
+                                      "divine-maya",
+                                      "linked-axis"
+                                  ],
+                        "status":  "canon",
+                        "title":  "The Seven Doors (Doors 1–7)",
+                        "revealedIn":  null
+                    },
+                    {
+                        "toc":  [
+                                    {
+                                        "id":  "nature",
+                                        "label":  "Nature"
+                                    }
+                                ],
+                        "slug":  "divine-maya",
+                        "html":  "\u003ch2 id=\"nature\"\u003eNature\u003c/h2\u003e\u003cp\u003eMistaken for hypnosis by ordinary occultists, Divya-Maya leans on the joints of reality itself as its bearer climbs higher Doors.\u003c/p\u003e",
+                        "section":  "Cosmology \u0026 Metaphysics",
+                        "words":  110,
+                        "appearsIn":  [
+
+                                      ],
+                        "summary":  "Karan\u0027s occult tattva that rewrites inner perception, probability, and eventually causal law.",
+                        "links":  [
+                                      "karan",
+                                      "the-seven-doors"
+                                  ],
+                        "status":  "canon",
+                        "title":  "Divine Maya (Divya-Maya)",
+                        "revealedIn":  null
+                    },
+                    {
+                        "toc":  [
+                                    {
+                                        "id":  "mechanic",
+                                        "label":  "Mechanic"
+                                    }
+                                ],
+                        "slug":  "linked-axis",
+                        "html":  "\u003ch2 id=\"mechanic\"\u003eMechanic\u003c/h2\u003e\u003cp\u003e\u003cem\u003e\"You do not steal their fate; you simply sit beside it. One active Axis only. Severe karmic interest applies.\"\u003c/em\u003e\u003c/p\u003e",
+                        "section":  "Cosmology \u0026 Metaphysics",
+                        "words":  110,
+                        "appearsIn":  [
+
+                                      ],
+                        "summary":  "Anomalous 60-heartbeat consciousness link allowing Shishya to share skills and instincts with one bonded target.",
+                        "links":  [
+                                      "shishya",
+                                      "the-seven-doors"
+                                  ],
+                        "status":  "canon",
+                        "title":  "Linked Axis",
+                        "revealedIn":  null
+                    },
+                    {
+                        "toc":  [
+                                    {
+                                        "id":  "prison",
+                                        "label":  "The Underworld Prison"
+                                    }
+                                ],
+                        "slug":  "narak",
+                        "html":  "\u003ch2 id=\"prison\"\u003eThe Underworld Prison\u003c/h2\u003e\u003cp\u003eWindowless metal cells, iron cuffs, sulfur, and Warden interrogation logs.\u003c/p\u003e",
+                        "section":  "Worlds \u0026 Locations",
+                        "words":  95,
+                        "appearsIn":  [
+
+                                      ],
+                        "summary":  "Hellish underworld prison where Karan is chained, possibly architected by the very deities people pray to.",
+                        "links":  [
+                                      "karan"
+                                  ],
+                        "status":  "drafted",
+                        "title":  "Narak",
+                        "revealedIn":  null
+                    },
+                    {
+                        "toc":  [
+                                    {
+                                        "id":  "sanctum",
+                                        "label":  "Sanctum"
+                                    }
+                                ],
+                        "slug":  "mountain-shrine",
+                        "html":  "\u003ch2 id=\"sanctum\"\u003eSanctum\u003c/h2\u003e\u003cp\u003eA quiet temple of sandalwood, jasmine, and ancient mantras where impossible winds carry smoke and blood.\u003c/p\u003e",
+                        "section":  "Worlds \u0026 Locations",
+                        "words":  90,
+                        "appearsIn":  [
+                                          2
+                                      ],
+                        "summary":  "Sacred temple of lotus stained-glass and the jade-eyed Stone Dragon where Sesha serves.",
+                        "links":  [
+                                      "sesha"
+                                  ],
+                        "status":  "drafted",
+                        "title":  "The Mountain Shrine",
+                        "revealedIn":  2
+                    }
+                ]
+}

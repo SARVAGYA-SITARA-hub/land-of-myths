@@ -81,6 +81,15 @@ body[data-world="alettertogod"] {
   --aur-c: rgba(168, 188, 214, 0.32);
 }
 
+body[data-world="childofthemoon"] {
+  --accent: #9cb4e8;
+  --accent-2: #d6e4ff;
+  --accent-soft: rgba(156, 180, 232, 0.18);
+  --aur-a: rgba(156, 180, 232, 0.48);
+  --aur-b: rgba(88, 66, 148, 0.46);
+  --aur-c: rgba(214, 228, 255, 0.34);
+}
+
 /* Solid UI Surface Mode */
 html[data-surface="opaque"] {
   --panel: var(--panel-solid);

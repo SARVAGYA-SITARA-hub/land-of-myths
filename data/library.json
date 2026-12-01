@@ -1,1 +1,2339 @@
-{"site":{"title":"Land of Myths","tagline":"The holy land of Sarvagya Sitara","author":"Sarvagya Sitara","discordUrl":"https://discord.gg/XD4VFunFCz","discordLabel":"Nakshatra","epigraph":["I am a Rumor, a Tale to be told","A Myth, a Mural decayed and cold","I am but a fragment old","The Divinity which none dare Behold."],"totalChapters":77,"totalWords":114837,"totalLore":57,"builtAt":"30 Nov 2026"},"books":[{"key":"chronicles","title":"Chronicles of a Transmigrator in Parallel Universe","short":"Chronicles","subtitle":"Reality is a manuscript under review","status":"serialising","accent":"#c8a35a","cover":"assets/chronicles/Chronicles of a Transmigrator.jpg","coverThumb":"assets/chronicles/Chronicles of a Transmigrator.jpg","blurb":"Arin Valen dies in one world and wakes in a body no history bothered to record. The system he carries treats belief as fuel and justification as its price: every rumour he plants becomes true, and every truth he tells costs him something he cannot get back.","lastUpdatedLabel":"ch 57 written 2 days ago","epigraph":null,"epigraphNote":null,"moodTags":["System & Mystery","Meta-Reality","Exam & Intrigue","Slow-Burn Survival"],"vibe":"An analytical survivor gaming a broken cosmic bureaucracy where every rumour carries a cost.","chaptersCount":57,"words":76922,"loreCount":29,"chapters":[{"n":1,"title":"A Room too Small for this World","words":1805,"readMins":8},{"n":2,"title":"No Entry","words":1698,"readMins":7},{"n":3,"title":"While He Slept","words":1321,"readMins":6},{"n":4,"title":"Wheel of Fortune","words":947,"readMins":4},{"n":5,"title":"Null Craft","words":869,"readMins":4},{"n":6,"title":"Measuring the Boundaries of Emptiness","words":1228,"readMins":5},{"n":7,"title":"A Debt which cannot be Paid","words":885,"readMins":4},{"n":8,"title":"Labour Exchange Program","words":1508,"readMins":7},{"n":9,"title":"Unpaid Labou-I mean Volunteer","words":1729,"readMins":8},{"n":10,"title":"Six Months","words":1520,"readMins":7},{"n":11,"title":"Notification","words":481,"readMins":2},{"n":12,"title":"The Day - I","words":1186,"readMins":5},{"n":13,"title":"The Day- II","words":1429,"readMins":6},{"n":14,"title":"Stage One Clear","words":1622,"readMins":7},{"n":15,"title":"Interview - I","words":1301,"readMins":6},{"n":16,"title":"Interview - II","words":1684,"readMins":7},{"n":17,"title":"Interview - III","words":1961,"readMins":9},{"n":18,"title":"Interview - IV","words":2496,"readMins":11},{"n":19,"title":"The Letter","words":1544,"readMins":7},{"n":20,"title":"The Letter - II","words":1244,"readMins":5},{"n":21,"title":"Desi Dude going Foreign","words":1386,"readMins":6},{"n":22,"title":"Seed Forging Art","words":1326,"readMins":6},{"n":23,"title":"Welcome to Lyon","words":1809,"readMins":8},{"n":24,"title":"A Walk","words":1275,"readMins":6},{"n":25,"title":"First Session","words":1295,"readMins":6},{"n":26,"title":"Orientation","words":2470,"readMins":11},{"n":27,"title":"First Class","words":1402,"readMins":6},{"n":28,"title":"Ghost?","words":1189,"readMins":5},{"n":29,"title":"The Weight of his Name","words":1437,"readMins":6},{"n":30,"title":"Am I going to die?","words":1037,"readMins":5},{"n":31,"title":"One Month","words":1291,"readMins":6},{"n":32,"title":"Departure","words":1168,"readMins":5},{"n":33,"title":"Fog (1)","words":1663,"readMins":7},{"n":34,"title":"The Romance of Four Kingdoms","words":713,"readMins":3},{"n":35,"title":"The Romance of Four Kingdoms (II)","words":1293,"readMins":6},{"n":36,"title":"Gonna beat the shit out of you","words":1040,"readMins":5},{"n":37,"title":"Gonna beat the shit out of you (II)","words":1214,"readMins":5},{"n":38,"title":"May god have mercy on him cause I won't","words":743,"readMins":3},{"n":39,"title":"At the edge of Death","words":1250,"readMins":5},{"n":40,"title":"Vessel of the Stars (I)","words":710,"readMins":3},{"n":41,"title":"Vessel of Stars (II)","words":1135,"readMins":5},{"n":42,"title":"Old Rhymes","words":1214,"readMins":5},{"n":43,"title":"Knowledge and the Ignorance","words":1104,"readMins":5},{"n":44,"title":"AUTHOR'S NOTE","words":136,"readMins":1},{"n":45,"title":"The Letter","words":1845,"readMins":8},{"n":46,"title":"Nazarana Kingdom","words":1598,"readMins":7},{"n":47,"title":"Negotiations","words":1960,"readMins":9},{"n":48,"title":"Escape","words":1435,"readMins":6},{"n":49,"title":"Djinkya's Last Play","words":1493,"readMins":6},{"n":50,"title":"Fugitive [1]","words":1132,"readMins":5},{"n":51,"title":"Fugitive [2]","words":1160,"readMins":5},{"n":52,"title":"Fugitive [3]","words":1160,"readMins":5},{"n":53,"title":"Guerilla Warfare","words":1064,"readMins":5},{"n":54,"title":"The Depth of the Rot","words":1059,"readMins":5},{"n":55,"title":"Bird in the Cage (I)","words":1981,"readMins":9},{"n":56,"title":"The Quiet Yard","words":1275,"readMins":6},{"n":57,"title":"The World and the Water","words":2002,"readMins":9}],"lore":[{"slug":"aurorion-empire","title":"Aurorion Empire","section":"Worlds & Locations","status":"","words":305,"appearsIn":[35,37,47,48,50],"revealedIn":35,"links":[],"summary":"The land previously was known as the land of 'Sama'. In the Era of war there were no kingdoms established and civilizations ran amok. People lived in groups and no order existed. At that time there was a shrine, an empty shrine at the..."},{"slug":"dahan-sultanate","title":"Dahan Sultanate","section":"Worlds & Locations","status":"unresolved","words":94,"appearsIn":[35,48],"revealedIn":35,"links":["nazarana-kingdom","map"],"summary":"status: unresolved. Named, not developed. Do not invent detail. Named on the map (crescent emblem) and in ch 49's list of powers. Dahan City. The arid south-west. What is actually established The published text mentions this place but does..."},{"slug":"eldoris","title":"Eldoris","section":"Worlds & Locations","status":"","words":19,"appearsIn":[37,43],"revealedIn":37,"links":["parshara-kingdom","nazarana-kingdom","aurorion-empire","dahan-sultanate"],"summary":"See 00 Eldoris Overview for the full note. Parshara Kingdom Nazarana Kingdom Aurorion Empire Dahan Sultanate Order of Zenos"},{"slug":"eldoris-civilizational-research","title":"Eldoris — Civilizational Research","section":"Worlds & Locations","status":"proposed","words":5714,"appearsIn":[],"revealedIn":null,"links":["nazarana-kingdom","parshara-kingdom","aurorion-empire","vaeldor-principalities","dahan-sultanate","map","the-editors"],"summary":"v2 supersedes v1. The map has been read; the cosmology has been confirmed by the author; the lovers are identified. Sections marked ESTABLISHED are on the page or author-confirmed. Everything marked PROPOSED needs your ruling. Part 0 —..."},{"slug":"map","title":"Map","section":"Worlds & Locations","status":"","words":16,"appearsIn":[],"revealedIn":null,"links":["aurorion-empire","nazarana-kingdom","parshara-kingdom","dahan-sultanate","velmor-duchies","vaeldor-principalities"],"summary":"KINGDOMS Aurorion Empire Nazarana Kingdom Parshara Kingdom Dahan Sultanate Velmor Duchies Vaeldor Principalities"},{"slug":"nazarana-kingdom","title":"Nazarana Kingdom","section":"Worlds & Locations","status":"","words":574,"appearsIn":[35,45,46,47,50,51,53,54,55,57],"revealedIn":35,"links":[],"summary":"History Founded at the same time as Aurorian Empire. Known as 'Land of Kuru' in the era of war. Founded by a Council of Merchants and overtime evolved into a hierarchial structure. Governance is not directed by nobles but the governors of..."},{"slug":"parshara-kingdom","title":"Parshara Kingdom","section":"Worlds & Locations","status":"unresolved","words":92,"appearsIn":[34,35,37,40,41,42,45,47,48,50,51,54,55,56,57],"revealedIn":34,"links":["nazarana-kingdom","map"],"summary":"status: unresolved. Named, not developed. Do not invent detail. Under sanctions and restrictions. The current arc blames its envoys for Ezra's death; Arin publicly doubts that. What is actually established The published text mentions this..."},{"slug":"vaeldor-principalities","title":"Vaeldor Principalities","section":"Worlds & Locations","status":"unresolved","words":85,"appearsIn":[35,36,37,42],"revealedIn":35,"links":["nazarana-kingdom","map"],"summary":"status: unresolved. Named, not developed. Do not invent detail. Named on the map (shield emblem); north-central west, forested. What is actually established The published text mentions this place but does not characterise it. Anything..."},{"slug":"velmor-duchies","title":"Velmor Duchies","section":"Worlds & Locations","status":"unresolved","words":84,"appearsIn":[48,53],"revealedIn":48,"links":["nazarana-kingdom","map"],"summary":"status: unresolved. Named, not developed. Do not invent detail. Named on the map and in ch 49. Settlement: Velmoor. What is actually established The published text mentions this place but does not characterise it. Anything beyond the name..."},{"slug":"arin-valen","title":"Arin Valen","section":"Characters","status":"proposed","words":481,"appearsIn":[1,2,4,7,9,12,13,14,15,16,17,18,19,22,24,28,29,31,32,33,34,35,36,37,38,40,45,46,47,48,51,52,53,55,57],"revealedIn":1,"links":["hayato"],"summary":"Established by the published chapters Protagonist. POV is first person, marked {Arin's POV} . Age 13, becoming 14 through the published run. Reincarnated. The story opens in a life that is over; he wakes into a world that is \"not exactly..."},{"slug":"djinkya","title":"Djinkya","section":"Characters","status":"canon","words":546,"appearsIn":[],"revealedIn":null,"links":["the-divine","faith","celestial-role-play","the-coffin","the-threefold-self"],"summary":"Arin's master. A theatre man. Dies at the second Fog Event . The last wish Djinkya's final wish was to act the unacted — to perform the part he never got to perform. That wish drew out The Divine . Not a summoning, a rite, or a bargain. A..."},{"slug":"faith","title":"Faith","section":"Characters","status":"canon","words":684,"appearsIn":[],"revealedIn":null,"links":["the-dark-shepherd","djinkya","celestial-role-play","the-divine","the-coffin"],"summary":"Where he comes from Not from erosion. The first self ( The Dark Shepherd ) and the second (the Original) are what the mechanism produces. Faith is inheritance , and he arrives from outside it. At the second Fog Event , Djinkya dies. He..."},{"slug":"hayato","title":"Hayato","section":"Characters","status":"proposed","words":265,"appearsIn":[15,16,17,18,29,33,35,36,37,39,40,42,43,45,46,47,48,50,51,52,53,55],"revealedIn":15,"links":["arin-valen"],"summary":"Healthier ground than Arin's sheet: most of this is on the page. Established Japanese-named; Arin calls him Hayato-san — respect, and a slightly older register. From a village near Somalis. The newest published chapter has Arin thinking of..."},{"slug":"the-dark-shepherd","title":"The Dark Shepherd","section":"Characters","status":"canon","words":737,"appearsIn":[],"revealedIn":null,"links":["the-coffin"],"summary":"The first self. Produced by Personality Erosion and fragmentation. Not an outside attacker — the mechanism itself wearing a face. Nature — four words Hate Detachment Manipulation Sacrifice the one that makes him a god and not a voice He..."},{"slug":"the-threefold-self","title":"The Threefold Self","section":"Characters","status":"canon","words":349,"appearsIn":[],"revealedIn":null,"links":["djinkya","celestial-role-play"],"summary":"This closes the open question in Personality Erosion : erosion ends in fragmentation , not erasure. Arin Valen is three people. Not metaphors, not moods — three wills that can occupy the same body and address each other. Self Origin Nature..."},{"slug":"aezion","title":"Aezion","section":"Cosmology & Metaphysics","status":"canon","words":695,"appearsIn":[],"revealedIn":null,"links":["eldoris","the-divine","the-coffin"],"summary":"The creator god of Eldoris . Dead. Not slain — forgotten slowly, by people who had no idea they were killing him. Not The Divine Do not merge them. They are two different creators at two different altitudes: The Divine Aezion Made all..."},{"slug":"azevalgar","title":"Azevalgar","section":"Cosmology & Metaphysics","status":"canon","words":449,"appearsIn":[],"revealedIn":null,"links":["aezion","the-divine"],"summary":"The enemy of Aezion . He won the war and cannot collect the prize. The war Centuries. Not on land — a proxy war , fought in a higher dimension , with armies and worshippers and agents doing the work below. Neither god fought the other..."},{"slug":"celestial-role-play","title":"Celestial Role Play","section":"Cosmology & Metaphysics","status":"canon","words":441,"appearsIn":[],"revealedIn":null,"links":["faith","djinkya"],"summary":"The power Faith brings with him into Arin. It is not Arin's own path and did not come from Mythology and Rumor ; it came from Djinkya 's soul. What it does Arin can become anyone or anything — and be them. Not an illusion, not a convincing..."},{"slug":"cosmology","title":"Cosmology","section":"Cosmology & Metaphysics","status":"proposed","words":378,"appearsIn":[],"revealedIn":null,"links":["the-editors","arin-valen"],"summary":"Not canon until the author promotes it. Core premise The multiverse is a manuscript under review. Reality can be written, interpreted, divided, and rewritten. Existence is not a machine and not a dream. It is a draft under editorial..."},{"slug":"edit","title":"EDIT","section":"Cosmology & Metaphysics","status":"canon","words":258,"appearsIn":[5,22,23,29,57],"revealedIn":5,"links":["wheel-of-fortune","karmic-coins","seed-forging-art"],"summary":"The Archive's paid rewriting function. Arin does not merely receive rewards — he alters their wording before accepting them. How it works (ch 22, in full) He takes Seed-Forging Art — Incomplete and buys three changes: Change Cost Form →..."},{"slug":"fog-events","title":"Fog Events","section":"Cosmology & Metaphysics","status":"proposed","words":224,"appearsIn":[29,32,33,34,51],"revealedIn":29,"links":["the-editors","cosmology"],"summary":"status: proposed. Named in the published text (ch 1, as Fog Phenomenology ; ch 33, titled Fog (1) ). Mechanism unresolved. What they are Provisional zones. Inside a fog, reality is under review — legible to an editor, amendable, and not..."},{"slug":"karmic-coins","title":"Karmic Coins","section":"Cosmology & Metaphysics","status":"canon","words":177,"appearsIn":[3,4,5,6,22,23,24,29,31,32,49],"revealedIn":3,"links":["wheel-of-fortune","edit"],"summary":"The currency of the Wheel of Fortune and of the EDIT function. Earned (as shown in ch 22) Source Coins Written examination cleared 1,000 Interview cleared 4,000 Other 300 Balance at ch 22 5,300 [Getting Admission in Institute of Inter..."},{"slug":"seed-forging-art","title":"Seed Forging Art","section":"Cosmology & Metaphysics","status":"canon","words":272,"appearsIn":[22,24,25,31],"revealedIn":22,"links":["wheel-of-fortune","edit","karmic-coins","arin-valen"],"summary":"Arins first Art, won from the Wheel of Fortune in ch 22 and immediately rewritten via EDIT . As received Method: forming seeds within the body, condensed from elemental energy — similar to energy cores. Limitation: seeds can only hold..."},{"slug":"the-coffin","title":"The Coffin","section":"Cosmology & Metaphysics","status":"canon","words":517,"appearsIn":[],"revealedIn":null,"links":["the-dark-shepherd","aezion","the-divine","djinkya","faith","the-threefold-self"],"summary":"An object in Arin's mind space . It appears after the second Fog Event . What is known It appears in his mental space only — not the waking world. There is a corpse in it. The Shepherd will not come near it. He does not fight it, does not..."},{"slug":"the-divine","title":"The Divine","section":"Cosmology & Metaphysics","status":"canon","words":658,"appearsIn":[],"revealedIn":null,"links":["the-coffin","aezion","the-dark-shepherd","djinkya","the-editors"],"summary":"The creator god of all realms. Presides in the 9th realm , above the realm of the angels. The personification of Faith . He is dead. Present in the story as a corpse inside The Coffin , wearing Arin's body. The correction that matters most..."},{"slug":"the-editors","title":"The Editors","section":"Cosmology & Metaphysics","status":"proposed","words":362,"appearsIn":[57],"revealedIn":57,"links":["cosmology"],"summary":"Almost entirely unestablished in the published text. Definition The authorities who review the manuscript. Not gods — gods are contents of the manuscript. The Editors stand outside it, deciding whether it stands. Purpose Why does the..."},{"slug":"the-layers","title":"The Layers","section":"Cosmology & Metaphysics","status":"canon","words":708,"appearsIn":[],"revealedIn":null,"links":["the-nine-realms","the-divine","the-editors","eldoris"],"summary":"Three different kinds of place in this story, and conflating them is the easiest way to break the cosmology. They are not peers. 0. The Nine Realms — the structure of existence Existence is organised into nine realms . See The Nine Realms..."},{"slug":"the-nine-realms","title":"The Nine Realms","section":"Cosmology & Metaphysics","status":"canon","words":336,"appearsIn":[],"revealedIn":null,"links":["the-divine","eldoris","the-layers","the-editors","aezion","cosmology"],"summary":"Existence is organised into nine realms . Only two positions are established so far. Realm What is there Status 9th The Divine — creator god of all realms — presided here canon. He is dead … (seven realms unstated) unknown The realm of the..."},{"slug":"wheel-of-fortune","title":"Wheel of Fortune","section":"Cosmology & Metaphysics","status":"canon","words":291,"appearsIn":[4,5,31,32],"revealedIn":4,"links":["edit","arin-valen","karmic-coins"],"summary":"What it is A four-segment gamble bought with Karmic Coins . You spin, you get what you get. Segment Reward 1 Art — a technique or discipline 2 Skill — a discrete ability 3 Artifact — an object 4 ???? — appeared in ch 22; it was not there..."}],"cast":[{"book":"chronicles","slug":"arin-valen","name":"Arin Valen","line":"Protagonist. POV is first person, marked {Arin's POV}.","portrait":"assets/chronicles/Arin Valen.jpg","mono":"A"},{"book":"chronicles","slug":"djinkya","name":"Djinkya","line":"Celestial Role Play - three uses, three becomings. An actor's professional skill,","portrait":null,"mono":"D"},{"book":"chronicles","slug":"faith","name":"Faith","line":"The temple bells sway with no air.","portrait":null,"mono":"F"},{"book":"chronicles","slug":"hayato","name":"Hayato","line":"Japanese-named; Arin calls him Hayato-san - respect, and a slightly older register.","portrait":null,"mono":"H"},{"book":"chronicles","slug":"the-dark-shepherd","name":"The Dark Shepherd","line":"Messy, choppy, unkempt dark-brown-to-black hair, just below the ears, falling over the","portrait":null,"mono":"T"},{"book":"chronicles","slug":"the-threefold-self","name":"The Threefold Self","line":"Original ↔ Shepherd - a siege. The Shepherd wants the body and argues with total","portrait":null,"mono":"T"}],"plates":[{"src":"assets/chronicles/Arin Valen.jpg","alt":"Arin Valen","caption":"Arin Valen","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/Chronicles of a Transmigrator (1).jpg","alt":"Chronicles of a Transmigrator · 1","caption":"Chronicles of a Transmigrator · 1","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/Chronicles of a Transmigrator (2).jpg","alt":"Chronicles of a Transmigrator · 2","caption":"Chronicles of a Transmigrator · 2","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/Chronicles of a Transmigrator.jpg","alt":"Chronicles of a Transmigrator","caption":"Chronicles of a Transmigrator","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/Chronicles of a Transmigrator_ Ancient Celestial Mural (1).jpg","alt":"Ancient Celestial Mural · 1","caption":"Ancient Celestial Mural · 1","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/Chronicles of a Transmigrator_ Ancient Celestial Mural (2).jpg","alt":"Ancient Celestial Mural · 2","caption":"Ancient Celestial Mural · 2","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/Chronicles of a Transmigrator_ Ancient Celestial Mural.jpg","alt":"Ancient Celestial Mural","caption":"Ancient Celestial Mural","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/False Prophet version 1.jpg","alt":"False Prophet version 1","caption":"False Prophet version 1","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/Sanguine Gothic Tarot VIII (1).jpg","alt":"Sanguine Gothic Tarot VIII · 1","caption":"Sanguine Gothic Tarot VIII · 1","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/Sanguine Gothic Tarot VIII.jpg","alt":"Sanguine Gothic Tarot VIII","caption":"Sanguine Gothic Tarot VIII","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/Silver-Haired Crimson Imperial Portrait.jpg","alt":"Silver Haired Crimson Imperial Portrait","caption":"Silver Haired Crimson Imperial Portrait","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/The Many Moods of a Brooding Protagonist.jpg","alt":"The Many Moods of a Brooding Protagonist","caption":"The Many Moods of a Brooding Protagonist","book":"chronicles","bookTitle":"Chronicles"},{"src":"assets/chronicles/The Shepherd_ Midnight Tarot Card.jpg","alt":"The Shepherd Midnight Tarot Card","caption":"The Shepherd Midnight Tarot Card","book":"chronicles","bookTitle":"Chronicles"}]},{"key":"atth","title":"Against the Heavens","short":"Against the Heavens","subtitle":"Legend of the Dual Nurture System","status":"in draft","accent":"#7f9fbf","cover":"assets/atth/Against the Heavens.jpg","coverThumb":"assets/atth/Against the Heavens.jpg","blurb":"Two heirs to two dead masters. Ajax Wilhelmshire takes the heavens by force, corrupting whatever he grasps; Zhen Shuri reads the debts the world owes and collects on necessity. He never hits harder. He only sees further.","lastUpdatedLabel":"ch 15 written 1 week ago","epigraph":null,"epigraphNote":null,"moodTags":["Dual Protagonists","Qi & Fate","Tactical","Imperial Intrigue"],"vibe":"Two heirs walking opposite paths across a continent of debts, cultivation, and threads of fate.","chaptersCount":15,"words":29564,"loreCount":10,"chapters":[{"n":1,"title":"Ajax Wilhelmshire","words":1809,"readMins":8},{"n":2,"title":"The Diary","words":1889,"readMins":8},{"n":3,"title":"Beginner’s Pack","words":1524,"readMins":7},{"n":4,"title":"One Month","words":1984,"readMins":9},{"n":5,"title":"The Shuri Household","words":1525,"readMins":7},{"n":6,"title":"Learning to Feel","words":2852,"readMins":12},{"n":7,"title":"A Change of Direction","words":2721,"readMins":12},{"n":8,"title":"A Faint Trace","words":1782,"readMins":8},{"n":9,"title":"The Threads Within","words":1548,"readMins":7},{"n":10,"title":"Reverse Heaven Divine Scripture","words":1022,"readMins":4},{"n":11,"title":"The Young Master Has Become a Hermit","words":1980,"readMins":9},{"n":12,"title":"The Crown's Reception","words":3506,"readMins":15},{"n":13,"title":"The Morning After","words":1983,"readMins":9},{"n":14,"title":"The Quiet Sickness","words":1746,"readMins":8},{"n":15,"title":"What the Guest Wants","words":1693,"readMins":7}],"lore":[{"slug":"ajax-wilhelmshire","title":"Ajax Wilhelmshire","section":"Main Cast","status":"","words":605,"appearsIn":[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15],"revealedIn":1,"links":["cheonma"],"summary":"Status: main protagonist. POV of ch1–4, 6, 8–13. Confirmed Eldest son of Governor Wilhelmshire ; family is one of the republic's most prominent Seventeen. Turned seventeen three months before ch1 Lower body completely paralysed from an..."},{"slug":"cheonma","title":"Cheonma","section":"Main Cast","status":"","words":781,"appearsIn":[3,4,6,8,9,10],"revealedIn":3,"links":[],"summary":"Status: the antagonist-mentor. Deceased before the story begins. Author of Ajax's inheritance. Confirmed from the diary (ch3, ch4, ch10) Voice Personal, untidy, full of corrections — sentences struck out, rewritten, struck out again...."},{"slug":"merlin","title":"Merlin","section":"Main Cast","status":"","words":865,"appearsIn":[5,7],"revealedIn":5,"links":["threads-of-fate","the-two-paths","cheonma"],"summary":"Status: the teacher-mentor. Author of Zhen's tome. Almost nothing is established about him yet. This note is thin because the manuscript has not earned more. Do not invent biography. What follows is what the page says, plus the structural..."},{"slug":"zhen-shuri","title":"Zhen Shuri","section":"Main Cast","status":"","words":457,"appearsIn":[1,2,5,7],"revealedIn":1,"links":["merlin","qi-and-the-cycle"],"summary":"Status: main protagonist. POV of ch5, ch7. Confirmed Seventeen. Commoner. Family is nomadic — they move between towns taking menial work Father repairs household devices; mother does cleaning and cooking; has a younger sibling Long brown..."},{"slug":"qi-and-the-cycle","title":"Qi and the Cycle","section":"Power Systems","status":"","words":664,"appearsIn":[4,5,6,8,9,10,12,13,14,15],"revealedIn":4,"links":[],"summary":"What is CONFIRMED on the page From Reverse Heaven Divine Scripture , ch10: Qi originates from Heaven. It descends to Earth. It returns to Heaven. Thus, the cycle continues. The cultivator follows this cycle. The closer the mind approaches..."},{"slug":"the-two-paths","title":"The Two Paths","section":"Power Systems","status":"","words":2251,"appearsIn":[4,5,6],"revealedIn":4,"links":["threads-of-fate","qi-and-the-cycle","merlin"],"summary":"The philosophical spine of the novel. This note supersedes any earlier framing of the two inheritances as \"inward vs outward.\" That was wrong. The distinction, in one line each Cheonma: the I elevates itself and goes beyond the world — and..."},{"slug":"threads-of-fate","title":"Threads of Fate","section":"Power Systems","status":"","words":993,"appearsIn":[3,8,9],"revealedIn":3,"links":["the-two-paths","cheonma"],"summary":"How Zhen sees necessity. The perception half of The Two Paths in practice. What he sees When perception is trained far enough, the world stops looking like objects and starts looking like threads — lines of consequence running through..."},{"slug":"map-notes","title":"Map Notes","section":"Worldbuilding","status":"","words":358,"appearsIn":[],"revealedIn":null,"links":["the-continent"],"summary":"Working terrain map. Not canon — the geography is a placeholder until the political layer is settled. How it was made Procedural, from a seed. One command regenerates it identically. Step Script What it does 1 gen_height2.py OpenSimplex..."},{"slug":"republic-of-versalis","title":"Republic of Versalis","section":"Worldbuilding","status":"","words":480,"appearsIn":[2],"revealedIn":2,"links":[],"summary":"Status: PROPOSED name. The political entity containing the Wilhelmshire estate and the Central Kingdom. See 02 Open Decisions — the manuscript never names the republic. Confirmed political structure (ch2) The country has a royal family ..."},{"slug":"the-continent","title":"The Continent","section":"Worldbuilding","status":"","words":985,"appearsIn":[2],"revealedIn":2,"links":["threads-of-fate"],"summary":"Status: PROPOSED. Nothing here is canon until it appears in a chapter. Scale correction (author): the Republic is one small country with five governors. Altos is not in the Republic — it sits in the Central Kingdom . The world is large and..."}],"cast":[{"book":"atth","slug":"ajax-wilhelmshire","name":"Ajax Wilhelmshire","line":"Main protagonist","portrait":null,"mono":"A"},{"book":"atth","slug":"cheonma","name":"Cheonma","line":"The antagonist-mentor. Deceased before the story begins","portrait":null,"mono":"C"},{"book":"atth","slug":"merlin","name":"Merlin","line":"The teacher-mentor","portrait":null,"mono":"M"},{"book":"atth","slug":"zhen-shuri","name":"Zhen Shuri","line":"Main protagonist","portrait":null,"mono":"Z"}],"plates":[{"src":"assets/atth/Against the Heavens — previous generated.jpg","alt":"Against the Heavens — earlier draft","caption":"Against the Heavens — earlier draft","book":"atth","bookTitle":"Against the Heavens"},{"src":"assets/atth/Against the Heavens.jpg","alt":"Against the Heavens","caption":"Against the Heavens","book":"atth","bookTitle":"Against the Heavens"}]},{"key":"killerpetals","title":"Killer Petals","short":"Killer Petals","subtitle":"Every kill adds a petal","status":"in draft","accent":"#a8324a","cover":"assets/killerpetals/Killer Petals.jpg","coverThumb":"assets/killerpetals/Killer Petals.jpg","blurb":"Santino is a prince who was never wanted and is killed for it. He wakes on the altar he died on with a rose drinking his blood, and no memory of a bargain he does not remember making. Every death it feeds on turns another petal red.","lastUpdatedLabel":"ch 4 written 6 days ago","epigraph":["A pot, an earthen pot. Anew which lay a moment ago, then broken in pieces on ground","Another appeared anew beside it-","And yet when I saw another, then another and so on came in front of me, each differing in their demeanour…….","And yet when I held my gaze, a rose appeared out of nowhere beneath the broken pot, the rose grew and grew in no time taking the pieces of broken pot and covering itself as to recreate what hath been destroyed.","And yet when he made me wonder, went forth its roots devouring the vases which were anew withal he took a piece of each vase adding another to the vase he wore akin to a cloak.","Cared nought the rose for he devoured when it smote the vases different.","Weeping sung whence it went, leaving only annihilation in it’s wake."],"epigraphNote":"The vision on the altar, as it is written in the second chapter.","moodTags":["Dark Fantasy","Blood Bargain","Fast Start","Sea & Exile"],"vibe":"A dead prince wakes beside a blood-drinking rose in a sharp, quick-opening dark fantasy.","chaptersCount":5,"words":8351,"loreCount":16,"chapters":[{"n":0,"title":"Prologue","words":681,"readMins":3},{"n":1,"title":"Altar of Gods","words":2385,"readMins":10},{"n":2,"title":"An Oath of Blood","words":2793,"readMins":12},{"n":3,"title":"A Fish Too Big?","words":1789,"readMins":8},{"n":4,"title":"Stop It, Brat","words":703,"readMins":3}],"lore":[{"slug":"abel","title":"Abel","section":"Main Cast","status":"main cast","words":322,"appearsIn":[],"revealedIn":null,"links":["santino","the-royal-house-of-asherforth"],"summary":"Status: Servant of House Asherforth for 41 years. The conscience of chapter 2. Confirmed Forty-one years in the family's service. He dresses Santino for the banquet and says: *\"You look absolutely stunning, Your Highness,\"* as a matter of..."},{"slug":"brant","title":"Brant","section":"Main Cast","status":"main cast","words":300,"appearsIn":[],"revealedIn":null,"links":["the-royal-house-of-asherforth","kord-and-the-masked-old-man","santino","the-hunt"],"summary":"Status: Mercenary swordsman. The one who reported the death. Confirmed Swordsman , in black throat to boot, with a squad that Santino killed more than half of before the prologue. He says the same line twice — \"There is no use running..."},{"slug":"capitan-ostrand","title":"Capitan Ostrand","section":"Main Cast","status":"main cast","words":360,"appearsIn":[],"revealedIn":null,"links":["nettle","santino","the-crew"],"summary":"Status: Fishing captain. The first person to look at Santino and want him. Confirmed Enormous. His shirt \"was losing a war it had been losing for years.\" Captain of a fishing boat with a crew large enough to howl in unison. Loud by..."},{"slug":"casimir-vane","title":"Casimir Vane","section":"Main Cast","status":"supporting","words":243,"appearsIn":[],"revealedIn":null,"links":["lynna","santino","the-royal-house-of-asherforth"],"summary":"Status: The man Lynna chose. Not yet a villain. Confirmed Lord Casimir Vane. The herald Perrin announces *\"Lynna Asherforth and Lord Casimir Vane\"* together, which in that hall means a couple. He matches her stride without seeming to try..."},{"slug":"kord-and-the-masked-old-man","title":"Kord and the masked old man","section":"Main Cast","status":"group","words":355,"appearsIn":[],"revealedIn":null,"links":["the-tribe","santino"],"summary":"Status: The execution. Two men, one act. Kord — the executioner Confirmed: Big. \"Kord, who was a big man, came out with a blade longer than his arm.\" He wipes the blade down with a cloth, unhurried — *\"the way a man wipes a tool he has..."},{"slug":"lynna","title":"Lynna","section":"Main Cast","status":"main cast","words":438,"appearsIn":[],"revealedIn":null,"links":["santino","casimir-vane"],"summary":"Status: The girl he loved. Beyond the reach of the text. Confirmed Lynna Asherforth — the herald announces her with the surname, which matches Santino's own house. See the warning below. Silver hair. *\"Her hair was silver. That is the..."},{"slug":"nettle","title":"Nettle","section":"Main Cast","status":"main cast","words":306,"appearsIn":[],"revealedIn":null,"links":["capitan-ostrand","santino","the-crew"],"summary":"Status: First mate. The one who keeps the captain upright. Confirmed Tan cloth wound round his head against the sun. Argues with Ostrand about the sails and loses in the most theatrical way available: \"Capitan, the sheets—\" / \"LET THE..."},{"slug":"santino","title":"Santino","section":"Main Cast","status":"main cast","words":614,"appearsIn":[],"revealedIn":null,"links":["lynna","abel","the-tribe","capitan-ostrand"],"summary":"Status: Protagonist. First-person narrator, thirteen years old, technically dead. ⚠ The name \"Santino\" does not appear in the manuscript. He is never named aloud. Every character calls him \"Your Highness\" , \"boy\" , \"the brat\" , or \"Tanno\"..."},{"slug":"the-royal-house-of-asherforth","title":"The Royal House of Asherforth","section":"Main Cast","status":"supporting","words":428,"appearsIn":[],"revealedIn":null,"links":["santino","abel"],"summary":"Status: The family that was replaced, or the family that wanted him dead. Sabine — the queen Confirmed: Santino's mother. Her voice arrives during the ritual, exactly as she would say it: \"Gosh — how many times do I have to tell you to..."},{"slug":"asherforth","title":"Asherforth","section":"Worldbuilding","status":"worldbuilding","words":318,"appearsIn":[],"revealedIn":null,"links":["the-royal-house-of-asherforth","the-world","santino","lynna"],"summary":"Status: The kingdom. Also the royal house's name. Its line ends with Santino. Confirmed A kingdom. Brant calls Santino \"the last of the royal line of Asherforth.\" The royal house is named Asherforth — the same name as the kingdom, which is..."},{"slug":"the-black-cats","title":"The Black Cats","section":"Worldbuilding","status":"worldbuilding","words":262,"appearsIn":[],"revealedIn":null,"links":["the-crew","capitan-ostrand","nettle"],"summary":"Status: A named hazard on the sea routes. One line of text. The only mention Chapter 4, Nettle to Ostrand: \"when the black cats cut the route you're meant to be taking, you turn back.\" And Ostrand: \"I should've listened.\" What can be read..."},{"slug":"the-crew","title":"The Crew","section":"Worldbuilding","status":"worldbuilding","words":298,"appearsIn":[],"revealedIn":null,"links":["capitan-ostrand","nettle","santino","the-black-cats"],"summary":"Status: A working fishing boat. The first place he has ever been anonymous. Confirmed A fishing vessel under Capitan Ostrand, large enough for a deck crew, a main hatch, and sails that can be let go all at once. Crew traits: they howl in..."},{"slug":"the-dome","title":"The Dome","section":"Worldbuilding","status":"worldbuilding","words":457,"appearsIn":[],"revealedIn":null,"links":["the-tribe","kord-and-the-masked-old-man"],"summary":"Status: The temple where he died. Built for permanence, by someone who expected stalling. Confirmed \"The dome was the roof of a world that had been put underground. Circular paths spiralled the walls, one above another, stairs running..."},{"slug":"the-hunt","title":"The Hunt","section":"Worldbuilding","status":"worldbuilding","words":329,"appearsIn":[],"revealedIn":null,"links":["brant","the-royal-house-of-asherforth","the-black-cats"],"summary":"Status: The pursuit that opens the book. Ordered by someone. Nobody says who. Confirmed Brant leads it. A squad of hired men, \"black from throat to boot.\" Santino had already killed more than half of them before the prologue starts. *\"You..."},{"slug":"the-tribe","title":"The Tribe","section":"Worldbuilding","status":"worldbuilding","words":391,"appearsIn":[],"revealedIn":null,"links":["the-dome","kord-and-the-masked-old-man"],"summary":"Status: The congregation that killed him. Not soldiers, and that is the frightening part. Confirmed Appearance: Hides over one shoulder and nothing over the other. Arms painted wrist to elbow in an unknown pattern — *\"lines and dots, like..."},{"slug":"the-world","title":"The World","section":"Worldbuilding","status":"worldbuilding","words":365,"appearsIn":[],"revealedIn":null,"links":["the-dome","asherforth"],"summary":"Status: Two continents named indirectly. Most of the map is blank. Established geography Name What it is Confidence Asherforth Santino's kingdom. Its royal line ends with him, per Brant. CONFIRMED as a kingdom The Estmark Sea The sea..."}],"cast":[{"book":"killerpetals","slug":"abel","name":"Abel","line":"Servant of House Asherforth for 41 years. The conscience of chapter 2","portrait":null,"mono":"A"},{"book":"killerpetals","slug":"brant","name":"Brant","line":"Mercenary swordsman. The one who reported the death","portrait":null,"mono":"B"},{"book":"killerpetals","slug":"capitan-ostrand","name":"Capitan Ostrand","line":"Fishing captain. The first person to look at Santino and want him","portrait":null,"mono":"C"},{"book":"killerpetals","slug":"casimir-vane","name":"Casimir Vane","line":"The man Lynna chose. Not yet a villain","portrait":null,"mono":"C"},{"book":"killerpetals","slug":"lynna","name":"Lynna","line":"The girl he loved. Beyond the reach of the text","portrait":null,"mono":"L"},{"book":"killerpetals","slug":"nettle","name":"Nettle","line":"First mate. The one who keeps the captain upright","portrait":null,"mono":"N"},{"book":"killerpetals","slug":"santino","name":"Santino","line":"Protagonist. First-person narrator, thirteen years old, technically dead","portrait":null,"mono":"S"}],"plates":[{"src":"assets/killerpetals/Killer Petals.jpg","alt":"Killer Petals","caption":"Killer Petals","book":"killerpetals","bookTitle":"Killer Petals"}]},{"key":"alettertogod","title":"A Letter to God","short":"A Letter to God","subtitle":"Some doors stay shut","status":"in draft","accent":"#6b7f96","cover":"assets/alettertogod/A Letter to God.jpg","coverThumb":"assets/alettertogod/A Letter to God.jpg","blurb":"On the morning of 14 August 2034 a boy named Nakshatra makes tea by habit, waits a minute at a door that never opens, and stops at the letterbox with his hand half raised. At school they call his name twice and he does not answer. It has been two years since the thing the book will not name.","lastUpdatedLabel":"in preparation","epigraph":null,"epigraphNote":null,"moodTags":["Near-Future 2034","Quiet Grief","Literary Drama","Premise & Lore"],"vibe":"An intimate near-future portrait of silence, routine, and an unopened letter in August 2034.","chaptersCount":0,"words":0,"loreCount":2,"chapters":[],"lore":[{"slug":"nakshatra","title":"Nakshatra","section":"Characters","status":"","words":366,"appearsIn":[],"revealedIn":null,"links":[],"summary":"On the page Age School-going. Exact age not stated. Build Pale, skinny, lean enough to slip through a crowd \"without much effort\". Hair Short, messy, black — \"the only remarkable thing in him\". Eyes Big, black. Dark circles under them..."},{"slug":"the-world-of-2034","title":"The World of 2034","section":"World and Setting","status":"","words":374,"appearsIn":[],"revealedIn":null,"links":[],"summary":"What the text establishes Date: 14 August 2034. A Thursday, though the text does not say so. Technology: the only future-facing object on the page is a smartphone — \"the screen said\", a music playlist, air pods. Everything else is..."}],"cast":[{"book":"alettertogod","slug":"nakshatra","name":"Nakshatra","line":"He gets up after saying he won't. \"I don't want to go today\" - then he sits up anyway. That...","portrait":null,"mono":"N"}],"plates":[{"src":"assets/alettertogod/A Letter to God.jpg","alt":"A Letter to God","caption":"A Letter to God","book":"alettertogod","bookTitle":"A Letter to God"}]}],"maps":[{"id":"eldoris-continent","title":"Eldoris Continent","book":"chronicles","src":"assets/img/Eldoris continent.jpg","description":"Political map of the Eldoris continent from Chronicles of a Transmigrator in Parallel Universe.","pins":[{"label":"Aurorion Empire","slug":"aurorion-empire","book":"chronicles","x":26,"y":30,"note":"Northern imperial power"},{"label":"Parshara Kingdom","slug":"parshara-kingdom","book":"chronicles","x":52,"y":44,"note":"Central kingdom in early arcs"},{"label":"Nazarana Kingdom","slug":"nazarana-kingdom","book":"chronicles","x":67,"y":55,"note":"Eastern frontier kingdom"},{"label":"Dahan Sultanate","slug":"dahan-sultanate","book":"chronicles","x":35,"y":68,"note":"Southern desert & trade sultanate"},{"label":"Vaeldor Principalities","slug":"vaeldor-principalities","book":"chronicles","x":20,"y":52,"note":"Western fractious principalities"},{"label":"Velmor Duchies","slug":"velmor-duchies","book":"chronicles","x":72,"y":32,"note":"Northeastern duchies"}]},{"id":"continent-terrain","title":"Continent Map — Terrain","book":"atth","src":"assets/img/continent-map-terrain.jpg","description":"Topographical survey of the continent for Against the Heavens.","pins":[{"label":"The Continent","slug":"the-continent","book":"atth","x":50,"y":46,"note":"Overview of the continent"},{"label":"Republic of Versalis","slug":"republic-of-versalis","book":"atth","x":36,"y":58,"note":"Major republic on the continent"},{"label":"Map Notes","slug":"map-notes","book":"atth","x":66,"y":36,"note":"Geographic working notes"}]}]}
+﻿{
+    "site":  {
+                 "title":  "Land of Myths",
+                 "tagline":  "The holy land of Sarvagya Sitara",
+                 "author":  "Sarvagya Sitara",
+                 "discordUrl":  "https://discord.gg/XD4VFunFCz",
+                 "discordLabel":  "Nakshatra",
+                 "epigraph":  [
+                                  "I am a Rumor, a Tale to be told",
+                                  "A Myth, a Mural decayed and cold",
+                                  "I am but a fragment old",
+                                  "The Divinity which none dare Behold."
+                              ],
+                 "totalChapters":  77,
+                 "totalWords":  114837,
+                 "totalLore":  57,
+                 "builtAt":  "30 Nov 2026"
+             },
+    "books":  [
+                  {
+                      "key":  "chronicles",
+                      "title":  "Chronicles of a Transmigrator in Parallel Universe",
+                      "short":  "Chronicles",
+                      "subtitle":  "Reality is a manuscript under review",
+                      "status":  "serialising",
+                      "accent":  "#c8a35a",
+                      "cover":  "assets/chronicles/Chronicles of a Transmigrator.jpg",
+                      "coverThumb":  "assets/chronicles/Chronicles of a Transmigrator.jpg",
+                      "blurb":  "Arin Valen dies in one world and wakes in a body no history bothered to record. The system he carries treats belief as fuel and justification as its price: every rumour he plants becomes true, and every truth he tells costs him something he cannot get back.",
+                      "lastUpdatedLabel":  "ch 57 written 2 days ago",
+                      "epigraph":  null,
+                      "epigraphNote":  null,
+                      "moodTags":  [
+                                       "System \u0026 Mystery",
+                                       "Meta-Reality",
+                                       "Exam \u0026 Intrigue",
+                                       "Slow-Burn Survival"
+                                   ],
+                      "vibe":  "An analytical survivor gaming a broken cosmic bureaucracy where every rumour carries a cost.",
+                      "chaptersCount":  57,
+                      "words":  76922,
+                      "loreCount":  29,
+                      "chapters":  [
+                                       {
+                                           "n":  1,
+                                           "title":  "A Room too Small for this World",
+                                           "words":  1805,
+                                           "readMins":  8
+                                       },
+                                       {
+                                           "n":  2,
+                                           "title":  "No Entry",
+                                           "words":  1698,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  3,
+                                           "title":  "While He Slept",
+                                           "words":  1321,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  4,
+                                           "title":  "Wheel of Fortune",
+                                           "words":  947,
+                                           "readMins":  4
+                                       },
+                                       {
+                                           "n":  5,
+                                           "title":  "Null Craft",
+                                           "words":  869,
+                                           "readMins":  4
+                                       },
+                                       {
+                                           "n":  6,
+                                           "title":  "Measuring the Boundaries of Emptiness",
+                                           "words":  1228,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  7,
+                                           "title":  "A Debt which cannot be Paid",
+                                           "words":  885,
+                                           "readMins":  4
+                                       },
+                                       {
+                                           "n":  8,
+                                           "title":  "Labour Exchange Program",
+                                           "words":  1508,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  9,
+                                           "title":  "Unpaid Labou-I mean Volunteer",
+                                           "words":  1729,
+                                           "readMins":  8
+                                       },
+                                       {
+                                           "n":  10,
+                                           "title":  "Six Months",
+                                           "words":  1520,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  11,
+                                           "title":  "Notification",
+                                           "words":  481,
+                                           "readMins":  2
+                                       },
+                                       {
+                                           "n":  12,
+                                           "title":  "The Day - I",
+                                           "words":  1186,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  13,
+                                           "title":  "The Day- II",
+                                           "words":  1429,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  14,
+                                           "title":  "Stage One Clear",
+                                           "words":  1622,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  15,
+                                           "title":  "Interview - I",
+                                           "words":  1301,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  16,
+                                           "title":  "Interview - II",
+                                           "words":  1684,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  17,
+                                           "title":  "Interview - III",
+                                           "words":  1961,
+                                           "readMins":  9
+                                       },
+                                       {
+                                           "n":  18,
+                                           "title":  "Interview - IV",
+                                           "words":  2496,
+                                           "readMins":  11
+                                       },
+                                       {
+                                           "n":  19,
+                                           "title":  "The Letter",
+                                           "words":  1544,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  20,
+                                           "title":  "The Letter - II",
+                                           "words":  1244,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  21,
+                                           "title":  "Desi Dude going Foreign",
+                                           "words":  1386,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  22,
+                                           "title":  "Seed Forging Art",
+                                           "words":  1326,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  23,
+                                           "title":  "Welcome to Lyon",
+                                           "words":  1809,
+                                           "readMins":  8
+                                       },
+                                       {
+                                           "n":  24,
+                                           "title":  "A Walk",
+                                           "words":  1275,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  25,
+                                           "title":  "First Session",
+                                           "words":  1295,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  26,
+                                           "title":  "Orientation",
+                                           "words":  2470,
+                                           "readMins":  11
+                                       },
+                                       {
+                                           "n":  27,
+                                           "title":  "First Class",
+                                           "words":  1402,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  28,
+                                           "title":  "Ghost?",
+                                           "words":  1189,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  29,
+                                           "title":  "The Weight of his Name",
+                                           "words":  1437,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  30,
+                                           "title":  "Am I going to die?",
+                                           "words":  1037,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  31,
+                                           "title":  "One Month",
+                                           "words":  1291,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  32,
+                                           "title":  "Departure",
+                                           "words":  1168,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  33,
+                                           "title":  "Fog (1)",
+                                           "words":  1663,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  34,
+                                           "title":  "The Romance of Four Kingdoms",
+                                           "words":  713,
+                                           "readMins":  3
+                                       },
+                                       {
+                                           "n":  35,
+                                           "title":  "The Romance of Four Kingdoms (II)",
+                                           "words":  1293,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  36,
+                                           "title":  "Gonna beat the shit out of you",
+                                           "words":  1040,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  37,
+                                           "title":  "Gonna beat the shit out of you (II)",
+                                           "words":  1214,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  38,
+                                           "title":  "May god have mercy on him cause I won\u0027t",
+                                           "words":  743,
+                                           "readMins":  3
+                                       },
+                                       {
+                                           "n":  39,
+                                           "title":  "At the edge of Death",
+                                           "words":  1250,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  40,
+                                           "title":  "Vessel of the Stars (I)",
+                                           "words":  710,
+                                           "readMins":  3
+                                       },
+                                       {
+                                           "n":  41,
+                                           "title":  "Vessel of Stars (II)",
+                                           "words":  1135,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  42,
+                                           "title":  "Old Rhymes",
+                                           "words":  1214,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  43,
+                                           "title":  "Knowledge and the Ignorance",
+                                           "words":  1104,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  44,
+                                           "title":  "AUTHOR\u0027S NOTE",
+                                           "words":  136,
+                                           "readMins":  1
+                                       },
+                                       {
+                                           "n":  45,
+                                           "title":  "The Letter",
+                                           "words":  1845,
+                                           "readMins":  8
+                                       },
+                                       {
+                                           "n":  46,
+                                           "title":  "Nazarana Kingdom",
+                                           "words":  1598,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  47,
+                                           "title":  "Negotiations",
+                                           "words":  1960,
+                                           "readMins":  9
+                                       },
+                                       {
+                                           "n":  48,
+                                           "title":  "Escape",
+                                           "words":  1435,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  49,
+                                           "title":  "Djinkya\u0027s Last Play",
+                                           "words":  1493,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  50,
+                                           "title":  "Fugitive [1]",
+                                           "words":  1132,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  51,
+                                           "title":  "Fugitive [2]",
+                                           "words":  1160,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  52,
+                                           "title":  "Fugitive [3]",
+                                           "words":  1160,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  53,
+                                           "title":  "Guerilla Warfare",
+                                           "words":  1064,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  54,
+                                           "title":  "The Depth of the Rot",
+                                           "words":  1059,
+                                           "readMins":  5
+                                       },
+                                       {
+                                           "n":  55,
+                                           "title":  "Bird in the Cage (I)",
+                                           "words":  1981,
+                                           "readMins":  9
+                                       },
+                                       {
+                                           "n":  56,
+                                           "title":  "The Quiet Yard",
+                                           "words":  1275,
+                                           "readMins":  6
+                                       },
+                                       {
+                                           "n":  57,
+                                           "title":  "The World and the Water",
+                                           "words":  2002,
+                                           "readMins":  9
+                                       }
+                                   ],
+                      "lore":  [
+                                   {
+                                       "slug":  "aurorion-empire",
+                                       "title":  "Aurorion Empire",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "status":  "",
+                                       "words":  305,
+                                       "appearsIn":  [
+                                                         35,
+                                                         37,
+                                                         47,
+                                                         48,
+                                                         50
+                                                     ],
+                                       "revealedIn":  35,
+                                       "links":  [
+
+                                                 ],
+                                       "summary":  "The land previously was known as the land of \u0027Sama\u0027. In the Era of war there were no kingdoms established and civilizations ran amok. People lived in groups and no order existed. At that time there was a shrine, an empty shrine at the..."
+                                   },
+                                   {
+                                       "slug":  "dahan-sultanate",
+                                       "title":  "Dahan Sultanate",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "status":  "unresolved",
+                                       "words":  94,
+                                       "appearsIn":  [
+                                                         35,
+                                                         48
+                                                     ],
+                                       "revealedIn":  35,
+                                       "links":  [
+                                                     "nazarana-kingdom",
+                                                     "map"
+                                                 ],
+                                       "summary":  "status: unresolved. Named, not developed. Do not invent detail. Named on the map (crescent emblem) and in ch 49\u0027s list of powers. Dahan City. The arid south-west. What is actually established The published text mentions this place but does..."
+                                   },
+                                   {
+                                       "slug":  "eldoris",
+                                       "title":  "Eldoris",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "status":  "",
+                                       "words":  19,
+                                       "appearsIn":  [
+                                                         37,
+                                                         43
+                                                     ],
+                                       "revealedIn":  37,
+                                       "links":  [
+                                                     "parshara-kingdom",
+                                                     "nazarana-kingdom",
+                                                     "aurorion-empire",
+                                                     "dahan-sultanate"
+                                                 ],
+                                       "summary":  "See 00 Eldoris Overview for the full note. Parshara Kingdom Nazarana Kingdom Aurorion Empire Dahan Sultanate Order of Zenos"
+                                   },
+                                   {
+                                       "slug":  "eldoris-civilizational-research",
+                                       "title":  "Eldoris — Civilizational Research",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "status":  "proposed",
+                                       "words":  5714,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "nazarana-kingdom",
+                                                     "parshara-kingdom",
+                                                     "aurorion-empire",
+                                                     "vaeldor-principalities",
+                                                     "dahan-sultanate",
+                                                     "map",
+                                                     "the-editors"
+                                                 ],
+                                       "summary":  "v2 supersedes v1. The map has been read; the cosmology has been confirmed by the author; the lovers are identified. Sections marked ESTABLISHED are on the page or author-confirmed. Everything marked PROPOSED needs your ruling. Part 0 —..."
+                                   },
+                                   {
+                                       "slug":  "map",
+                                       "title":  "Map",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "status":  "",
+                                       "words":  16,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "aurorion-empire",
+                                                     "nazarana-kingdom",
+                                                     "parshara-kingdom",
+                                                     "dahan-sultanate",
+                                                     "velmor-duchies",
+                                                     "vaeldor-principalities"
+                                                 ],
+                                       "summary":  "KINGDOMS Aurorion Empire Nazarana Kingdom Parshara Kingdom Dahan Sultanate Velmor Duchies Vaeldor Principalities"
+                                   },
+                                   {
+                                       "slug":  "nazarana-kingdom",
+                                       "title":  "Nazarana Kingdom",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "status":  "",
+                                       "words":  574,
+                                       "appearsIn":  [
+                                                         35,
+                                                         45,
+                                                         46,
+                                                         47,
+                                                         50,
+                                                         51,
+                                                         53,
+                                                         54,
+                                                         55,
+                                                         57
+                                                     ],
+                                       "revealedIn":  35,
+                                       "links":  [
+
+                                                 ],
+                                       "summary":  "History Founded at the same time as Aurorian Empire. Known as \u0027Land of Kuru\u0027 in the era of war. Founded by a Council of Merchants and overtime evolved into a hierarchial structure. Governance is not directed by nobles but the governors of..."
+                                   },
+                                   {
+                                       "slug":  "parshara-kingdom",
+                                       "title":  "Parshara Kingdom",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "status":  "unresolved",
+                                       "words":  92,
+                                       "appearsIn":  [
+                                                         34,
+                                                         35,
+                                                         37,
+                                                         40,
+                                                         41,
+                                                         42,
+                                                         45,
+                                                         47,
+                                                         48,
+                                                         50,
+                                                         51,
+                                                         54,
+                                                         55,
+                                                         56,
+                                                         57
+                                                     ],
+                                       "revealedIn":  34,
+                                       "links":  [
+                                                     "nazarana-kingdom",
+                                                     "map"
+                                                 ],
+                                       "summary":  "status: unresolved. Named, not developed. Do not invent detail. Under sanctions and restrictions. The current arc blames its envoys for Ezra\u0027s death; Arin publicly doubts that. What is actually established The published text mentions this..."
+                                   },
+                                   {
+                                       "slug":  "vaeldor-principalities",
+                                       "title":  "Vaeldor Principalities",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "status":  "unresolved",
+                                       "words":  85,
+                                       "appearsIn":  [
+                                                         35,
+                                                         36,
+                                                         37,
+                                                         42
+                                                     ],
+                                       "revealedIn":  35,
+                                       "links":  [
+                                                     "nazarana-kingdom",
+                                                     "map"
+                                                 ],
+                                       "summary":  "status: unresolved. Named, not developed. Do not invent detail. Named on the map (shield emblem); north-central west, forested. What is actually established The published text mentions this place but does not characterise it. Anything..."
+                                   },
+                                   {
+                                       "slug":  "velmor-duchies",
+                                       "title":  "Velmor Duchies",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "status":  "unresolved",
+                                       "words":  84,
+                                       "appearsIn":  [
+                                                         48,
+                                                         53
+                                                     ],
+                                       "revealedIn":  48,
+                                       "links":  [
+                                                     "nazarana-kingdom",
+                                                     "map"
+                                                 ],
+                                       "summary":  "status: unresolved. Named, not developed. Do not invent detail. Named on the map and in ch 49. Settlement: Velmoor. What is actually established The published text mentions this place but does not characterise it. Anything beyond the name..."
+                                   },
+                                   {
+                                       "slug":  "arin-valen",
+                                       "title":  "Arin Valen",
+                                       "section":  "Characters",
+                                       "status":  "proposed",
+                                       "words":  481,
+                                       "appearsIn":  [
+                                                         1,
+                                                         2,
+                                                         4,
+                                                         7,
+                                                         9,
+                                                         12,
+                                                         13,
+                                                         14,
+                                                         15,
+                                                         16,
+                                                         17,
+                                                         18,
+                                                         19,
+                                                         22,
+                                                         24,
+                                                         28,
+                                                         29,
+                                                         31,
+                                                         32,
+                                                         33,
+                                                         34,
+                                                         35,
+                                                         36,
+                                                         37,
+                                                         38,
+                                                         40,
+                                                         45,
+                                                         46,
+                                                         47,
+                                                         48,
+                                                         51,
+                                                         52,
+                                                         53,
+                                                         55,
+                                                         57
+                                                     ],
+                                       "revealedIn":  1,
+                                       "links":  [
+                                                     "hayato"
+                                                 ],
+                                       "summary":  "Established by the published chapters Protagonist. POV is first person, marked {Arin\u0027s POV} . Age 13, becoming 14 through the published run. Reincarnated. The story opens in a life that is over; he wakes into a world that is \"not exactly..."
+                                   },
+                                   {
+                                       "slug":  "djinkya",
+                                       "title":  "Djinkya",
+                                       "section":  "Characters",
+                                       "status":  "canon",
+                                       "words":  546,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-divine",
+                                                     "faith",
+                                                     "celestial-role-play",
+                                                     "the-coffin",
+                                                     "the-threefold-self"
+                                                 ],
+                                       "summary":  "Arin\u0027s master. A theatre man. Dies at the second Fog Event . The last wish Djinkya\u0027s final wish was to act the unacted — to perform the part he never got to perform. That wish drew out The Divine . Not a summoning, a rite, or a bargain. A..."
+                                   },
+                                   {
+                                       "slug":  "faith",
+                                       "title":  "Faith",
+                                       "section":  "Characters",
+                                       "status":  "canon",
+                                       "words":  684,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-dark-shepherd",
+                                                     "djinkya",
+                                                     "celestial-role-play",
+                                                     "the-divine",
+                                                     "the-coffin"
+                                                 ],
+                                       "summary":  "Where he comes from Not from erosion. The first self ( The Dark Shepherd ) and the second (the Original) are what the mechanism produces. Faith is inheritance , and he arrives from outside it. At the second Fog Event , Djinkya dies. He..."
+                                   },
+                                   {
+                                       "slug":  "hayato",
+                                       "title":  "Hayato",
+                                       "section":  "Characters",
+                                       "status":  "proposed",
+                                       "words":  265,
+                                       "appearsIn":  [
+                                                         15,
+                                                         16,
+                                                         17,
+                                                         18,
+                                                         29,
+                                                         33,
+                                                         35,
+                                                         36,
+                                                         37,
+                                                         39,
+                                                         40,
+                                                         42,
+                                                         43,
+                                                         45,
+                                                         46,
+                                                         47,
+                                                         48,
+                                                         50,
+                                                         51,
+                                                         52,
+                                                         53,
+                                                         55
+                                                     ],
+                                       "revealedIn":  15,
+                                       "links":  [
+                                                     "arin-valen"
+                                                 ],
+                                       "summary":  "Healthier ground than Arin\u0027s sheet: most of this is on the page. Established Japanese-named; Arin calls him Hayato-san — respect, and a slightly older register. From a village near Somalis. The newest published chapter has Arin thinking of..."
+                                   },
+                                   {
+                                       "slug":  "the-dark-shepherd",
+                                       "title":  "The Dark Shepherd",
+                                       "section":  "Characters",
+                                       "status":  "canon",
+                                       "words":  737,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-coffin"
+                                                 ],
+                                       "summary":  "The first self. Produced by Personality Erosion and fragmentation. Not an outside attacker — the mechanism itself wearing a face. Nature — four words Hate Detachment Manipulation Sacrifice the one that makes him a god and not a voice He..."
+                                   },
+                                   {
+                                       "slug":  "the-threefold-self",
+                                       "title":  "The Threefold Self",
+                                       "section":  "Characters",
+                                       "status":  "canon",
+                                       "words":  349,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "djinkya",
+                                                     "celestial-role-play"
+                                                 ],
+                                       "summary":  "This closes the open question in Personality Erosion : erosion ends in fragmentation , not erasure. Arin Valen is three people. Not metaphors, not moods — three wills that can occupy the same body and address each other. Self Origin Nature..."
+                                   },
+                                   {
+                                       "slug":  "aezion",
+                                       "title":  "Aezion",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  695,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "eldoris",
+                                                     "the-divine",
+                                                     "the-coffin"
+                                                 ],
+                                       "summary":  "The creator god of Eldoris . Dead. Not slain — forgotten slowly, by people who had no idea they were killing him. Not The Divine Do not merge them. They are two different creators at two different altitudes: The Divine Aezion Made all..."
+                                   },
+                                   {
+                                       "slug":  "azevalgar",
+                                       "title":  "Azevalgar",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  449,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "aezion",
+                                                     "the-divine"
+                                                 ],
+                                       "summary":  "The enemy of Aezion . He won the war and cannot collect the prize. The war Centuries. Not on land — a proxy war , fought in a higher dimension , with armies and worshippers and agents doing the work below. Neither god fought the other..."
+                                   },
+                                   {
+                                       "slug":  "celestial-role-play",
+                                       "title":  "Celestial Role Play",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  441,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "faith",
+                                                     "djinkya"
+                                                 ],
+                                       "summary":  "The power Faith brings with him into Arin. It is not Arin\u0027s own path and did not come from Mythology and Rumor ; it came from Djinkya \u0027s soul. What it does Arin can become anyone or anything — and be them. Not an illusion, not a convincing..."
+                                   },
+                                   {
+                                       "slug":  "cosmology",
+                                       "title":  "Cosmology",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "proposed",
+                                       "words":  378,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-editors",
+                                                     "arin-valen"
+                                                 ],
+                                       "summary":  "Not canon until the author promotes it. Core premise The multiverse is a manuscript under review. Reality can be written, interpreted, divided, and rewritten. Existence is not a machine and not a dream. It is a draft under editorial..."
+                                   },
+                                   {
+                                       "slug":  "edit",
+                                       "title":  "EDIT",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  258,
+                                       "appearsIn":  [
+                                                         5,
+                                                         22,
+                                                         23,
+                                                         29,
+                                                         57
+                                                     ],
+                                       "revealedIn":  5,
+                                       "links":  [
+                                                     "wheel-of-fortune",
+                                                     "karmic-coins",
+                                                     "seed-forging-art"
+                                                 ],
+                                       "summary":  "The Archive\u0027s paid rewriting function. Arin does not merely receive rewards — he alters their wording before accepting them. How it works (ch 22, in full) He takes Seed-Forging Art — Incomplete and buys three changes: Change Cost Form →..."
+                                   },
+                                   {
+                                       "slug":  "fog-events",
+                                       "title":  "Fog Events",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "proposed",
+                                       "words":  224,
+                                       "appearsIn":  [
+                                                         29,
+                                                         32,
+                                                         33,
+                                                         34,
+                                                         51
+                                                     ],
+                                       "revealedIn":  29,
+                                       "links":  [
+                                                     "the-editors",
+                                                     "cosmology"
+                                                 ],
+                                       "summary":  "status: proposed. Named in the published text (ch 1, as Fog Phenomenology ; ch 33, titled Fog (1) ). Mechanism unresolved. What they are Provisional zones. Inside a fog, reality is under review — legible to an editor, amendable, and not..."
+                                   },
+                                   {
+                                       "slug":  "karmic-coins",
+                                       "title":  "Karmic Coins",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  177,
+                                       "appearsIn":  [
+                                                         3,
+                                                         4,
+                                                         5,
+                                                         6,
+                                                         22,
+                                                         23,
+                                                         24,
+                                                         29,
+                                                         31,
+                                                         32,
+                                                         49
+                                                     ],
+                                       "revealedIn":  3,
+                                       "links":  [
+                                                     "wheel-of-fortune",
+                                                     "edit"
+                                                 ],
+                                       "summary":  "The currency of the Wheel of Fortune and of the EDIT function. Earned (as shown in ch 22) Source Coins Written examination cleared 1,000 Interview cleared 4,000 Other 300 Balance at ch 22 5,300 [Getting Admission in Institute of Inter..."
+                                   },
+                                   {
+                                       "slug":  "seed-forging-art",
+                                       "title":  "Seed Forging Art",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  272,
+                                       "appearsIn":  [
+                                                         22,
+                                                         24,
+                                                         25,
+                                                         31
+                                                     ],
+                                       "revealedIn":  22,
+                                       "links":  [
+                                                     "wheel-of-fortune",
+                                                     "edit",
+                                                     "karmic-coins",
+                                                     "arin-valen"
+                                                 ],
+                                       "summary":  "Arins first Art, won from the Wheel of Fortune in ch 22 and immediately rewritten via EDIT . As received Method: forming seeds within the body, condensed from elemental energy — similar to energy cores. Limitation: seeds can only hold..."
+                                   },
+                                   {
+                                       "slug":  "the-coffin",
+                                       "title":  "The Coffin",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  517,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-dark-shepherd",
+                                                     "aezion",
+                                                     "the-divine",
+                                                     "djinkya",
+                                                     "faith",
+                                                     "the-threefold-self"
+                                                 ],
+                                       "summary":  "An object in Arin\u0027s mind space . It appears after the second Fog Event . What is known It appears in his mental space only — not the waking world. There is a corpse in it. The Shepherd will not come near it. He does not fight it, does not..."
+                                   },
+                                   {
+                                       "slug":  "the-divine",
+                                       "title":  "The Divine",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  658,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-coffin",
+                                                     "aezion",
+                                                     "the-dark-shepherd",
+                                                     "djinkya",
+                                                     "the-editors"
+                                                 ],
+                                       "summary":  "The creator god of all realms. Presides in the 9th realm , above the realm of the angels. The personification of Faith . He is dead. Present in the story as a corpse inside The Coffin , wearing Arin\u0027s body. The correction that matters most..."
+                                   },
+                                   {
+                                       "slug":  "the-editors",
+                                       "title":  "The Editors",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "proposed",
+                                       "words":  362,
+                                       "appearsIn":  [
+                                                         57
+                                                     ],
+                                       "revealedIn":  57,
+                                       "links":  [
+                                                     "cosmology"
+                                                 ],
+                                       "summary":  "Almost entirely unestablished in the published text. Definition The authorities who review the manuscript. Not gods — gods are contents of the manuscript. The Editors stand outside it, deciding whether it stands. Purpose Why does the..."
+                                   },
+                                   {
+                                       "slug":  "the-layers",
+                                       "title":  "The Layers",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  708,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-nine-realms",
+                                                     "the-divine",
+                                                     "the-editors",
+                                                     "eldoris"
+                                                 ],
+                                       "summary":  "Three different kinds of place in this story, and conflating them is the easiest way to break the cosmology. They are not peers. 0. The Nine Realms — the structure of existence Existence is organised into nine realms . See The Nine Realms..."
+                                   },
+                                   {
+                                       "slug":  "the-nine-realms",
+                                       "title":  "The Nine Realms",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  336,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-divine",
+                                                     "eldoris",
+                                                     "the-layers",
+                                                     "the-editors",
+                                                     "aezion",
+                                                     "cosmology"
+                                                 ],
+                                       "summary":  "Existence is organised into nine realms . Only two positions are established so far. Realm What is there Status 9th The Divine — creator god of all realms — presided here canon. He is dead … (seven realms unstated) unknown The realm of the..."
+                                   },
+                                   {
+                                       "slug":  "wheel-of-fortune",
+                                       "title":  "Wheel of Fortune",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "status":  "canon",
+                                       "words":  291,
+                                       "appearsIn":  [
+                                                         4,
+                                                         5,
+                                                         31,
+                                                         32
+                                                     ],
+                                       "revealedIn":  4,
+                                       "links":  [
+                                                     "edit",
+                                                     "arin-valen",
+                                                     "karmic-coins"
+                                                 ],
+                                       "summary":  "What it is A four-segment gamble bought with Karmic Coins . You spin, you get what you get. Segment Reward 1 Art — a technique or discipline 2 Skill — a discrete ability 3 Artifact — an object 4 ???? — appeared in ch 22; it was not there..."
+                                   }
+                               ],
+                      "cast":  [
+                                   {
+                                       "book":  "chronicles",
+                                       "slug":  "arin-valen",
+                                       "name":  "Arin Valen",
+                                       "line":  "Protagonist. POV is first person, marked {Arin\u0027s POV}.",
+                                       "portrait":  "assets/chronicles/Arin Valen.jpg",
+                                       "mono":  "A"
+                                   },
+                                   {
+                                       "book":  "chronicles",
+                                       "slug":  "djinkya",
+                                       "name":  "Djinkya",
+                                       "line":  "Celestial Role Play - three uses, three becomings. An actor\u0027s professional skill,",
+                                       "portrait":  null,
+                                       "mono":  "D"
+                                   },
+                                   {
+                                       "book":  "chronicles",
+                                       "slug":  "faith",
+                                       "name":  "Faith",
+                                       "line":  "The temple bells sway with no air.",
+                                       "portrait":  null,
+                                       "mono":  "F"
+                                   },
+                                   {
+                                       "book":  "chronicles",
+                                       "slug":  "hayato",
+                                       "name":  "Hayato",
+                                       "line":  "Japanese-named; Arin calls him Hayato-san - respect, and a slightly older register.",
+                                       "portrait":  null,
+                                       "mono":  "H"
+                                   },
+                                   {
+                                       "book":  "chronicles",
+                                       "slug":  "the-dark-shepherd",
+                                       "name":  "The Dark Shepherd",
+                                       "line":  "Messy, choppy, unkempt dark-brown-to-black hair, just below the ears, falling over the",
+                                       "portrait":  null,
+                                       "mono":  "T"
+                                   },
+                                   {
+                                       "book":  "chronicles",
+                                       "slug":  "the-threefold-self",
+                                       "name":  "The Threefold Self",
+                                       "line":  "Original ↔ Shepherd - a siege. The Shepherd wants the body and argues with total",
+                                       "portrait":  null,
+                                       "mono":  "T"
+                                   }
+                               ],
+                      "plates":  [
+                                     {
+                                         "src":  "assets/chronicles/Arin Valen.jpg",
+                                         "alt":  "Arin Valen",
+                                         "caption":  "Arin Valen",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/Chronicles of a Transmigrator (1).jpg",
+                                         "alt":  "Chronicles of a Transmigrator · 1",
+                                         "caption":  "Chronicles of a Transmigrator · 1",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/Chronicles of a Transmigrator (2).jpg",
+                                         "alt":  "Chronicles of a Transmigrator · 2",
+                                         "caption":  "Chronicles of a Transmigrator · 2",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/Chronicles of a Transmigrator.jpg",
+                                         "alt":  "Chronicles of a Transmigrator",
+                                         "caption":  "Chronicles of a Transmigrator",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/Chronicles of a Transmigrator_ Ancient Celestial Mural (1).jpg",
+                                         "alt":  "Ancient Celestial Mural · 1",
+                                         "caption":  "Ancient Celestial Mural · 1",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/Chronicles of a Transmigrator_ Ancient Celestial Mural (2).jpg",
+                                         "alt":  "Ancient Celestial Mural · 2",
+                                         "caption":  "Ancient Celestial Mural · 2",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/Chronicles of a Transmigrator_ Ancient Celestial Mural.jpg",
+                                         "alt":  "Ancient Celestial Mural",
+                                         "caption":  "Ancient Celestial Mural",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/False Prophet version 1.jpg",
+                                         "alt":  "False Prophet version 1",
+                                         "caption":  "False Prophet version 1",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/Sanguine Gothic Tarot VIII (1).jpg",
+                                         "alt":  "Sanguine Gothic Tarot VIII · 1",
+                                         "caption":  "Sanguine Gothic Tarot VIII · 1",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/Sanguine Gothic Tarot VIII.jpg",
+                                         "alt":  "Sanguine Gothic Tarot VIII",
+                                         "caption":  "Sanguine Gothic Tarot VIII",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/Silver-Haired Crimson Imperial Portrait.jpg",
+                                         "alt":  "Silver Haired Crimson Imperial Portrait",
+                                         "caption":  "Silver Haired Crimson Imperial Portrait",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/The Many Moods of a Brooding Protagonist.jpg",
+                                         "alt":  "The Many Moods of a Brooding Protagonist",
+                                         "caption":  "The Many Moods of a Brooding Protagonist",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     },
+                                     {
+                                         "src":  "assets/chronicles/The Shepherd_ Midnight Tarot Card.jpg",
+                                         "alt":  "The Shepherd Midnight Tarot Card",
+                                         "caption":  "The Shepherd Midnight Tarot Card",
+                                         "book":  "chronicles",
+                                         "bookTitle":  "Chronicles"
+                                     }
+                                 ]
+                  },
+                  {
+                      "key":  "atth",
+                      "title":  "Against the Heavens",
+                      "short":  "Against the Heavens",
+                      "subtitle":  "Legend of the Dual Nurture System",
+                      "status":  "in draft",
+                      "accent":  "#7f9fbf",
+                      "cover":  "assets/atth/Against the Heavens.jpg",
+                      "coverThumb":  "assets/atth/Against the Heavens.jpg",
+                      "blurb":  "Two heirs to two dead masters. Ajax Wilhelmshire takes the heavens by force, corrupting whatever he grasps; Zhen Shuri reads the debts the world owes and collects on necessity. He never hits harder. He only sees further.",
+                      "lastUpdatedLabel":  "ch 15 written 1 week ago",
+                      "epigraph":  null,
+                      "epigraphNote":  null,
+                      "moodTags":  [
+                                       "Dual Protagonists",
+                                       "Qi \u0026 Fate",
+                                       "Tactical",
+                                       "Imperial Intrigue"
+                                   ],
+                      "vibe":  "Two heirs walking opposite paths across a continent of debts, cultivation, and threads of fate.",
+                      "chaptersCount":  15,
+                      "words":  29564,
+                      "loreCount":  10,
+                      "chapters":  [
+                                       {
+                                           "n":  1,
+                                           "title":  "Ajax Wilhelmshire",
+                                           "words":  1809,
+                                           "readMins":  8
+                                       },
+                                       {
+                                           "n":  2,
+                                           "title":  "The Diary",
+                                           "words":  1889,
+                                           "readMins":  8
+                                       },
+                                       {
+                                           "n":  3,
+                                           "title":  "Beginner’s Pack",
+                                           "words":  1524,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  4,
+                                           "title":  "One Month",
+                                           "words":  1984,
+                                           "readMins":  9
+                                       },
+                                       {
+                                           "n":  5,
+                                           "title":  "The Shuri Household",
+                                           "words":  1525,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  6,
+                                           "title":  "Learning to Feel",
+                                           "words":  2852,
+                                           "readMins":  12
+                                       },
+                                       {
+                                           "n":  7,
+                                           "title":  "A Change of Direction",
+                                           "words":  2721,
+                                           "readMins":  12
+                                       },
+                                       {
+                                           "n":  8,
+                                           "title":  "A Faint Trace",
+                                           "words":  1782,
+                                           "readMins":  8
+                                       },
+                                       {
+                                           "n":  9,
+                                           "title":  "The Threads Within",
+                                           "words":  1548,
+                                           "readMins":  7
+                                       },
+                                       {
+                                           "n":  10,
+                                           "title":  "Reverse Heaven Divine Scripture",
+                                           "words":  1022,
+                                           "readMins":  4
+                                       },
+                                       {
+                                           "n":  11,
+                                           "title":  "The Young Master Has Become a Hermit",
+                                           "words":  1980,
+                                           "readMins":  9
+                                       },
+                                       {
+                                           "n":  12,
+                                           "title":  "The Crown\u0027s Reception",
+                                           "words":  3506,
+                                           "readMins":  15
+                                       },
+                                       {
+                                           "n":  13,
+                                           "title":  "The Morning After",
+                                           "words":  1983,
+                                           "readMins":  9
+                                       },
+                                       {
+                                           "n":  14,
+                                           "title":  "The Quiet Sickness",
+                                           "words":  1746,
+                                           "readMins":  8
+                                       },
+                                       {
+                                           "n":  15,
+                                           "title":  "What the Guest Wants",
+                                           "words":  1693,
+                                           "readMins":  7
+                                       }
+                                   ],
+                      "lore":  [
+                                   {
+                                       "slug":  "ajax-wilhelmshire",
+                                       "title":  "Ajax Wilhelmshire",
+                                       "section":  "Main Cast",
+                                       "status":  "",
+                                       "words":  605,
+                                       "appearsIn":  [
+                                                         1,
+                                                         2,
+                                                         3,
+                                                         4,
+                                                         5,
+                                                         6,
+                                                         7,
+                                                         8,
+                                                         9,
+                                                         10,
+                                                         11,
+                                                         12,
+                                                         13,
+                                                         14,
+                                                         15
+                                                     ],
+                                       "revealedIn":  1,
+                                       "links":  [
+                                                     "cheonma"
+                                                 ],
+                                       "summary":  "Status: main protagonist. POV of ch1–4, 6, 8–13. Confirmed Eldest son of Governor Wilhelmshire ; family is one of the republic\u0027s most prominent Seventeen. Turned seventeen three months before ch1 Lower body completely paralysed from an..."
+                                   },
+                                   {
+                                       "slug":  "cheonma",
+                                       "title":  "Cheonma",
+                                       "section":  "Main Cast",
+                                       "status":  "",
+                                       "words":  781,
+                                       "appearsIn":  [
+                                                         3,
+                                                         4,
+                                                         6,
+                                                         8,
+                                                         9,
+                                                         10
+                                                     ],
+                                       "revealedIn":  3,
+                                       "links":  [
+
+                                                 ],
+                                       "summary":  "Status: the antagonist-mentor. Deceased before the story begins. Author of Ajax\u0027s inheritance. Confirmed from the diary (ch3, ch4, ch10) Voice Personal, untidy, full of corrections — sentences struck out, rewritten, struck out again...."
+                                   },
+                                   {
+                                       "slug":  "merlin",
+                                       "title":  "Merlin",
+                                       "section":  "Main Cast",
+                                       "status":  "",
+                                       "words":  865,
+                                       "appearsIn":  [
+                                                         5,
+                                                         7
+                                                     ],
+                                       "revealedIn":  5,
+                                       "links":  [
+                                                     "threads-of-fate",
+                                                     "the-two-paths",
+                                                     "cheonma"
+                                                 ],
+                                       "summary":  "Status: the teacher-mentor. Author of Zhen\u0027s tome. Almost nothing is established about him yet. This note is thin because the manuscript has not earned more. Do not invent biography. What follows is what the page says, plus the structural..."
+                                   },
+                                   {
+                                       "slug":  "zhen-shuri",
+                                       "title":  "Zhen Shuri",
+                                       "section":  "Main Cast",
+                                       "status":  "",
+                                       "words":  457,
+                                       "appearsIn":  [
+                                                         1,
+                                                         2,
+                                                         5,
+                                                         7
+                                                     ],
+                                       "revealedIn":  1,
+                                       "links":  [
+                                                     "merlin",
+                                                     "qi-and-the-cycle"
+                                                 ],
+                                       "summary":  "Status: main protagonist. POV of ch5, ch7. Confirmed Seventeen. Commoner. Family is nomadic — they move between towns taking menial work Father repairs household devices; mother does cleaning and cooking; has a younger sibling Long brown..."
+                                   },
+                                   {
+                                       "slug":  "qi-and-the-cycle",
+                                       "title":  "Qi and the Cycle",
+                                       "section":  "Power Systems",
+                                       "status":  "",
+                                       "words":  664,
+                                       "appearsIn":  [
+                                                         4,
+                                                         5,
+                                                         6,
+                                                         8,
+                                                         9,
+                                                         10,
+                                                         12,
+                                                         13,
+                                                         14,
+                                                         15
+                                                     ],
+                                       "revealedIn":  4,
+                                       "links":  [
+
+                                                 ],
+                                       "summary":  "What is CONFIRMED on the page From Reverse Heaven Divine Scripture , ch10: Qi originates from Heaven. It descends to Earth. It returns to Heaven. Thus, the cycle continues. The cultivator follows this cycle. The closer the mind approaches..."
+                                   },
+                                   {
+                                       "slug":  "the-two-paths",
+                                       "title":  "The Two Paths",
+                                       "section":  "Power Systems",
+                                       "status":  "",
+                                       "words":  2251,
+                                       "appearsIn":  [
+                                                         4,
+                                                         5,
+                                                         6
+                                                     ],
+                                       "revealedIn":  4,
+                                       "links":  [
+                                                     "threads-of-fate",
+                                                     "qi-and-the-cycle",
+                                                     "merlin"
+                                                 ],
+                                       "summary":  "The philosophical spine of the novel. This note supersedes any earlier framing of the two inheritances as \"inward vs outward.\" That was wrong. The distinction, in one line each Cheonma: the I elevates itself and goes beyond the world — and..."
+                                   },
+                                   {
+                                       "slug":  "threads-of-fate",
+                                       "title":  "Threads of Fate",
+                                       "section":  "Power Systems",
+                                       "status":  "",
+                                       "words":  993,
+                                       "appearsIn":  [
+                                                         3,
+                                                         8,
+                                                         9
+                                                     ],
+                                       "revealedIn":  3,
+                                       "links":  [
+                                                     "the-two-paths",
+                                                     "cheonma"
+                                                 ],
+                                       "summary":  "How Zhen sees necessity. The perception half of The Two Paths in practice. What he sees When perception is trained far enough, the world stops looking like objects and starts looking like threads — lines of consequence running through..."
+                                   },
+                                   {
+                                       "slug":  "map-notes",
+                                       "title":  "Map Notes",
+                                       "section":  "Worldbuilding",
+                                       "status":  "",
+                                       "words":  358,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-continent"
+                                                 ],
+                                       "summary":  "Working terrain map. Not canon — the geography is a placeholder until the political layer is settled. How it was made Procedural, from a seed. One command regenerates it identically. Step Script What it does 1 gen_height2.py OpenSimplex..."
+                                   },
+                                   {
+                                       "slug":  "republic-of-versalis",
+                                       "title":  "Republic of Versalis",
+                                       "section":  "Worldbuilding",
+                                       "status":  "",
+                                       "words":  480,
+                                       "appearsIn":  [
+                                                         2
+                                                     ],
+                                       "revealedIn":  2,
+                                       "links":  [
+
+                                                 ],
+                                       "summary":  "Status: PROPOSED name. The political entity containing the Wilhelmshire estate and the Central Kingdom. See 02 Open Decisions — the manuscript never names the republic. Confirmed political structure (ch2) The country has a royal family ..."
+                                   },
+                                   {
+                                       "slug":  "the-continent",
+                                       "title":  "The Continent",
+                                       "section":  "Worldbuilding",
+                                       "status":  "",
+                                       "words":  985,
+                                       "appearsIn":  [
+                                                         2
+                                                     ],
+                                       "revealedIn":  2,
+                                       "links":  [
+                                                     "threads-of-fate"
+                                                 ],
+                                       "summary":  "Status: PROPOSED. Nothing here is canon until it appears in a chapter. Scale correction (author): the Republic is one small country with five governors. Altos is not in the Republic — it sits in the Central Kingdom . The world is large and..."
+                                   }
+                               ],
+                      "cast":  [
+                                   {
+                                       "book":  "atth",
+                                       "slug":  "ajax-wilhelmshire",
+                                       "name":  "Ajax Wilhelmshire",
+                                       "line":  "Main protagonist",
+                                       "portrait":  null,
+                                       "mono":  "A"
+                                   },
+                                   {
+                                       "book":  "atth",
+                                       "slug":  "cheonma",
+                                       "name":  "Cheonma",
+                                       "line":  "The antagonist-mentor. Deceased before the story begins",
+                                       "portrait":  null,
+                                       "mono":  "C"
+                                   },
+                                   {
+                                       "book":  "atth",
+                                       "slug":  "merlin",
+                                       "name":  "Merlin",
+                                       "line":  "The teacher-mentor",
+                                       "portrait":  null,
+                                       "mono":  "M"
+                                   },
+                                   {
+                                       "book":  "atth",
+                                       "slug":  "zhen-shuri",
+                                       "name":  "Zhen Shuri",
+                                       "line":  "Main protagonist",
+                                       "portrait":  null,
+                                       "mono":  "Z"
+                                   }
+                               ],
+                      "plates":  [
+                                     {
+                                         "src":  "assets/atth/Against the Heavens — previous generated.jpg",
+                                         "alt":  "Against the Heavens — earlier draft",
+                                         "caption":  "Against the Heavens — earlier draft",
+                                         "book":  "atth",
+                                         "bookTitle":  "Against the Heavens"
+                                     },
+                                     {
+                                         "src":  "assets/atth/Against the Heavens.jpg",
+                                         "alt":  "Against the Heavens",
+                                         "caption":  "Against the Heavens",
+                                         "book":  "atth",
+                                         "bookTitle":  "Against the Heavens"
+                                     }
+                                 ]
+                  },
+                  {
+                      "key":  "killerpetals",
+                      "title":  "Killer Petals",
+                      "short":  "Killer Petals",
+                      "subtitle":  "Every kill adds a petal",
+                      "status":  "in draft",
+                      "accent":  "#a8324a",
+                      "cover":  "assets/killerpetals/Killer Petals.jpg",
+                      "coverThumb":  "assets/killerpetals/Killer Petals.jpg",
+                      "blurb":  "Santino is a prince who was never wanted and is killed for it. He wakes on the altar he died on with a rose drinking his blood, and no memory of a bargain he does not remember making. Every death it feeds on turns another petal red.",
+                      "lastUpdatedLabel":  "ch 4 written 6 days ago",
+                      "epigraph":  [
+                                       "A pot, an earthen pot. Anew which lay a moment ago, then broken in pieces on ground",
+                                       "Another appeared anew beside it-",
+                                       "And yet when I saw another, then another and so on came in front of me, each differing in their demeanour…….",
+                                       "And yet when I held my gaze, a rose appeared out of nowhere beneath the broken pot, the rose grew and grew in no time taking the pieces of broken pot and covering itself as to recreate what hath been destroyed.",
+                                       "And yet when he made me wonder, went forth its roots devouring the vases which were anew withal he took a piece of each vase adding another to the vase he wore akin to a cloak.",
+                                       "Cared nought the rose for he devoured when it smote the vases different.",
+                                       "Weeping sung whence it went, leaving only annihilation in it’s wake."
+                                   ],
+                      "epigraphNote":  "The vision on the altar, as it is written in the second chapter.",
+                      "moodTags":  [
+                                       "Dark Fantasy",
+                                       "Blood Bargain",
+                                       "Fast Start",
+                                       "Sea \u0026 Exile"
+                                   ],
+                      "vibe":  "A dead prince wakes beside a blood-drinking rose in a sharp, quick-opening dark fantasy.",
+                      "chaptersCount":  5,
+                      "words":  8351,
+                      "loreCount":  16,
+                      "chapters":  [
+                                       {
+                                           "n":  0,
+                                           "title":  "Prologue",
+                                           "words":  681,
+                                           "readMins":  3
+                                       },
+                                       {
+                                           "n":  1,
+                                           "title":  "Altar of Gods",
+                                           "words":  2385,
+                                           "readMins":  10
+                                       },
+                                       {
+                                           "n":  2,
+                                           "title":  "An Oath of Blood",
+                                           "words":  2793,
+                                           "readMins":  12
+                                       },
+                                       {
+                                           "n":  3,
+                                           "title":  "A Fish Too Big?",
+                                           "words":  1789,
+                                           "readMins":  8
+                                       },
+                                       {
+                                           "n":  4,
+                                           "title":  "Stop It, Brat",
+                                           "words":  703,
+                                           "readMins":  3
+                                       }
+                                   ],
+                      "lore":  [
+                                   {
+                                       "slug":  "abel",
+                                       "title":  "Abel",
+                                       "section":  "Main Cast",
+                                       "status":  "main cast",
+                                       "words":  322,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "santino",
+                                                     "the-royal-house-of-asherforth"
+                                                 ],
+                                       "summary":  "Status: Servant of House Asherforth for 41 years. The conscience of chapter 2. Confirmed Forty-one years in the family\u0027s service. He dresses Santino for the banquet and says: *\"You look absolutely stunning, Your Highness,\"* as a matter of..."
+                                   },
+                                   {
+                                       "slug":  "brant",
+                                       "title":  "Brant",
+                                       "section":  "Main Cast",
+                                       "status":  "main cast",
+                                       "words":  300,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-royal-house-of-asherforth",
+                                                     "kord-and-the-masked-old-man",
+                                                     "santino",
+                                                     "the-hunt"
+                                                 ],
+                                       "summary":  "Status: Mercenary swordsman. The one who reported the death. Confirmed Swordsman , in black throat to boot, with a squad that Santino killed more than half of before the prologue. He says the same line twice — \"There is no use running..."
+                                   },
+                                   {
+                                       "slug":  "capitan-ostrand",
+                                       "title":  "Capitan Ostrand",
+                                       "section":  "Main Cast",
+                                       "status":  "main cast",
+                                       "words":  360,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "nettle",
+                                                     "santino",
+                                                     "the-crew"
+                                                 ],
+                                       "summary":  "Status: Fishing captain. The first person to look at Santino and want him. Confirmed Enormous. His shirt \"was losing a war it had been losing for years.\" Captain of a fishing boat with a crew large enough to howl in unison. Loud by..."
+                                   },
+                                   {
+                                       "slug":  "casimir-vane",
+                                       "title":  "Casimir Vane",
+                                       "section":  "Main Cast",
+                                       "status":  "supporting",
+                                       "words":  243,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "lynna",
+                                                     "santino",
+                                                     "the-royal-house-of-asherforth"
+                                                 ],
+                                       "summary":  "Status: The man Lynna chose. Not yet a villain. Confirmed Lord Casimir Vane. The herald Perrin announces *\"Lynna Asherforth and Lord Casimir Vane\"* together, which in that hall means a couple. He matches her stride without seeming to try..."
+                                   },
+                                   {
+                                       "slug":  "kord-and-the-masked-old-man",
+                                       "title":  "Kord and the masked old man",
+                                       "section":  "Main Cast",
+                                       "status":  "group",
+                                       "words":  355,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-tribe",
+                                                     "santino"
+                                                 ],
+                                       "summary":  "Status: The execution. Two men, one act. Kord — the executioner Confirmed: Big. \"Kord, who was a big man, came out with a blade longer than his arm.\" He wipes the blade down with a cloth, unhurried — *\"the way a man wipes a tool he has..."
+                                   },
+                                   {
+                                       "slug":  "lynna",
+                                       "title":  "Lynna",
+                                       "section":  "Main Cast",
+                                       "status":  "main cast",
+                                       "words":  438,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "santino",
+                                                     "casimir-vane"
+                                                 ],
+                                       "summary":  "Status: The girl he loved. Beyond the reach of the text. Confirmed Lynna Asherforth — the herald announces her with the surname, which matches Santino\u0027s own house. See the warning below. Silver hair. *\"Her hair was silver. That is the..."
+                                   },
+                                   {
+                                       "slug":  "nettle",
+                                       "title":  "Nettle",
+                                       "section":  "Main Cast",
+                                       "status":  "main cast",
+                                       "words":  306,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "capitan-ostrand",
+                                                     "santino",
+                                                     "the-crew"
+                                                 ],
+                                       "summary":  "Status: First mate. The one who keeps the captain upright. Confirmed Tan cloth wound round his head against the sun. Argues with Ostrand about the sails and loses in the most theatrical way available: \"Capitan, the sheets—\" / \"LET THE..."
+                                   },
+                                   {
+                                       "slug":  "santino",
+                                       "title":  "Santino",
+                                       "section":  "Main Cast",
+                                       "status":  "main cast",
+                                       "words":  614,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "lynna",
+                                                     "abel",
+                                                     "the-tribe",
+                                                     "capitan-ostrand"
+                                                 ],
+                                       "summary":  "Status: Protagonist. First-person narrator, thirteen years old, technically dead. ⚠ The name \"Santino\" does not appear in the manuscript. He is never named aloud. Every character calls him \"Your Highness\" , \"boy\" , \"the brat\" , or \"Tanno\"..."
+                                   },
+                                   {
+                                       "slug":  "the-royal-house-of-asherforth",
+                                       "title":  "The Royal House of Asherforth",
+                                       "section":  "Main Cast",
+                                       "status":  "supporting",
+                                       "words":  428,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "santino",
+                                                     "abel"
+                                                 ],
+                                       "summary":  "Status: The family that was replaced, or the family that wanted him dead. Sabine — the queen Confirmed: Santino\u0027s mother. Her voice arrives during the ritual, exactly as she would say it: \"Gosh — how many times do I have to tell you to..."
+                                   },
+                                   {
+                                       "slug":  "asherforth",
+                                       "title":  "Asherforth",
+                                       "section":  "Worldbuilding",
+                                       "status":  "worldbuilding",
+                                       "words":  318,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-royal-house-of-asherforth",
+                                                     "the-world",
+                                                     "santino",
+                                                     "lynna"
+                                                 ],
+                                       "summary":  "Status: The kingdom. Also the royal house\u0027s name. Its line ends with Santino. Confirmed A kingdom. Brant calls Santino \"the last of the royal line of Asherforth.\" The royal house is named Asherforth — the same name as the kingdom, which is..."
+                                   },
+                                   {
+                                       "slug":  "the-black-cats",
+                                       "title":  "The Black Cats",
+                                       "section":  "Worldbuilding",
+                                       "status":  "worldbuilding",
+                                       "words":  262,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-crew",
+                                                     "capitan-ostrand",
+                                                     "nettle"
+                                                 ],
+                                       "summary":  "Status: A named hazard on the sea routes. One line of text. The only mention Chapter 4, Nettle to Ostrand: \"when the black cats cut the route you\u0027re meant to be taking, you turn back.\" And Ostrand: \"I should\u0027ve listened.\" What can be read..."
+                                   },
+                                   {
+                                       "slug":  "the-crew",
+                                       "title":  "The Crew",
+                                       "section":  "Worldbuilding",
+                                       "status":  "worldbuilding",
+                                       "words":  298,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "capitan-ostrand",
+                                                     "nettle",
+                                                     "santino",
+                                                     "the-black-cats"
+                                                 ],
+                                       "summary":  "Status: A working fishing boat. The first place he has ever been anonymous. Confirmed A fishing vessel under Capitan Ostrand, large enough for a deck crew, a main hatch, and sails that can be let go all at once. Crew traits: they howl in..."
+                                   },
+                                   {
+                                       "slug":  "the-dome",
+                                       "title":  "The Dome",
+                                       "section":  "Worldbuilding",
+                                       "status":  "worldbuilding",
+                                       "words":  457,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-tribe",
+                                                     "kord-and-the-masked-old-man"
+                                                 ],
+                                       "summary":  "Status: The temple where he died. Built for permanence, by someone who expected stalling. Confirmed \"The dome was the roof of a world that had been put underground. Circular paths spiralled the walls, one above another, stairs running..."
+                                   },
+                                   {
+                                       "slug":  "the-hunt",
+                                       "title":  "The Hunt",
+                                       "section":  "Worldbuilding",
+                                       "status":  "worldbuilding",
+                                       "words":  329,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "brant",
+                                                     "the-royal-house-of-asherforth",
+                                                     "the-black-cats"
+                                                 ],
+                                       "summary":  "Status: The pursuit that opens the book. Ordered by someone. Nobody says who. Confirmed Brant leads it. A squad of hired men, \"black from throat to boot.\" Santino had already killed more than half of them before the prologue starts. *\"You..."
+                                   },
+                                   {
+                                       "slug":  "the-tribe",
+                                       "title":  "The Tribe",
+                                       "section":  "Worldbuilding",
+                                       "status":  "worldbuilding",
+                                       "words":  391,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-dome",
+                                                     "kord-and-the-masked-old-man"
+                                                 ],
+                                       "summary":  "Status: The congregation that killed him. Not soldiers, and that is the frightening part. Confirmed Appearance: Hides over one shoulder and nothing over the other. Arms painted wrist to elbow in an unknown pattern — *\"lines and dots, like..."
+                                   },
+                                   {
+                                       "slug":  "the-world",
+                                       "title":  "The World",
+                                       "section":  "Worldbuilding",
+                                       "status":  "worldbuilding",
+                                       "words":  365,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+                                                     "the-dome",
+                                                     "asherforth"
+                                                 ],
+                                       "summary":  "Status: Two continents named indirectly. Most of the map is blank. Established geography Name What it is Confidence Asherforth Santino\u0027s kingdom. Its royal line ends with him, per Brant. CONFIRMED as a kingdom The Estmark Sea The sea..."
+                                   }
+                               ],
+                      "cast":  [
+                                   {
+                                       "book":  "killerpetals",
+                                       "slug":  "abel",
+                                       "name":  "Abel",
+                                       "line":  "Servant of House Asherforth for 41 years. The conscience of chapter 2",
+                                       "portrait":  null,
+                                       "mono":  "A"
+                                   },
+                                   {
+                                       "book":  "killerpetals",
+                                       "slug":  "brant",
+                                       "name":  "Brant",
+                                       "line":  "Mercenary swordsman. The one who reported the death",
+                                       "portrait":  null,
+                                       "mono":  "B"
+                                   },
+                                   {
+                                       "book":  "killerpetals",
+                                       "slug":  "capitan-ostrand",
+                                       "name":  "Capitan Ostrand",
+                                       "line":  "Fishing captain. The first person to look at Santino and want him",
+                                       "portrait":  null,
+                                       "mono":  "C"
+                                   },
+                                   {
+                                       "book":  "killerpetals",
+                                       "slug":  "casimir-vane",
+                                       "name":  "Casimir Vane",
+                                       "line":  "The man Lynna chose. Not yet a villain",
+                                       "portrait":  null,
+                                       "mono":  "C"
+                                   },
+                                   {
+                                       "book":  "killerpetals",
+                                       "slug":  "lynna",
+                                       "name":  "Lynna",
+                                       "line":  "The girl he loved. Beyond the reach of the text",
+                                       "portrait":  null,
+                                       "mono":  "L"
+                                   },
+                                   {
+                                       "book":  "killerpetals",
+                                       "slug":  "nettle",
+                                       "name":  "Nettle",
+                                       "line":  "First mate. The one who keeps the captain upright",
+                                       "portrait":  null,
+                                       "mono":  "N"
+                                   },
+                                   {
+                                       "book":  "killerpetals",
+                                       "slug":  "santino",
+                                       "name":  "Santino",
+                                       "line":  "Protagonist. First-person narrator, thirteen years old, technically dead",
+                                       "portrait":  null,
+                                       "mono":  "S"
+                                   }
+                               ],
+                      "plates":  [
+                                     {
+                                         "src":  "assets/killerpetals/Killer Petals.jpg",
+                                         "alt":  "Killer Petals",
+                                         "caption":  "Killer Petals",
+                                         "book":  "killerpetals",
+                                         "bookTitle":  "Killer Petals"
+                                     }
+                                 ]
+                  },
+                  {
+                      "key":  "alettertogod",
+                      "title":  "A Letter to God",
+                      "short":  "A Letter to God",
+                      "subtitle":  "Some doors stay shut",
+                      "status":  "in draft",
+                      "accent":  "#6b7f96",
+                      "cover":  "assets/alettertogod/A Letter to God.jpg",
+                      "coverThumb":  "assets/alettertogod/A Letter to God.jpg",
+                      "blurb":  "On the morning of 14 August 2034 a boy named Nakshatra makes tea by habit, waits a minute at a door that never opens, and stops at the letterbox with his hand half raised. At school they call his name twice and he does not answer. It has been two years since the thing the book will not name.",
+                      "lastUpdatedLabel":  "in preparation",
+                      "epigraph":  null,
+                      "epigraphNote":  null,
+                      "moodTags":  [
+                                       "Near-Future 2034",
+                                       "Quiet Grief",
+                                       "Literary Drama",
+                                       "Premise \u0026 Lore"
+                                   ],
+                      "vibe":  "An intimate near-future portrait of silence, routine, and an unopened letter in August 2034.",
+                      "chaptersCount":  0,
+                      "words":  0,
+                      "loreCount":  2,
+                      "chapters":  [
+
+                                   ],
+                      "lore":  [
+                                   {
+                                       "slug":  "nakshatra",
+                                       "title":  "Nakshatra",
+                                       "section":  "Characters",
+                                       "status":  "",
+                                       "words":  366,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+
+                                                 ],
+                                       "summary":  "On the page Age School-going. Exact age not stated. Build Pale, skinny, lean enough to slip through a crowd \"without much effort\". Hair Short, messy, black — \"the only remarkable thing in him\". Eyes Big, black. Dark circles under them..."
+                                   },
+                                   {
+                                       "slug":  "the-world-of-2034",
+                                       "title":  "The World of 2034",
+                                       "section":  "World and Setting",
+                                       "status":  "",
+                                       "words":  374,
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "revealedIn":  null,
+                                       "links":  [
+
+                                                 ],
+                                       "summary":  "What the text establishes Date: 14 August 2034. A Thursday, though the text does not say so. Technology: the only future-facing object on the page is a smartphone — \"the screen said\", a music playlist, air pods. Everything else is..."
+                                   }
+                               ],
+                      "cast":  [
+                                   {
+                                       "book":  "alettertogod",
+                                       "slug":  "nakshatra",
+                                       "name":  "Nakshatra",
+                                       "line":  "He gets up after saying he won\u0027t. \"I don\u0027t want to go today\" - then he sits up anyway. That...",
+                                       "portrait":  null,
+                                       "mono":  "N"
+                                   }
+                               ],
+                      "plates":  [
+                                     {
+                                         "src":  "assets/alettertogod/A Letter to God.jpg",
+                                         "alt":  "A Letter to God",
+                                         "caption":  "A Letter to God",
+                                         "book":  "alettertogod",
+                                         "bookTitle":  "A Letter to God"
+                                     }
+                                 ]
+                  },
+                  {
+                      "cast":  [
+                                   {
+                                       "slug":  "shishya",
+                                       "book":  "childofthemoon",
+                                       "line":  "Cosmic transmigrator · Linked Axis",
+                                       "name":  "Shishya",
+                                       "mono":  "S",
+                                       "portrait":  "assets/sevendoors/Shishya.png"
+                                   },
+                                   {
+                                       "slug":  "sesha",
+                                       "book":  "childofthemoon",
+                                       "line":  "Mountain Shrine acolyte · Mythic \u0026 Sacred",
+                                       "name":  "Sesha",
+                                       "mono":  "S",
+                                       "portrait":  "assets/sevendoors/Sesha.png"
+                                   },
+                                   {
+                                       "slug":  "karan",
+                                       "book":  "childofthemoon",
+                                       "line":  "Prisoner of Narak · Divine Maya",
+                                       "name":  "Karan",
+                                       "mono":  "K",
+                                       "portrait":  "assets/sevendoors/Karan.png"
+                                   }
+                               ],
+                      "franchiseKey":  "sevendoors",
+                      "cover":  "assets/sevendoors/Child of the moon cover.png",
+                      "blurb":  "Book I of the Seven Doors flagship franchise. Three arcs — cosmic transmigrator Shishya, Mountain Shrine acolyte Sesha, and Narak prisoner Karan — converge across seven planes of consciousness where even gods cannot be trusted.",
+                      "epigraph":  [
+                                       "Do you dare to come this far,",
+                                       "knowing that what awaits you are not gifts,",
+                                       "but trials designed with intimate cruelty and intimate love?"
+                                   ],
+                      "short":  "The Child of the Moon",
+                      "moodTags":  [
+                                       "Flagship Franchise",
+                                       "Multi-POV Convergence",
+                                       "Mythic \u0026 Cosmic",
+                                       "Seven Doors"
+                                   ],
+                      "words":  2077,
+                      "isFranchise":  true,
+                      "chapters":  [
+                                       {
+                                           "readMins":  6,
+                                           "title":  "Shishya\u0027s Awakening (Sample)",
+                                           "words":  1225,
+                                           "n":  1
+                                       },
+                                       {
+                                           "readMins":  4,
+                                           "title":  "Sesha in the Temple (Sample)",
+                                           "words":  852,
+                                           "n":  2
+                                       }
+                                   ],
+                      "title":  "The Child of the Moon",
+                      "subtitle":  "Seven Doors · Book I",
+                      "plates":  [
+                                     {
+                                         "caption":  "The Child of the Moon — Book I Cover",
+                                         "alt":  "The Child of the Moon Cover",
+                                         "bookTitle":  "The Child of the Moon",
+                                         "book":  "childofthemoon",
+                                         "src":  "assets/sevendoors/Child of the moon cover.png"
+                                     },
+                                     {
+                                         "caption":  "Sigil of Volume One — Seven Doors",
+                                         "alt":  "Seven Doors Volume I Sigil",
+                                         "bookTitle":  "The Child of the Moon",
+                                         "book":  "childofthemoon",
+                                         "src":  "assets/sevendoors/sigil of volume one.png"
+                                     },
+                                     {
+                                         "caption":  "Sun of Unillumination",
+                                         "alt":  "Sun of Unillumination",
+                                         "bookTitle":  "The Child of the Moon",
+                                         "book":  "childofthemoon",
+                                         "src":  "assets/sevendoors/Sun of Unillumination.png"
+                                     },
+                                     {
+                                         "caption":  "Trial of the Ruined Temple",
+                                         "alt":  "Trial of the Ruined Temple",
+                                         "bookTitle":  "The Child of the Moon",
+                                         "book":  "childofthemoon",
+                                         "src":  "assets/sevendoors/Trial of the ruined Temple.png"
+                                     },
+                                     {
+                                         "caption":  "Chariot of Silence",
+                                         "alt":  "Chariot of Silence",
+                                         "bookTitle":  "The Child of the Moon",
+                                         "book":  "childofthemoon",
+                                         "src":  "assets/sevendoors/Chariot of silence.jpeg"
+                                     },
+                                     {
+                                         "caption":  "Aerola — Concept Plate",
+                                         "alt":  "Aerola",
+                                         "bookTitle":  "The Child of the Moon",
+                                         "book":  "childofthemoon",
+                                         "src":  "assets/sevendoors/Aerola.jpg"
+                                     },
+                                     {
+                                         "caption":  "Empress — Concept Plate",
+                                         "alt":  "Empress",
+                                         "bookTitle":  "The Child of the Moon",
+                                         "book":  "childofthemoon",
+                                         "src":  "assets/sevendoors/Empress.jpg"
+                                     },
+                                     {
+                                         "caption":  "Narad — Concept Plate",
+                                         "alt":  "Narad",
+                                         "bookTitle":  "The Child of the Moon",
+                                         "book":  "childofthemoon",
+                                         "src":  "assets/sevendoors/Narad.png"
+                                     }
+                                 ],
+                      "coverThumb":  "assets/sevendoors/Child of the moon cover.png",
+                      "lore":  [
+                                   {
+                                       "appearsIn":  [
+                                                         1
+                                                     ],
+                                       "slug":  "shishya",
+                                       "section":  "Main Cast",
+                                       "words":  140,
+                                       "summary":  "Cosmic transmigrator carrying the anomalous Linked Axis copy ability under severe karmic restrictions.",
+                                       "links":  [
+                                                     "linked-axis",
+                                                     "sesha",
+                                                     "karan"
+                                                 ],
+                                       "status":  "protagonist",
+                                       "title":  "Shishya",
+                                       "revealedIn":  1
+                                   },
+                                   {
+                                       "appearsIn":  [
+                                                         2
+                                                     ],
+                                       "slug":  "sesha",
+                                       "section":  "Main Cast",
+                                       "words":  120,
+                                       "summary":  "Acolyte at the Mountain Shrine haunted by dreams of crimson altar flames and a lone murali flute.",
+                                       "links":  [
+                                                     "mountain-shrine",
+                                                     "shishya",
+                                                     "karan"
+                                                 ],
+                                       "status":  "protagonist",
+                                       "title":  "Sesha",
+                                       "revealedIn":  2
+                                   },
+                                   {
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "slug":  "karan",
+                                       "section":  "Main Cast",
+                                       "words":  135,
+                                       "summary":  "Orphan condemned to the underworld prison Narak, wielding Divya-Maya against indifferent gods.",
+                                       "links":  [
+                                                     "divine-maya",
+                                                     "narak",
+                                                     "shishya"
+                                                 ],
+                                       "status":  "protagonist",
+                                       "title":  "Karan",
+                                       "revealedIn":  null
+                                   },
+                                   {
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "slug":  "the-seven-doors",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "words":  180,
+                                       "summary":  "Ascending planes of consciousness from Awakening of the Witness (Door 1) to Supramental Truth-Consciousness (Door 6) and beyond.",
+                                       "links":  [
+                                                     "divine-maya",
+                                                     "linked-axis"
+                                                 ],
+                                       "status":  "canon",
+                                       "title":  "The Seven Doors (Doors 1–7)",
+                                       "revealedIn":  null
+                                   },
+                                   {
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "slug":  "divine-maya",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "words":  110,
+                                       "summary":  "Karan\u0027s occult tattva that rewrites inner perception, probability, and eventually causal law.",
+                                       "links":  [
+                                                     "karan",
+                                                     "the-seven-doors"
+                                                 ],
+                                       "status":  "canon",
+                                       "title":  "Divine Maya (Divya-Maya)",
+                                       "revealedIn":  null
+                                   },
+                                   {
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "slug":  "linked-axis",
+                                       "section":  "Cosmology \u0026 Metaphysics",
+                                       "words":  110,
+                                       "summary":  "Anomalous 60-heartbeat consciousness link allowing Shishya to share skills and instincts with one bonded target.",
+                                       "links":  [
+                                                     "shishya",
+                                                     "the-seven-doors"
+                                                 ],
+                                       "status":  "canon",
+                                       "title":  "Linked Axis",
+                                       "revealedIn":  null
+                                   },
+                                   {
+                                       "appearsIn":  [
+
+                                                     ],
+                                       "slug":  "narak",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "words":  95,
+                                       "summary":  "Hellish underworld prison where Karan is chained, possibly architected by the very deities people pray to.",
+                                       "links":  [
+                                                     "karan"
+                                                 ],
+                                       "status":  "drafted",
+                                       "title":  "Narak",
+                                       "revealedIn":  null
+                                   },
+                                   {
+                                       "appearsIn":  [
+                                                         2
+                                                     ],
+                                       "slug":  "mountain-shrine",
+                                       "section":  "Worlds \u0026 Locations",
+                                       "words":  90,
+                                       "summary":  "Sacred temple of lotus stained-glass and the jade-eyed Stone Dragon where Sesha serves.",
+                                       "links":  [
+                                                     "sesha"
+                                                 ],
+                                       "status":  "drafted",
+                                       "title":  "The Mountain Shrine",
+                                       "revealedIn":  2
+                                   }
+                               ],
+                      "accent":  "#9cb4e8",
+                      "key":  "childofthemoon",
+                      "lastUpdatedLabel":  "2 sample chapters + full lore bible",
+                      "epigraphNote":  "From the Seven Doors Power System \u0026 Cosmology.",
+                      "status":  "flagship",
+                      "franchiseTitle":  "Seven Doors",
+                      "chaptersCount":  2,
+                      "loreCount":  8,
+                      "vibe":  "A flagship mythic-cosmic epic weaving dreamlike transmigration, sacred temple mystery, and Narak prison defiance."
+                  }
+              ],
+    "maps":  [
+                 {
+                     "id":  "eldoris-continent",
+                     "title":  "Eldoris Continent",
+                     "book":  "chronicles",
+                     "src":  "assets/img/Eldoris continent.jpg",
+                     "description":  "Political map of the Eldoris continent from Chronicles of a Transmigrator in Parallel Universe.",
+                     "pins":  [
+                                  {
+                                      "label":  "Aurorion Empire",
+                                      "slug":  "aurorion-empire",
+                                      "book":  "chronicles",
+                                      "x":  26,
+                                      "y":  30,
+                                      "note":  "Northern imperial power"
+                                  },
+                                  {
+                                      "label":  "Parshara Kingdom",
+                                      "slug":  "parshara-kingdom",
+                                      "book":  "chronicles",
+                                      "x":  52,
+                                      "y":  44,
+                                      "note":  "Central kingdom in early arcs"
+                                  },
+                                  {
+                                      "label":  "Nazarana Kingdom",
+                                      "slug":  "nazarana-kingdom",
+                                      "book":  "chronicles",
+                                      "x":  67,
+                                      "y":  55,
+                                      "note":  "Eastern frontier kingdom"
+                                  },
+                                  {
+                                      "label":  "Dahan Sultanate",
+                                      "slug":  "dahan-sultanate",
+                                      "book":  "chronicles",
+                                      "x":  35,
+                                      "y":  68,
+                                      "note":  "Southern desert \u0026 trade sultanate"
+                                  },
+                                  {
+                                      "label":  "Vaeldor Principalities",
+                                      "slug":  "vaeldor-principalities",
+                                      "book":  "chronicles",
+                                      "x":  20,
+                                      "y":  52,
+                                      "note":  "Western fractious principalities"
+                                  },
+                                  {
+                                      "label":  "Velmor Duchies",
+                                      "slug":  "velmor-duchies",
+                                      "book":  "chronicles",
+                                      "x":  72,
+                                      "y":  32,
+                                      "note":  "Northeastern duchies"
+                                  }
+                              ]
+                 },
+                 {
+                     "id":  "continent-terrain",
+                     "title":  "Continent Map — Terrain",
+                     "book":  "atth",
+                     "src":  "assets/img/continent-map-terrain.jpg",
+                     "description":  "Topographical survey of the continent for Against the Heavens.",
+                     "pins":  [
+                                  {
+                                      "label":  "The Continent",
+                                      "slug":  "the-continent",
+                                      "book":  "atth",
+                                      "x":  50,
+                                      "y":  46,
+                                      "note":  "Overview of the continent"
+                                  },
+                                  {
+                                      "label":  "Republic of Versalis",
+                                      "slug":  "republic-of-versalis",
+                                      "book":  "atth",
+                                      "x":  36,
+                                      "y":  58,
+                                      "note":  "Major republic on the continent"
+                                  },
+                                  {
+                                      "label":  "Map Notes",
+                                      "slug":  "map-notes",
+                                      "book":  "atth",
+                                      "x":  66,
+                                      "y":  36,
+                                      "note":  "Geographic working notes"
+                                  }
+                              ]
+                 }
+             ],
+    "franchise":  {
+                      "bookKey":  "childofthemoon",
+                      "badge":  "Flagship Franchise",
+                      "tagline":  "Seven planes of consciousness. Three converging fates. One price.",
+                      "key":  "sevendoors",
+                      "title":  "Seven Doors",
+                      "sigil":  "assets/sevendoors/sigil of volume one.png"
+                  }
+}

@@ -11,7 +11,8 @@ const PALETTES = {
   chronicles:   { colors: ['#ebd094', '#c8a35a', '#f6e4bc'], mode: 'embers' },
   atth:         { colors: ['#b4cde6', '#7f9fbf', '#e0eefc'], mode: 'threads' },
   killerpetals: { colors: ['#c2465e', '#e78194', '#8f2238'], mode: 'petals' },
-  alettertogod: { colors: ['#8fa4bd', '#c2d2e3', '#5c7089'], mode: 'rain' }
+  alettertogod: { colors: ['#8fa4bd', '#c2d2e3', '#5c7089'], mode: 'rain' },
+  childofthemoon: { colors: ['#d6e4ff', '#9cb4e8', '#b89cff'], mode: 'stars' }
 };
 
 function makeParticle(w, h) {
