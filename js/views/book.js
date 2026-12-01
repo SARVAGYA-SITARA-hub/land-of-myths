@@ -1,6 +1,6 @@
 // Book Hub View — Cover, Epigraph, Resume Card, Filterable Chapter Matrix, Cast.
 
-import { getLibrary, getBookPositions, getBookmarks } from '../state.js';
+import { getLibrary, getBookPositions, getBookmarks, isChapterUnlocked } from '../state.js';
 import { esc } from '../components.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
 import { newsletterHtml, mountNewsletter } from '../community.js';
@@ -153,11 +153,15 @@ export async function renderBook(bookKey) {
       const pos = positions[c.n];
       const isBm = bookmarks.includes(c.n);
       const isRead = pos && pos.pct > 0;
+      const unlocked = isChapterUnlocked(c, book.chapters);
+      const advBadge = c.isAdvance
+        ? (unlocked ? '<span class="badge proposed" style="margin-left:6px">⚠ Error Early Access</span>' : '<span class="badge unresolved" style="margin-left:6px">🔒 Advance</span>')
+        : '';
       return `
-        <a class="chap-card${isRead ? ' is-read' : ''}" href="#/read/${book.key}/${c.n}">
+        <a class="chap-card${isRead ? ' is-read' : ''}${unlocked ? '' : ' is-locked'}" href="#/read/${book.key}/${c.n}">
           <span class="chap-num">${String(c.n).padStart(2, '0')}</span>
           <div class="chap-info">
-            <div class="chap-title">${esc(c.title)}</div>
+            <div class="chap-title">${esc(c.title)}${advBadge}</div>
             <div class="chap-meta">
               <span>${c.words.toLocaleString()} w</span>
               <span>~${c.readMins} min</span>

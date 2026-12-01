@@ -43,10 +43,14 @@ function mergeChaptersList(baseChapters, liveRows) {
       map.delete(n);
     } else {
       const prev = map.get(n) || {};
+      const rawTitle = String(row.title || '');
+      const isAdvance = /^\[ADVANCE\]\s*/i.test(rawTitle) || !!prev.isAdvance;
+      const cleanTitle = rawTitle.replace(/^\[ADVANCE\]\s*/i, '');
       map.set(n, {
         ...prev,
         n,
-        title: row.title,
+        title: cleanTitle,
+        isAdvance,
         words: row.words ?? prev.words ?? 0,
         readMins: row.read_mins ?? prev.readMins ?? 1,
         ...(row.body_html !== undefined ? { html: row.body_html } : {}),
@@ -267,8 +271,24 @@ export const READER_ROLES = [
     fontLabel: 'Editorial Humanist',
     perk: 'Cosmic Jump Compass',
     desc: 'Unlocks a Surprise Me (Random Chapter) portal in the topbar & sidebar.'
+  },
+  {
+    key: 'error',
+    name: 'Error',
+    icon: '⚠',
+    fontLabel: 'Anomaly Glitch Mono',
+    perk: '2 Advance Chapters',
+    desc: 'Unlocks up to 2 unreleased advance chapters before public release (when queued).'
   }
 ];
+
+export function isChapterUnlocked(ch, allChapters = []) {
+  if (!ch || !ch.isAdvance) return true;
+  if (getPersonaPref() !== 'error') return false;
+  const adv = (allChapters || []).filter(c => c.isAdvance).sort((a, b) => a.n - b.n);
+  const idx = adv.findIndex(c => c.n === ch.n);
+  return idx >= 0 && idx < 2;
+}
 
 export function getPersonaPref() {
   try {

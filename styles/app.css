@@ -1747,3 +1747,8 @@ html[data-sheet="paper"] .prose p:first-of-type::first-letter { color: #7a5c28; 
 html[data-persona="wayfarer"] .wayfarer-jump-btn { display: inline-flex; }
 html[data-persona="archivist"] .archivist-cite-btn { display: inline-flex; }
 html[data-persona="shadow"] .shadow-pierce-btn { display: inline-flex; }
+html[data-persona="error"] .panel,
+html[data-persona="error"] .world-card {
+  border-color: rgba(231, 129, 148, 0.28);
+}
+.chap-card.is-locked { opacity: 0.6; border-style: dashed; }

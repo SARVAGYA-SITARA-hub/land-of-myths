@@ -119,6 +119,10 @@ export async function renderAdmin() {
           <span>Chapter Title</span>
           <input type="text" id="admChTitle" maxlength="160" placeholder="Enter chapter title…">
         </label>
+        <label class="cmt-spoiler-chk" style="margin-top:8px">
+          <input type="checkbox" id="admChAdvance">
+          <span>Mark as Advance / Early-Access Chapter (2-chapter ⚠ Error-role preview)</span>
+        </label>
 
         <!-- Chapter Illustration Upload -->
         <div class="adm-illus-box">
@@ -211,6 +215,7 @@ export async function renderAdmin() {
   const chSel = document.getElementById('admChSel');
   const chNumIn = document.getElementById('admChNum');
   const chTitleIn = document.getElementById('admChTitle');
+  const chAdvIn = document.getElementById('admChAdvance');
   const chBodyIn = document.getElementById('admChBody');
   const chPreview = document.getElementById('admChPreview');
   const chStats = document.getElementById('admChStats');
@@ -263,6 +268,7 @@ export async function renderAdmin() {
       const nextNum = currentChapters.length ? Math.max(...currentChapters.map(c => Number(c.n))) + 1 : 1;
       chNumIn.value = String(nextNum);
       chTitleIn.value = '';
+      if (chAdvIn) chAdvIn.checked = false;
       chBodyIn.value = '';
       setIllus('');
       delChBtn.hidden = true;
@@ -273,6 +279,7 @@ export async function renderAdmin() {
       if (ch) {
         chNumIn.value = String(ch.n);
         chTitleIn.value = ch.title || '';
+        if (chAdvIn) chAdvIn.checked = !!ch.isAdvance;
         chBodyIn.value = htmlToEditableText(ch.html || '');
         setIllus(ch.illustration_url || '');
         delChBtn.hidden = false;
@@ -359,11 +366,12 @@ export async function renderAdmin() {
     const btn = e.currentTarget;
     const bookKey = bookSel.value;
     const chNum = Number(chNumIn.value);
-    const title = chTitleIn.value.trim();
-    if (!title || Number.isNaN(chNum) || chNum < 0) {
+    const rawTitle = chTitleIn.value.trim();
+    if (!rawTitle || Number.isNaN(chNum) || chNum < 0) {
       toast('Please enter a valid chapter number and title.');
       return;
     }
+    const title = chAdvIn?.checked ? `[ADVANCE] ${rawTitle}` : rawTitle;
     const { words, mins } = updateEditorStats();
     const bodyHtml = editableTextToHtml(chBodyIn.value);
     btn.disabled = true;

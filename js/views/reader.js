@@ -4,7 +4,7 @@
 import {
   getLibrary, getBookChapters, getBookPositions, saveChapterPosition,
   getBookmarks, toggleBookmark, getMarginNotes, addMarginNote, deleteMarginNote,
-  getTypoPrefs, saveTypoPrefs, setSheetPref
+  getTypoPrefs, saveTypoPrefs, setSheetPref, isChapterUnlocked
 } from '../state.js';
 import { esc, toast, showLorePeek } from '../components.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
@@ -38,6 +38,31 @@ export async function renderReader(bookKey, chParam) {
   }
 
   const ch = bookData.chapters[idx];
+  if (!isChapterUnlocked(ch, bookData.chapters)) {
+    setWorldTheme(bookKey);
+    highlightRail(`book:${bookKey}`);
+    setBreadcrumbs([
+      { label: 'Land of Myths', href: '#/' },
+      { label: bookMeta.short, href: `#/book/${bookKey}` },
+      { label: `Ch. ${ch.n} (Advance)` }
+    ]);
+    document.getElementById('appMain').innerHTML = `
+      <div class="wrap" style="padding:48px 24px;max-width:640px">
+        <div class="panel" style="padding:28px">
+          <div class="eyebrow" style="margin-bottom:6px">🔒 Early-Access Chapter</div>
+          <h1 class="display" style="font-size:1.7rem;margin:0 0 10px">Ch. ${ch.n}: ${esc(ch.title)}</h1>
+          <p style="color:var(--dim);margin:0 0 18px">
+            This is an unreleased advance chapter. Readers with the <strong>⚠ Error</strong> role can access up to <strong>2 advance chapters</strong> before public release.
+          </p>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <a class="btn primary" href="#/profile">Pick Error Role in Profile →</a>
+            <a class="btn ghost" href="#/book/${bookKey}">Back to ${esc(bookMeta.short)}</a>
+          </div>
+        </div>
+      </div>
+    `;
+    return;
+  }
   const prevCh = idx > 0 ? bookData.chapters[idx - 1] : null;
   const nextCh = idx < bookData.chapters.length - 1 ? bookData.chapters[idx + 1] : null;
 

@@ -27,6 +27,7 @@
   --font-sans: 'Segoe UI', system-ui, -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
   --font-mono: 'Cascadia Code', 'Fira Code', Consolas, 'Courier New', monospace;
   --font-humanist: 'Trebuchet MS', 'Segoe UI', Verdana, sans-serif;
+  --font-error: 'Courier New', 'Cascadia Code', Consolas, monospace;
   --font-ui: var(--font-sans);
 
   /* Layout */
@@ -117,3 +118,4 @@ html[data-persona="archivist"] { --font-ui: var(--font-serif); }
 html[data-persona="seer"]      { --font-ui: var(--font-sans); }
 html[data-persona="shadow"]    { --font-ui: var(--font-mono); }
 html[data-persona="wayfarer"]  { --font-ui: var(--font-humanist); }
+html[data-persona="error"]     { --font-ui: var(--font-error); }
