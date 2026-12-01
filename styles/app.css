@@ -1306,3 +1306,99 @@ html[data-sheet="paper"] .prose p:first-of-type::first-letter { color: #7a5c28; 
 .lightbox-img {
   -webkit-user-drag: none;
 }
+
+/* ==========================================================================
+   The Mythic Gazette (Parody Newspaper & Side Stories)
+   ========================================================================== */
+.gazette-wrap { padding: 28px 24px 60px; max-width: 1080px; }
+.gazette-masthead { padding: 22px 26px 20px; text-align: center; margin-bottom: 18px; }
+.gazette-top-meta {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.14em; color: var(--dim);
+  border-bottom: 1px solid var(--line-soft); padding-bottom: 10px; margin-bottom: 14px;
+}
+.gazette-rss-link { color: var(--accent-2); font-weight: 600; }
+.gazette-title {
+  font-family: var(--font-serif); font-weight: 400;
+  font-size: clamp(2rem, 4.4vw, 3.1rem); line-height: 1.05; margin: 0 0 6px;
+  letter-spacing: 0.02em; color: var(--fg);
+}
+.gazette-tagline { margin: 0 0 16px; font-size: 0.88rem; color: var(--dim); font-style: italic; }
+.gazette-ticker {
+  display: flex; align-items: center; gap: 10px; overflow: hidden;
+  padding: 7px 12px; border-radius: 9px; margin-bottom: 16px;
+  background: rgba(255,255,255,0.035); border: 1px solid var(--line-soft);
+  font-size: 0.78rem; color: var(--ink-2); text-align: left;
+}
+.gazette-ticker-tag {
+  flex: none; padding: 2px 7px; border-radius: 5px; font-weight: 700; font-size: 0.66rem;
+  letter-spacing: 0.1em; background: var(--accent); color: #090b10;
+}
+.gazette-ticker-track { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gazette-editions {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px;
+}
+.gazette-ed-btn {
+  display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  padding: 9px 12px; border-radius: 10px; cursor: pointer; text-align: left;
+  background: rgba(255,255,255,0.035); border: 1px solid var(--line-soft);
+  color: var(--ink-2); transition: border-color .16s, background .16s, transform .16s;
+}
+.gazette-ed-btn small { font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim); }
+.gazette-ed-btn strong { font-size: 0.84rem; color: var(--fg); }
+.gazette-ed-btn:hover { border-color: var(--line); transform: translateY(-1px); }
+.gazette-ed-btn.on { border-color: var(--accent); background: var(--accent-soft); }
+.gazette-ed-btn.on strong { color: var(--accent-2); }
+
+.gazette-sheet { padding: 26px 28px; }
+.gazette-dateline {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim);
+  border-top: 2px solid var(--line); border-bottom: 1px solid var(--line-soft);
+  padding: 8px 0; margin-bottom: 22px;
+}
+.gazette-grid { display: grid; grid-template-columns: 1.55fr 0.95fr; gap: 28px; align-items: start; }
+.gazette-headline {
+  font-family: var(--font-serif); font-weight: 400; font-size: clamp(1.45rem, 2.7vw, 2.05rem);
+  line-height: 1.18; margin: 0 0 10px; color: var(--fg);
+}
+.gazette-subhead { font-size: 1rem; color: var(--ink-2); margin: 0 0 10px; line-height: 1.48; }
+.gazette-byline {
+  font-size: 0.76rem; color: var(--accent-2); text-transform: uppercase; letter-spacing: 0.08em;
+  margin-bottom: 18px; padding-bottom: 12px; border-bottom: 1px solid var(--line-soft);
+}
+.gazette-copy p { font-family: var(--font-serif); font-size: 1.02rem; line-height: 1.72; color: var(--ink-2); margin: 0 0 14px; }
+.gazette-drop::first-letter {
+  float: left; font-size: 3.1rem; line-height: 0.85; padding: 4px 10px 0 0;
+  color: var(--accent-2); font-family: var(--font-serif);
+}
+.gazette-quote {
+  margin: 20px 0; padding: 14px 18px; border-left: 3px solid var(--accent);
+  background: var(--accent-soft); border-radius: 0 10px 10px 0;
+  font-family: var(--font-serif); font-style: italic; font-size: 1.05rem; color: var(--fg);
+}
+.gazette-refs { margin-top: 18px; padding-top: 14px; border-top: 1px solid var(--line-soft); }
+.gazette-refs-lbl { display: block; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.1em; color: var(--dim); margin-bottom: 8px; }
+.gazette-refs-list { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+.gazette-side {
+  display: flex; flex-direction: column; gap: 14px;
+  border-left: 1px solid var(--line-soft); padding-left: 22px;
+}
+.gazette-brief {
+  padding: 14px 16px; border-radius: 12px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--line-soft);
+}
+.gazette-kicker {
+  font-size: 0.66rem; text-transform: uppercase; letter-spacing: 0.12em;
+  color: var(--accent-2); font-weight: 700; margin-bottom: 4px;
+}
+.gazette-brief h3 { font-family: var(--font-serif); font-weight: 400; font-size: 1.04rem; margin: 0 0 6px; color: var(--fg); }
+.gazette-brief p { margin: 0; font-size: 0.85rem; line-height: 1.55; color: var(--dim); }
+.gazette-tipbox { border-style: dashed; border-color: var(--line); }
+
+@media (max-width: 900px) {
+  .gazette-editions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gazette-grid { grid-template-columns: 1fr; }
+  .gazette-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line-soft); padding-top: 18px; }
+}

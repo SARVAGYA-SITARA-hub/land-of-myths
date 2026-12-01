@@ -1,0 +1,158 @@
+{
+  "title": "The Mythic Gazette",
+  "tagline": "All the Rumours Fit to Print (And Several That Cost Karmic Coins)",
+  "ticker": [
+    "BREAKING: Arin Valen spotted rewriting a Wheel of Fortune reward receipt before the ink dried",
+    "WEATHER: Scattered Fog Events over Nazarana Kingdom; carry an extra theatre mask",
+    "MARITIME: Capitan Ostrand insists the sails are fine; Nettle disagrees loudly",
+    "CULTIVATION DESK: Ajax Wilhelmshire still hasn't left the courtyard; Seventeen Families panic",
+    "AUGUST 2034: Nakshatra's tea is warm; the front door remains shut"
+  ],
+  "issues": [
+    {
+      "id": "issue-4-chronicles",
+      "number": "Issue No. IV",
+      "date": "Day 57 of the Review",
+      "book": "chronicles",
+      "bookTitle": "Chronicles",
+      "edition": "Eldoris & The Nine Realms Edition",
+      "weather": "Provisional Fog in Nazarana · 90% chance of Unpaid Volunteer Work",
+      "headline": "Local Teenager Caught 'Editing' Cosmic Rewards to Dodge Unpaid Labour",
+      "subhead": "Arin Valen insists 'I changed only three words' while Karmic Coin bureaucrats demand an audit; Hayato-san declines to comment.",
+      "byline": "By Our Embedded Rumour Correspondent in Darjan",
+      "lead": [
+        "Chaos gripped the cosmic bureaucracy this week after thirteen-going-on-fourteen transmigrator Arin Valen walked up to the Wheel of Fortune with 5,300 Karmic Coins, won an incomplete Seed-Forging manual, and immediately crossed out its limitations with the Archive's EDIT pen.",
+        "Witnesses report that Valen spent fewer than four seconds pretending to look humble before rewriting 'Form' and 'Limitation' while his companion Hayato-san stood nearby radiating quiet, exasperated competence. 'He calls me Hayato-san very politely,' Hayato told the Gazette over tea, 'and then he throws himself off a griffin in dented armour so guards think he's dead. Honestly, the paperwork is worse than the Fog.'",
+        "Inside Valen's own mind space, tensions have reportedly escalated between the Original, Faith, and The Dark Shepherd, who filed a formal noise complaint regarding The Coffin sitting in the corner. 'I am a mechanism of detachment and sacrifice,' the Shepherd stated through a crack in the door, 'not a landlord for dead creator gods.' Meanwhile, Djinkya's ghost-adjacent theatrical legacy continues to leave temple bells swaying with no wind."
+      ],
+      "pullQuote": "\"Every rumour he plants becomes true, which is terrible news for the Nazarana Ministry of Finance.\"",
+      "loreRefs": [
+        { "label": "Arin Valen", "slug": "arin-valen" },
+        { "label": "Hayato", "slug": "hayato" },
+        { "label": "The Dark Shepherd", "slug": "the-dark-shepherd" },
+        { "label": "EDIT", "slug": "edit" },
+        { "label": "Nazarana Kingdom", "slug": "nazarana-kingdom" }
+      ],
+      "briefs": [
+        {
+          "kicker": "Editorial Desk",
+          "title": "The Editors Deny Existence of 'Plot Holes,' Call Them 'Provisional Drafts'",
+          "body": "A spokesperson hovering outside the Nine Realms issued a terse memo reminding mortals that Fog Events are 'scheduled quality-assurance reviews' and not, as Parshara envoys claimed, an excuse for missed deadlines."
+        },
+        {
+          "kicker": "Classifieds",
+          "title": "Lost & Found · Eldoris Continent",
+          "body": "LOST: One griffin-proof helmet near The Quiet Yard. FOUND: Several hundred Karmic Coins, slightly singed. Also seeking anyone who can explain Azevalgar's proxy war in plain language without using a diagram."
+        }
+      ]
+    },
+    {
+      "id": "issue-3-atth",
+      "number": "Issue No. III",
+      "date": "Year of the Dual System",
+      "book": "atth",
+      "bookTitle": "Against the Heavens",
+      "edition": "Versalis & Central Kingdom Broadsheet",
+      "weather": "Dense Qi Front · Fate Threads Tangled Over the Wilhelmshire Estate",
+      "headline": "Young Master Locks Himself in Courtyard; Seventeen Families Suspect Grand Strategy",
+      "subhead": "Sources confirm Ajax Wilhelmshire was mostly deciphering Cheonma's atrocious handwriting in the diary.",
+      "byline": "By Our Fate-Thread Observer",
+      "lead": [
+        "Political analysts across the Republic of Versalis spent fifteen anxious days peering over the walls of Governor Wilhelmshire's estate after eldest heir Ajax Wilhelmshire declared himself a hermit and refused all visitors, including the Crown's reception.",
+        "'When a seventeen-year-old stops attending banquets and reads an untidy diary full of crossed-out sentences, something terrifying is brewing,' whispered one nervous rival house elder. Inside the courtyard, however, Ajax was reportedly squinting at a Reverse Heaven Divine Scripture margin note where Cheonma had scratched out three paragraphs and written 'ignore this, I was angry on Tuesday.'",
+        "Miles away, commoner prodigy Zhen Shuri paused mid-chore to squint at the horizon, seeing seventeen glowing Threads of Fate converge on a single overpriced teapot. 'He never hits harder,' a neighbour observed as Zhen quietly calculated the exact cosmic debt owed by the local baker, 'he just stares at your ledger until you feel guilty and hand over a bun.'"
+      ],
+      "pullQuote": "\"Qi originates from Heaven, descends to Earth, and returns to Heaven — preferably with interest.\"",
+      "loreRefs": [
+        { "label": "Ajax Wilhelmshire", "slug": "ajax-wilhelmshire" },
+        { "label": "Zhen Shuri", "slug": "zhen-shuri" },
+        { "label": "Cheonma", "slug": "cheonma" },
+        { "label": "Merlin", "slug": "merlin" },
+        { "label": "Threads of Fate", "slug": "threads-of-fate" }
+      ],
+      "briefs": [
+        {
+          "kicker": "Book Review",
+          "title": "Cheonma's Diary vs. Merlin's Tome: A Typography Critique",
+          "body": "Scholars award Merlin's tome five stars for legible penmanship and serene inevitability. Cheonma's diary receives two stars and a bottle of ink remover."
+        },
+        {
+          "kicker": "Notice",
+          "title": "Republic Geography Reminder",
+          "body": "Travelers are reminded that Altos sits in the Central Kingdom, not the Republic of Versalis. Please stop asking the five governors for directions."
+        }
+      ]
+    },
+    {
+      "id": "issue-2-killerpetals",
+      "number": "Issue No. II",
+      "date": "Estmark Tide Edition",
+      "book": "killerpetals",
+      "bookTitle": "Killer Petals",
+      "edition": "Asherforth & Estmark Sea Chronicle",
+      "weather": "Red Petals Drifting Underground · Black Cats Sighted Off Starboard Bow",
+      "headline": "Executed Prince Wakes on Altar, Immediately Criticizes Assassin Hospitality",
+      "subhead": "Blood-drinking rose declines press interview; Abel insists His Highness still looked 'absolutely stunning' at the banquet.",
+      "byline": "By Our Undead-Affairs Desk",
+      "lead": [
+        "A routine underground execution inside The Dome went mildly off-script Tuesday when thirteen-year-old Santino — referred to in court transcripts variously as 'Your Highness,' 'the brat,' and 'Tanno' — woke up beside a sentient rose that had been using his blood as fertiliser.",
+        "Mercenary captain Brant, who had already lost more than half his black-booted squad before the prologue even started, filed an urgent complaint with House Asherforth. 'I told him twice there was no use running,' Brant sighed, polishing his sword. 'Nobody mentioned he was going to come back with botanical backing.'",
+        "Meanwhile, aboard a creaking fishing vessel on the Estmark Sea, Capitan Ostrand—whose shirt continues to lose a decades-long war with his ribs—and first mate Nettle engaged in a three-hour shouting match over whether to let go of the sails after spotting Black Cats crossing their route. Santino, currently enjoying his first taste of anonymity on deck, declined to mention he was technically dead."
+      ],
+      "pullQuote": "\"Capitan, the sheets—\" / \"LET THE SAILS GO!\" — Transcript of Estmark Maritime Safety Hearing",
+      "loreRefs": [
+        { "label": "Santino", "slug": "santino" },
+        { "label": "Abel", "slug": "abel" },
+        { "label": "Capitan Ostrand", "slug": "capitan-ostrand" },
+        { "label": "Nettle", "slug": "nettle" },
+        { "label": "Brant", "slug": "brant" }
+      ],
+      "briefs": [
+        {
+          "kicker": "Royal Etiquette",
+          "title": "41 Years of Service: Abel's Guide to Banquet Dignity",
+          "body": "Even when the royal line is in existential peril, Abel maintains standards. 'If you must be betrayed,' he advises, 'at least have your collar straight.'"
+        },
+        {
+          "kicker": "Society Watch",
+          "title": "Herald Perrin Announces Coupling at Synchronized Stride",
+          "body": "Lynna Asherforth and Lord Casimir Vane were observed matching footsteps across the great hall with suspiciously effortless posture."
+        }
+      ]
+    },
+    {
+      "id": "issue-1-alettertogod",
+      "number": "Issue No. I",
+      "date": "14 August 2034",
+      "book": "alettertogod",
+      "bookTitle": "A Letter to God",
+      "edition": "Near-Future Morning Extra",
+      "weather": "Still August · Warm Tea, Quiet Hallways, Unopened Doors",
+      "headline": "Boy Makes Morning Tea by Habit; Waits Sixty Seconds at Door That Never Opens",
+      "subhead": "At school, attendance is called twice and met with silence; smartphone playlist continues playing through AirPods.",
+      "byline": "By The Quiet Street Observer",
+      "lead": [
+        "At precisely 7:00 AM this Thursday, August 14, 2034, pale and messy-haired student Nakshatra announced to an empty room that he did not want to go today—and then sat up anyway, proving once again that habit is stronger than intention.",
+        "Observers noted the kettle boiled on schedule, a hand hovered halfway to the neighbourhood letterbox before stopping, and a door remained stubbornly shut for a full sixty seconds. When asked for comment, the letterbox offered only metallic silence.",
+        "Later at school, a teacher called Nakshatra's name twice during morning roll. Witnesses confirm he heard it, looked toward the window, and let the silence answer for him while his AirPods quietly carried the weight of two unnamed years."
+      ],
+      "pullQuote": "\"I don't want to go today\" — spoken aloud, immediately overruled by muscle memory.",
+      "loreRefs": [
+        { "label": "Nakshatra", "slug": "nakshatra" },
+        { "label": "The World of 2034", "slug": "the-world-of-2034" }
+      ],
+      "briefs": [
+        {
+          "kicker": "Tech Watch · 2034",
+          "title": "Smartphone Screens & AirPods Remain Sole Future Artifacts Spotted",
+          "body": "Despite it being 2034, the street looks remarkably like yesterday. No flying cars were sighted; only tea, dust, and an unread message."
+        },
+        {
+          "kicker": "Note from the Editor",
+          "title": "Some Doors Stay Shut",
+          "body": "The Gazette respects the quiet of this street. Please wipe your shoes and lower your voice when turning to the next page."
+        }
+      ]
+    }
+  ]
+}

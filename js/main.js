@@ -11,6 +11,7 @@ import { renderReader } from './views/reader.js';
 import { renderCodex } from './views/codex.js';
 import { renderAtlas } from './views/atlas.js';
 import { renderGallery } from './views/gallery.js';
+import { renderGazette } from './views/gazette.js';
 import { renderStart, renderAbout, renderRights } from './views/pages.js';
 
 function initShellPreferences() {
@@ -157,6 +158,7 @@ addRoute(/^\/read\/([a-z0-9]+)\/(\d+)$/, ([book, ch]) => renderReader(book, ch))
 addRoute(/^\/lore\/([a-z0-9]+)(?:\/([^/]+))?$/, ([book, slug]) => renderCodex(book, slug || ''));
 addRoute(/^\/atlas$/, () => renderAtlas());
 addRoute(/^\/gallery(?:\/([a-z0-9]+))?$/, ([book]) => renderGallery(book || 'all'));
+addRoute(/^\/feed(?:\/([a-z0-9-]+))?$/, ([id]) => renderGazette(id || ''));
 addRoute(/^\/start$/, () => renderStart());
 addRoute(/^\/about$/, () => renderAbout());
 addRoute(/^\/rights$/, () => renderRights());
