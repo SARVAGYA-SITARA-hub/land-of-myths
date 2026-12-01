@@ -1,5 +1,5 @@
 // Land of Myths — Lightweight PWA Service Worker Foundation (Offline & Fast Cache).
-const CACHE_NAME = 'lom-shell-v1';
+const CACHE_NAME = 'lom-shell-v2';
 const SHELL_ASSETS = [
   './',
   './index.html',
@@ -31,9 +31,9 @@ self.addEventListener('fetch', event => {
   const url = new URL(req.url);
   if (url.origin !== location.origin) return;
 
-  // Network-first for JSON/JS/HTML so novel updates and edits appear immediately
+  // Network-first (bypassing HTTP cache) for JSON/JS/HTML/CSS so updates appear immediately
   event.respondWith(
-    fetch(req)
+    fetch(new Request(req, { cache: 'no-cache' }))
       .then(res => {
         if (res.ok && res.type === 'basic') {
           const copy = res.clone();
