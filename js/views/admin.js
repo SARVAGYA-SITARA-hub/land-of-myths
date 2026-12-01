@@ -1,8 +1,54 @@
-// Author Command Center (#/admin) — Moderation Queue, Newsletter & Gazette Helper.
+// Author Command Center (#/admin) — Chapter Studio (Add/Edit/Delete + Illustration),
+// Moderation Queue, Newsletter Subscribers & Gazette JSON Builder.
 
 import { esc, toast } from '../components.js';
+import { getLibrary, getBookChapters, invalidateBookCache } from '../state.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
 import { getAuthContext, openAuthModal, censorObsceneText } from '../community.js';
+
+function htmlToEditableText(html) {
+  if (!html) return '';
+  const div = document.createElement('div');
+  div.innerHTML = html;
+  const parts = [];
+  div.childNodes.forEach(node => {
+    if (node.nodeType === 3) {
+      const t = node.textContent.trim();
+      if (t) parts.push(t);
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    const tag = node.tagName.toLowerCase();
+    if (tag === 'hr') { parts.push('***'); return; }
+    let inner = node.innerHTML
+      .replace(/<strong>([\s\S]*?)<\/strong>/gi, '**$1**')
+      .replace(/<b>([\s\S]*?)<\/b>/gi, '**$1**')
+      .replace(/<em>([\s\S]*?)<\/em>/gi, '*$1*')
+      .replace(/<i>([\s\S]*?)<\/i>/gi, '*$1*')
+      .replace(/<[^>]+>/g, '');
+    const tmp = document.createElement('textarea');
+    tmp.innerHTML = inner;
+    inner = tmp.value.trim();
+    if (!inner) return;
+    if (tag === 'blockquote') parts.push(`> ${inner}`);
+    else if (tag === 'h2' || tag === 'h3') parts.push(`## ${inner}`);
+    else parts.push(inner);
+  });
+  return parts.join('\n\n');
+}
+
+function editableTextToHtml(raw) {
+  const blocks = String(raw || '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
+  const inlineFmt = s => esc(s)
+    .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*([^*]+)\*/g, '<em>$1</em>');
+  return blocks.map(b => {
+    if (b === '***' || b === '---') return '<hr>';
+    if (b.startsWith('## ')) return `<h2>${inlineFmt(b.slice(3))}</h2>`;
+    if (b.startsWith('> ')) return `<blockquote><p>${inlineFmt(b.slice(2))}</p></blockquote>`;
+    return `<p>${inlineFmt(b).replace(/\n/g, '<br>')}</p>`;
+  }).join('');
+}
 
 export async function renderAdmin() {
   setWorldTheme('site');
@@ -24,7 +70,7 @@ export async function renderAdmin() {
           <div class="eyebrow" style="margin-bottom:6px">Restricted</div>
           <h1 class="display" style="font-size:1.75rem;margin:0 0 10px">Author Command Center</h1>
           <p style="color:var(--dim);margin:0 0 18px">
-            Sign in with an account holding the <code>author</code> or <code>moderator</code> role in Supabase to access moderation and subscriber tools.
+            Sign in with an account holding the <code>author</code> or <code>moderator</code> role in Supabase to access chapter publishing, moderation, and subscriber tools.
           </p>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
             <button type="button" class="btn primary" id="adminSignBtn">Sign in</button>
@@ -37,10 +83,75 @@ export async function renderAdmin() {
     return;
   }
 
+  const lib = await getLibrary();
+  const books = lib.books || [];
+
   main.innerHTML = `
-    <div class="wrap" style="padding:28px 24px 60px;max-width:1080px">
+    <div class="wrap" style="padding:28px 24px 60px;max-width:1100px">
       <div class="eyebrow">Author Role Verified (${esc(ctx.role)})</div>
       <h1 class="display" style="font-size:clamp(1.8rem,3.4vw,2.5rem);margin:0 0 18px">Author Command Center</h1>
+
+      <!-- Chapter Studio -->
+      <section class="panel" style="padding:22px;margin-bottom:18px">
+        <div class="sec-head" style="margin-bottom:14px">
+          <h2 style="font-size:1.3rem">Chapter Studio (Add, Edit, Delete &amp; Illustration)</h2>
+          <span class="count" id="admChStats">0 words · ~1 min read</span>
+        </div>
+
+        <div class="adm-studio-top">
+          <label class="auth-field">
+            <span>Novel</span>
+            <select id="admBookSel">
+              ${books.map(b => `<option value="${esc(b.key)}">${esc(b.title)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="auth-field">
+            <span>Chapter</span>
+            <select id="admChSel"><option value="__new__">+ New Chapter</option></select>
+          </label>
+          <label class="auth-field">
+            <span>Chapter #</span>
+            <input type="number" id="admChNum" min="0" step="1" value="1">
+          </label>
+        </div>
+
+        <label class="auth-field" style="margin-top:10px">
+          <span>Chapter Title</span>
+          <input type="text" id="admChTitle" maxlength="160" placeholder="Enter chapter title…">
+        </label>
+
+        <!-- Chapter Illustration Upload -->
+        <div class="adm-illus-box">
+          <div class="adm-illus-controls">
+            <input type="file" id="admIllusFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            <button type="button" class="btn-sm ghost" id="admIllusPick">🖼 Upload Chapter Illustration</button>
+            <button type="button" class="btn-sm ghost" id="admIllusClear" hidden>✕ Remove Image</button>
+            <span class="muted" style="font-size:.76rem" id="admIllusStatus">Optional artwork shown at the top of the chapter (max 5 MB)</span>
+          </div>
+          <div class="adm-illus-prev" id="admIllusPrev" hidden>
+            <img id="admIllusImg" src="" alt="Chapter illustration preview">
+          </div>
+        </div>
+
+        <!-- Formatting Toolbar -->
+        <div class="adm-toolbar" role="toolbar" aria-label="Chapter formatting tools">
+          <button type="button" class="btn-sm ghost" data-fmt="bold" title="Bold"><strong>B</strong></button>
+          <button type="button" class="btn-sm ghost" data-fmt="italic" title="Italic"><em>I</em></button>
+          <button type="button" class="btn-sm ghost" data-fmt="quote" title="Blockquote">❝ Quote</button>
+          <button type="button" class="btn-sm ghost" data-fmt="heading" title="Section heading">H2</button>
+          <button type="button" class="btn-sm ghost" data-fmt="break" title="Scene break">*** Break</button>
+          <button type="button" class="btn-sm ghost" id="admPreviewBtn" style="margin-left:auto">👁 Preview</button>
+        </div>
+
+        <textarea id="admChBody" class="adm-editor" rows="12" placeholder="Write your chapter here… Separate paragraphs with a blank line. Use **bold**, *italic*, > quote, ## heading, or *** for scene breaks."></textarea>
+        <div id="admChPreview" class="prose adm-preview" hidden></div>
+
+        <div class="adm-studio-actions">
+          <button type="button" class="btn primary" id="admSaveCh">Save / Publish Chapter</button>
+          <button type="button" class="btn ghost" id="admDelCh" hidden style="color:#f0a1b1">Delete Chapter</button>
+          <a class="btn ghost" id="admOpenReader" href="#/book/chronicles" style="margin-left:auto">Open in Reader →</a>
+        </div>
+      </section>
 
       <div class="admin-grid">
         <section class="panel" style="padding:20px">
@@ -89,9 +200,237 @@ export async function renderAdmin() {
     </div>
   `;
 
-  const headers = { apikey: ctx.key, Authorization: `Bearer ${ctx.session.access_token}` };
+  const headers = {
+    apikey: ctx.key,
+    Authorization: `Bearer ${ctx.session.access_token}`,
+    'Content-Type': 'application/json'
+  };
 
-  // Load Comments
+  // ---------- Chapter Studio Logic ----------
+  const bookSel = document.getElementById('admBookSel');
+  const chSel = document.getElementById('admChSel');
+  const chNumIn = document.getElementById('admChNum');
+  const chTitleIn = document.getElementById('admChTitle');
+  const chBodyIn = document.getElementById('admChBody');
+  const chPreview = document.getElementById('admChPreview');
+  const chStats = document.getElementById('admChStats');
+  const delChBtn = document.getElementById('admDelCh');
+  const openReaderA = document.getElementById('admOpenReader');
+  const illusFile = document.getElementById('admIllusFile');
+  const illusPick = document.getElementById('admIllusPick');
+  const illusClear = document.getElementById('admIllusClear');
+  const illusPrev = document.getElementById('admIllusPrev');
+  const illusImg = document.getElementById('admIllusImg');
+  const illusStatus = document.getElementById('admIllusStatus');
+
+  let currentChapters = [];
+  let currentIllustrationUrl = '';
+  let previewMode = false;
+
+  function setIllus(url) {
+    currentIllustrationUrl = url || '';
+    if (currentIllustrationUrl) {
+      illusImg.src = currentIllustrationUrl;
+      illusPrev.hidden = false;
+      illusClear.hidden = false;
+      illusStatus.textContent = 'Illustration attached';
+    } else {
+      illusImg.removeAttribute('src');
+      illusPrev.hidden = true;
+      illusClear.hidden = true;
+      illusStatus.textContent = 'Optional artwork shown at the top of the chapter (max 5 MB)';
+    }
+  }
+
+  function updateEditorStats() {
+    const words = (chBodyIn.value || '').trim().split(/\s+/).filter(Boolean).length;
+    const mins = Math.max(1, Math.round(words / 220));
+    chStats.textContent = `${words.toLocaleString()} words · ~${mins} min read`;
+    return { words, mins };
+  }
+
+  async function loadBookForStudio(bookKey) {
+    const data = await getBookChapters(bookKey).catch(() => ({ chapters: [] }));
+    currentChapters = data.chapters || [];
+    chSel.innerHTML = `<option value="__new__">+ New Chapter</option>` +
+      currentChapters.map(c => `<option value="${c.n}">Ch. ${c.n}: ${esc(c.title)}</option>`).join('');
+    loadChapterIntoEditor('__new__');
+  }
+
+  function loadChapterIntoEditor(val) {
+    const bookKey = bookSel.value;
+    if (val === '__new__') {
+      const nextNum = currentChapters.length ? Math.max(...currentChapters.map(c => Number(c.n))) + 1 : 1;
+      chNumIn.value = String(nextNum);
+      chTitleIn.value = '';
+      chBodyIn.value = '';
+      setIllus('');
+      delChBtn.hidden = true;
+      openReaderA.href = `#/book/${bookKey}`;
+    } else {
+      const n = Number(val);
+      const ch = currentChapters.find(c => Number(c.n) === n);
+      if (ch) {
+        chNumIn.value = String(ch.n);
+        chTitleIn.value = ch.title || '';
+        chBodyIn.value = htmlToEditableText(ch.html || '');
+        setIllus(ch.illustration_url || '');
+        delChBtn.hidden = false;
+        openReaderA.href = `#/read/${bookKey}/${ch.n}`;
+      }
+    }
+    if (previewMode) {
+      chPreview.innerHTML = editableTextToHtml(chBodyIn.value);
+    }
+    updateEditorStats();
+  }
+
+  bookSel.addEventListener('change', () => loadBookForStudio(bookSel.value));
+  chSel.addEventListener('change', () => loadChapterIntoEditor(chSel.value));
+  chBodyIn.addEventListener('input', updateEditorStats);
+
+  // Formatting buttons
+  document.querySelectorAll('.adm-toolbar [data-fmt]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const mode = btn.getAttribute('data-fmt');
+      const s = chBodyIn.selectionStart ?? chBodyIn.value.length;
+      const e = chBodyIn.selectionEnd ?? chBodyIn.value.length;
+      const sel = chBodyIn.value.slice(s, e) || 'text';
+      let ins = sel;
+      if (mode === 'bold') ins = `**${sel}**`;
+      else if (mode === 'italic') ins = `*${sel}*`;
+      else if (mode === 'quote') ins = `\n> ${sel}\n`;
+      else if (mode === 'heading') ins = `\n## ${sel}\n`;
+      else if (mode === 'break') ins = `\n\n***\n\n`;
+      chBodyIn.value = chBodyIn.value.slice(0, s) + ins + chBodyIn.value.slice(e);
+      chBodyIn.focus();
+      updateEditorStats();
+    });
+  });
+
+  document.getElementById('admPreviewBtn')?.addEventListener('click', e => {
+    previewMode = !previewMode;
+    chBodyIn.hidden = previewMode;
+    chPreview.hidden = !previewMode;
+    if (previewMode) chPreview.innerHTML = editableTextToHtml(chBodyIn.value);
+    e.currentTarget.textContent = previewMode ? '✎ Edit' : '👁 Preview';
+  });
+
+  // Chapter Illustration upload
+  illusPick.addEventListener('click', () => illusFile.click());
+  illusClear.addEventListener('click', () => setIllus(''));
+  illusFile.addEventListener('change', async () => {
+    const file = illusFile.files?.[0];
+    illusFile.value = '';
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) { toast('Illustration must be 5 MB or smaller'); return; }
+    illusPick.disabled = true;
+    illusPick.textContent = 'Uploading…';
+    try {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const path = `${encodeURIComponent(bookSel.value)}/ch-${Number(chNumIn.value || 1)}-${Date.now()}.${ext}`;
+      const up = await fetch(`${ctx.url}/storage/v1/object/illustrations/${path}`, {
+        method: 'POST',
+        headers: {
+          apikey: ctx.key,
+          Authorization: `Bearer ${ctx.session.access_token}`,
+          'x-upsert': 'true',
+          'Content-Type': file.type || 'image/jpeg'
+        },
+        body: file
+      });
+      if (!up.ok) {
+        const d = await up.json().catch(() => ({}));
+        throw new Error(d?.message || 'Upload failed — ensure illustrations bucket exists.');
+      }
+      const pubUrl = `${ctx.url}/storage/v1/object/public/illustrations/${path}`;
+      setIllus(pubUrl);
+      toast('Illustration uploaded');
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      illusPick.disabled = false;
+      illusPick.textContent = '🖼 Upload Chapter Illustration';
+    }
+  });
+
+  // Save / Publish Chapter
+  document.getElementById('admSaveCh')?.addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    const bookKey = bookSel.value;
+    const chNum = Number(chNumIn.value);
+    const title = chTitleIn.value.trim();
+    if (!title || Number.isNaN(chNum) || chNum < 0) {
+      toast('Please enter a valid chapter number and title.');
+      return;
+    }
+    const { words, mins } = updateEditorStats();
+    const bodyHtml = editableTextToHtml(chBodyIn.value);
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    try {
+      const res = await fetch(`${ctx.url}/rest/v1/chapters?on_conflict=book_key,chapter_num`, {
+        method: 'POST',
+        headers: { ...headers, Prefer: 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify({
+          book_key: bookKey,
+          chapter_num: chNum,
+          title,
+          body_html: bodyHtml,
+          illustration_url: currentIllustrationUrl,
+          words,
+          read_mins: mins,
+          updated_at: new Date().toISOString()
+        })
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        throw new Error(d?.message || 'Could not save chapter — run the chapters SQL migration first.');
+      }
+      invalidateBookCache(bookKey);
+      await loadBookForStudio(bookKey);
+      chSel.value = String(chNum);
+      loadChapterIntoEditor(String(chNum));
+      toast(`Chapter ${chNum} published!`);
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Save / Publish Chapter';
+    }
+  });
+
+  // Delete Chapter (uses __DELETED__ tombstone so static JSON chapters also hide cleanly)
+  delChBtn.addEventListener('click', async () => {
+    const bookKey = bookSel.value;
+    const chNum = Number(chNumIn.value);
+    if (!confirm(`Delete Chapter ${chNum} from ${bookKey}?`)) return;
+    try {
+      const res = await fetch(`${ctx.url}/rest/v1/chapters?on_conflict=book_key,chapter_num`, {
+        method: 'POST',
+        headers: { ...headers, Prefer: 'resolution=merge-duplicates' },
+        body: JSON.stringify({
+          book_key: bookKey,
+          chapter_num: chNum,
+          title: '__DELETED__',
+          body_html: '',
+          illustration_url: '',
+          words: 0,
+          read_mins: 1
+        })
+      });
+      if (!res.ok) throw new Error('Could not delete chapter.');
+      invalidateBookCache(bookKey);
+      await loadBookForStudio(bookKey);
+      toast(`Chapter ${chNum} deleted`);
+    } catch (err) {
+      toast(err.message);
+    }
+  });
+
+  loadBookForStudio(bookSel.value);
+
+  // ---------- Comments Queue ----------
   fetch(`${ctx.url}/rest/v1/comments?select=id,page_id,author_name,body,created_at&order=created_at.desc&limit=40`, { headers })
     .then(r => (r.ok ? r.json() : []))
     .then(rows => {
@@ -127,7 +466,7 @@ export async function renderAdmin() {
     })
     .catch(() => {});
 
-  // Load Subscribers
+  // ---------- Newsletter Subscribers ----------
   let subRows = [];
   fetch(`${ctx.url}/rest/v1/newsletter_subscribers?select=email,source,created_at&order=created_at.desc`, { headers })
     .then(r => (r.ok ? r.json() : []))
@@ -150,6 +489,7 @@ export async function renderAdmin() {
     navigator.clipboard?.writeText(csv).then(() => toast('Subscriber CSV copied'));
   });
 
+  // ---------- Gazette JSON Builder ----------
   document.getElementById('admGazForm')?.addEventListener('submit', e => {
     e.preventDefault();
     const book = document.getElementById('admGazBook').value;

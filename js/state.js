@@ -13,8 +13,74 @@ async function fetchJson(path) {
   return res.json();
 }
 
+async function fetchLiveChapters(bookKey = '') {
+  const cfg = window.SITE_AUTH || {};
+  const url = (cfg.url || '').replace(/\/+$/, '');
+  const key = cfg.anonKey || '';
+  if (!url || !key || url.includes('YOUR_PROJECT_ID')) return [];
+  const filter = bookKey ? `book_key=eq.${encodeURIComponent(bookKey)}&` : '';
+  const cols = bookKey
+    ? 'book_key,chapter_num,title,body_html,illustration_url,words,read_mins'
+    : 'book_key,chapter_num,title,words,read_mins';
+  try {
+    const r = await fetch(`${url}/rest/v1/chapters?${filter}select=${cols}&order=chapter_num.asc`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` }
+    });
+    if (!r.ok) return [];
+    const rows = await r.json();
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+}
+
+function mergeChaptersList(baseChapters, liveRows) {
+  if (!liveRows.length) return baseChapters;
+  const map = new Map((baseChapters || []).map(c => [Number(c.n), { ...c }]));
+  for (const row of liveRows) {
+    const n = Number(row.chapter_num);
+    if (row.title === '__DELETED__') {
+      map.delete(n);
+    } else {
+      const prev = map.get(n) || {};
+      map.set(n, {
+        ...prev,
+        n,
+        title: row.title,
+        words: row.words ?? prev.words ?? 0,
+        readMins: row.read_mins ?? prev.readMins ?? 1,
+        ...(row.body_html !== undefined ? { html: row.body_html } : {}),
+        ...(row.illustration_url !== undefined ? { illustration_url: row.illustration_url } : {})
+      });
+    }
+  }
+  return [...map.values()].sort((a, b) => a.n - b.n);
+}
+
+export function invalidateBookCache(bookKey = '') {
+  cache.library = null;
+  if (bookKey) delete cache.books[bookKey];
+  else cache.books = {};
+}
+
 export async function getLibrary() {
-  if (!cache.library) cache.library = await fetchJson('data/library.json');
+  if (!cache.library) {
+    const [lib, liveAll] = await Promise.all([
+      fetchJson('data/library.json'),
+      fetchLiveChapters('')
+    ]);
+    if (liveAll.length && Array.isArray(lib.books)) {
+      for (const b of lib.books) {
+        const rows = liveAll.filter(r => r.book_key === b.key);
+        if (rows.length) {
+          b.chapters = mergeChaptersList(b.chapters, rows);
+          b.chaptersCount = b.chapters.length;
+          b.words = b.chapters.reduce((s, c) => s + (c.words || 0), 0);
+        }
+      }
+    }
+    cache.library = lib;
+  }
   return cache.library;
 }
 
@@ -25,7 +91,14 @@ export async function getSearchIndex() {
 
 export async function getBookChapters(bookKey) {
   if (!cache.books[bookKey]) {
-    cache.books[bookKey] = await fetchJson(`data/books/${bookKey}.json`);
+    const [bookData, liveRows] = await Promise.all([
+      fetchJson(`data/books/${bookKey}.json`),
+      fetchLiveChapters(bookKey)
+    ]);
+    if (liveRows.length) {
+      bookData.chapters = mergeChaptersList(bookData.chapters, liveRows);
+    }
+    cache.books[bookKey] = bookData;
   }
   return cache.books[bookKey];
 }

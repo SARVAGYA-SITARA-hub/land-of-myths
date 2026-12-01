@@ -127,6 +127,7 @@ export async function renderReader(bookKey, chParam) {
           <div class="chead-stats">${ch.words.toLocaleString()} words · ~${ch.readMins} min read</div>
           <div class="chead-rule"></div>
         </header>
+        ${ch.illustration_url ? `<figure class="reader-illus"><img src="${esc(ch.illustration_url)}" alt="${esc(ch.title)} illustration" loading="lazy"></figure>` : ''}
         <div class="prose" id="readerProse">${ch.html}</div>
       </article>
 
