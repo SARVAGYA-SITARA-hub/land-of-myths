@@ -12,6 +12,7 @@ import { renderCodex } from './views/codex.js';
 import { renderAtlas } from './views/atlas.js';
 import { renderCosmos } from './views/cosmos.js';
 import { renderFranchise } from './views/franchise.js';
+import { renderAdmin } from './views/admin.js';
 import { renderGallery } from './views/gallery.js';
 import { renderGazette } from './views/gazette.js';
 import { renderStart, renderAbout, renderRights } from './views/pages.js';
@@ -161,6 +162,7 @@ addRoute(/^\/lore\/([a-z0-9]+)(?:\/([^/]+))?$/, ([book, slug]) => renderCodex(bo
 addRoute(/^\/atlas$/, () => renderAtlas());
 addRoute(/^\/cosmos(?:\/([a-z0-9]+))?$/, ([world]) => renderCosmos(world || ''));
 addRoute(/^\/franchise\/([a-z0-9]+)$/, () => renderFranchise());
+addRoute(/^\/admin$/, () => renderAdmin());
 addRoute(/^\/gallery(?:\/([a-z0-9]+))?$/, ([book]) => renderGallery(book || 'all'));
 addRoute(/^\/feed(?:\/([a-z0-9-]+))?$/, ([id]) => renderGazette(id || ''));
 addRoute(/^\/start$/, () => renderStart());
@@ -178,3 +180,7 @@ initAuthModal();
 
 window.addEventListener('hashchange', dispatchRoute);
 dispatchRoute();
+
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js').catch(() => {});
+}

@@ -411,6 +411,12 @@ export function syncAuthUI() {
     });
   }
 
+  const adminNav = document.getElementById('railAdminLink');
+  if (adminNav) {
+    const isAdmin = !!(user && (cached?.role === 'author' || cached?.role === 'moderator'));
+    adminNav.hidden = !isAdmin;
+  }
+
   const modal = document.getElementById('authModal');
   if (modal && !modal.hidden) {
     const titleEl = document.getElementById('authTitle');
@@ -468,6 +474,23 @@ export function syncAuthUI() {
       const pbc = document.getElementById('profBioCount');
       if (pb && document.activeElement !== pb) pb.value = bio;
       if (pbc) pbc.textContent = `${(pb ? pb.value : bio).length} / 300`;
+
+      // Reader Stats from localStorage
+      let chCount = 0, bmCount = 0, noteCount = 0;
+      try {
+        for (let i = 0; i < localStorage.length; i++) {
+          const k = localStorage.key(i) || '';
+          if (k.startsWith('lom-pos-')) chCount += Object.keys(JSON.parse(localStorage.getItem(k) || '{}')).length;
+          else if (k.startsWith('lom-bm-')) bmCount += (JSON.parse(localStorage.getItem(k) || '[]')).length;
+          else if (k.startsWith('lom-notes-')) noteCount += (JSON.parse(localStorage.getItem(k) || '[]')).length;
+        }
+      } catch {}
+      const sc = document.getElementById('statChRead');
+      const sb = document.getElementById('statBms');
+      const sn = document.getElementById('statNotes');
+      if (sc) sc.textContent = String(chCount);
+      if (sb) sb.textContent = String(bmCount);
+      if (sn) sn.textContent = String(noteCount);
     } else {
       titleEl.textContent = 'Sign in to Land of Myths';
       subEl.textContent = 'Join discussions across chapters and lore entries.';
@@ -505,6 +528,17 @@ export function syncAuthUI() {
   }
 
   document.dispatchEvent(new CustomEvent('th:auth', { detail: { user } }));
+}
+
+export async function getAuthContext() {
+  const cfg = getCfg();
+  const s = await ensureFreshSession();
+  let role = '';
+  if (s?.user?.id && cfg.enabled) {
+    const p = await loadMyProfile(s.user.id);
+    role = p?.role || '';
+  }
+  return { ...cfg, session: s, role };
 }
 
 export function openAuthModal(mode = 'signin') {
@@ -786,6 +820,48 @@ export function initAuthModal() {
     }
   });
 
+  document.getElementById('profSyncBtn')?.addEventListener('click', async e => {
+    if (!getCfg().enabled) return;
+    const btn = e.currentTarget;
+    btn.disabled = true;
+    btn.textContent = 'Syncing…';
+    try {
+      const s = await ensureFreshSession();
+      if (!s) throw new Error('Please sign in again.');
+      const snapshot = {};
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i) || '';
+        if (k.startsWith('lom-pos-') || k.startsWith('lom-bm-') || k.startsWith('lom-rx-')) {
+          snapshot[k] = localStorage.getItem(k);
+        }
+      }
+      // Merge any existing cloud snapshot keys not present locally
+      const cloud = s.user?.user_metadata?.reader_sync || {};
+      for (const [k, v] of Object.entries(cloud)) {
+        if (!snapshot[k] && typeof v === 'string') {
+          localStorage.setItem(k, v);
+          snapshot[k] = v;
+        }
+      }
+      const r = await sbFetch('/auth/v1/user', {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${s.access_token}` },
+        body: JSON.stringify({ data: { reader_sync: snapshot } })
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.msg || 'Sync failed.');
+      s.user = d;
+      saveSession(s);
+      syncAuthUI();
+      setNotice('Bookmarks & reading progress synced to cloud.', 'ok');
+    } catch (err) {
+      setNotice(err.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = '☁ Sync';
+    }
+  });
+
   document.getElementById('authSignOut')?.addEventListener('click', () => {
     const s = loadSession();
     if (s?.user?.id) delete myProfileCache[s.user.id];
@@ -828,7 +904,7 @@ function renderCommentBodyHtml(rawBody) {
     return '';
   }).trim();
   const safeText = textOnly ? esc(censorObsceneText(textOnly).text) : '';
-  const gifsHtml = gifs.map(u => `<div class="cmt-gif-wrap"><img class="cmt-gif" src="${esc(u)}" alt="Reaction GIF" loading="lazy"></div>`).join('');
+  const gifsHtml = gifs.map(u => `<div class="cmt-gif-wrap"><img class="cmt-gif" src="${esc(u)}" alt="Reaction GIF" loading="lazy" onerror="this.parentElement.innerHTML='<span class=muted style=font-size:.76rem>[GIF unavailable]</span>'"></div>`).join('');
   return `${safeText}${gifsHtml}`;
 }
 
@@ -1030,6 +1106,8 @@ export function mountComments() {
       return;
     }
     const uid = loadSession()?.user?.id || null;
+    const myRole = uid ? (myProfileCache[uid]?.role || '') : '';
+    const isMod = myRole === 'author' || myRole === 'moderator';
     const parents = loadedRows.filter(r => !r.parent_id);
     const repliesByParent = {};
     for (const r of loadedRows) {
@@ -1046,11 +1124,11 @@ export function mountComments() {
       const role = c.author_role && c.author_role !== 'reader' ? `<span class="badge canon">${esc(c.author_role)}</span>` : '';
       const ini = (c.author_name || 'R').charAt(0).toUpperCase();
       const av = c.author_avatar
-        ? `<span class="cmt-av" data-cmt-prof="${esc(c.id)}" title="${esc(c.author_bio || c.author_name)}"><img src="${esc(c.author_avatar)}" alt=""></span>`
+        ? `<span class="cmt-av" data-cmt-prof="${esc(c.id)}" title="${esc(c.author_bio || c.author_name)}"><img src="${esc(c.author_avatar)}" alt="" onerror="this.remove()"></span>`
         : `<span class="cmt-av" data-cmt-prof="${esc(c.id)}" title="${esc(c.author_bio || c.author_name)}">${esc(ini)}</span>`;
       const sp = c.is_spoiler ? '<span class="badge proposed" data-reveal style="cursor:pointer;margin-bottom:6px">Spoiler · click to reveal</span>' : '';
-      const editBtn = uid && c.user_id === uid ? `<button type="button" class="cmt-act" data-cmt-edit="${esc(c.id)}">Edit</button>` : '';
-      const del = uid && c.user_id === uid ? `<button type="button" class="cmt-act" data-cmt-del="${esc(c.id)}">Delete</button>` : '';
+      const editBtn = uid && (c.user_id === uid || isMod) ? `<button type="button" class="cmt-act" data-cmt-edit="${esc(c.id)}">Edit</button>` : '';
+      const del = uid && (c.user_id === uid || isMod) ? `<button type="button" class="cmt-act" data-cmt-del="${esc(c.id)}">Delete</button>` : '';
       const rep = !isReply ? `<button type="button" class="cmt-act" data-cmt-reply="${esc(c.id)}" data-cmt-author="${esc(c.author_name)}">Reply</button>` : '';
       const safeBody = censorObsceneText(c.body).text;
       return `

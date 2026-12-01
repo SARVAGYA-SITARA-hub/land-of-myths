@@ -42,6 +42,23 @@ const DOORS = [
   }
 ];
 
+const TIMELINE_BEATS = [
+  { ch: 1, pov: 'Shishya', title: 'Awakening & The Fleeing Boy', note: 'Warped skies, two suns, and an uncanny meeting.' },
+  { ch: 2, pov: 'Sesha', title: 'The Mountain Shrine Ritual', note: 'Incense, Stone Dragon, and a lone flute note.' },
+  { ch: 3, pov: 'Karan', title: 'Arrest & Descent to Narak', note: 'Condemned for stolen bread; dragged into chains.' },
+  { ch: 4, pov: 'Shishya', title: 'The Burning Village · OBJECTIVE COMPLETE', note: 'Protects the boy from raiders; world dissolves in light.' },
+  { ch: 6, pov: 'Karan', title: 'Defiance at the Narak Altar', note: '"A father who cannot give bread has no right to be called a father."' },
+  { ch: 8, pov: 'Sesha', title: 'Aurora Over the Temple', note: 'Senses a cosmic shift when Shishya arrives in the real world.' },
+  { ch: 12, pov: 'Karan', title: 'Trial Before the Underworld Judge', note: 'Breaks chains; hints of divine conspiracy.' },
+  { ch: 13, pov: 'Shishya + Sesha', title: 'Entwined Dreams', note: 'Flames and flute echoes cross between worlds.' },
+  { ch: 15, pov: 'All Three', title: 'Eclipse Convergence', note: 'Celestial omen brings Shishya, Sesha, and Karan together.' }
+];
+
+const OST_TRACKS = [
+  { id: 'first-sage', title: 'First Sage (Theme I)', src: 'assets/sevendoors/audio/first-sage.mp3' },
+  { id: 'undivine', title: 'Undivine (Narak Motif)', src: 'assets/sevendoors/audio/undivine.mp3' }
+];
+
 export async function renderFranchise() {
   const lib = await getLibrary();
   const book = lib.books.find(b => b.key === 'childofthemoon');
@@ -170,6 +187,35 @@ export async function renderFranchise() {
           <div class="fr-door-detail" id="frDoorDetail"></div>
         </div>
       </section>
+
+      <section class="sec" style="padding-bottom:14px">
+        <div class="sec-head">
+          <h2>Ambient Franchise OST</h2>
+          <span class="count">Optional reading soundtrack (paused by default)</span>
+        </div>
+        <div class="panel fr-ost-box">
+          <div class="fr-ost-tracks" id="frOstTracks">
+            ${OST_TRACKS.map((tr, idx) => `
+              <button type="button" class="pill-btn${idx === 0 ? ' on' : ''}" data-ost-src="${esc(tr.src)}">♪ ${esc(tr.title)}</button>
+            `).join('')}
+          </div>
+          <audio id="frOstAudio" controls preload="none" src="${esc(OST_TRACKS[0].src)}" style="width:100%;max-width:420px;height:36px"></audio>
+        </div>
+      </section>
+
+      <section class="sec">
+        <div class="sec-head">
+          <h2>3-POV Convergence Timeline</h2>
+          <span class="count">Spoiler-shielded up to Chapter <strong id="frTlVal">4</strong></span>
+        </div>
+        <div class="panel fr-tl-box">
+          <div class="fr-tl-ctl">
+            <label for="frTlSlider">Reveal story beats up to Chapter:</label>
+            <input type="range" id="frTlSlider" min="1" max="15" value="4">
+          </div>
+          <div class="fr-tl-grid" id="frTlGrid"></div>
+        </div>
+      </section>
     </div>
   `;
 
@@ -196,4 +242,38 @@ export async function renderFranchise() {
     activeDoor = Number(btn.getAttribute('data-door-n'));
     renderDoor();
   });
+
+  // OST switcher
+  const audioEl = document.getElementById('frOstAudio');
+  document.getElementById('frOstTracks')?.addEventListener('click', e => {
+    const b = e.target.closest('[data-ost-src]');
+    if (!b || !audioEl) return;
+    document.querySelectorAll('#frOstTracks [data-ost-src]').forEach(x => x.classList.toggle('on', x === b));
+    audioEl.src = b.getAttribute('data-ost-src');
+    audioEl.play().catch(() => {});
+  });
+
+  // Spoiler-Shielded 3-POV Timeline
+  const tlSlider = document.getElementById('frTlSlider');
+  const tlVal = document.getElementById('frTlVal');
+  const tlGrid = document.getElementById('frTlGrid');
+  function renderTimeline(maxCh) {
+    if (tlVal) tlVal.textContent = String(maxCh);
+    if (!tlGrid) return;
+    tlGrid.innerHTML = TIMELINE_BEATS.map(b => {
+      const locked = b.ch > maxCh;
+      return `
+        <div class="fr-tl-item${locked ? ' locked' : ''}">
+          <div class="fr-tl-top">
+            <span class="badge">${esc(b.pov)}</span>
+            <small>Ch. ${b.ch}</small>
+          </div>
+          <strong>${locked ? 'Spoiler Shielded — Advance Slider' : esc(b.title)}</strong>
+          <p>${locked ? 'Hidden until Chapter ' + b.ch + ' is unlocked.' : esc(b.note)}</p>
+        </div>
+      `;
+    }).join('');
+  }
+  renderTimeline(Number(tlSlider?.value || 4));
+  tlSlider?.addEventListener('input', () => renderTimeline(Number(tlSlider.value)));
 }

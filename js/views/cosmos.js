@@ -1,7 +1,7 @@
 // Cosmos & Orbital Satellite Viewpoint — Interactive 4-World Orrery & Satellite Recon Feed.
 
 import { esc } from '../components.js';
-import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
+import { setWorldTheme, setBreadcrumbs, highlightRail, registerRouteCleanup } from '../router.js';
 
 const WORLDS = [
   {
@@ -546,12 +546,21 @@ export function renderCosmos(initialWorld = '') {
     lastX = e.clientX;
     lastY = e.clientY;
   });
-  window.addEventListener('pointermove', e => {
+  const onMove = e => {
     if (!dragging || mode !== 'satellite') return;
     rotOffset += (e.clientX - lastX) * 0.008;
     tilt = Math.max(-0.5, Math.min(0.6, tilt + (e.clientY - lastY) * 0.004));
     lastX = e.clientX;
     lastY = e.clientY;
+  };
+  const onUp = () => { dragging = false; };
+  window.addEventListener('pointermove', onMove);
+  window.addEventListener('pointerup', onUp);
+
+  registerRouteCleanup(() => {
+    if (cosmosRaf) { cancelAnimationFrame(cosmosRaf); cosmosRaf = null; }
+    window.removeEventListener('resize', resizeCanvas);
+    window.removeEventListener('pointermove', onMove);
+    window.removeEventListener('pointerup', onUp);
   });
-  window.addEventListener('pointerup', () => { dragging = false; });
 }

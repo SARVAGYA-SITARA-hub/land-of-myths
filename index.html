@@ -100,6 +100,7 @@
       <a href="#/lore/chronicles" class="ri" data-route="lore" title="Lore Codex"><span class="ic">✦</span><span class="tx">Lore Codex</span></a>
       <a href="#/about" class="ri" data-route="about" title="About"><span class="ic">○</span><span class="tx">About</span></a>
       <a href="#/rights" class="ri" data-route="rights" title="Rights"><span class="ic">§</span><span class="tx">Rights</span></a>
+      <a href="#/admin" class="ri" id="railAdminLink" data-route="admin" title="Author Command Center" hidden><span class="ic">⚙</span><span class="tx">Author Desk</span></a>
     </nav>
 
     <div class="rail-foot">
@@ -314,6 +315,12 @@
           <button type="button" class="btn-sm ghost" id="profAvatarPick">Upload photo</button>
           <button type="button" class="btn-sm ghost" id="profAvatarRemove" hidden>Remove photo</button>
           <span class="muted" style="font-size:.76rem">JPG, PNG or WebP (max 2 MB)</span>
+        </div>
+        <div class="prof-stats" id="profStats">
+          <div><strong id="statChRead">0</strong><span>Chapters Read</span></div>
+          <div><strong id="statBms">0</strong><span>Bookmarks</span></div>
+          <div><strong id="statNotes">0</strong><span>Notes</span></div>
+          <button type="button" class="btn-sm ghost" id="profSyncBtn" title="Sync reading progress & bookmarks across devices">☁ Sync</button>
         </div>
         <form class="auth-form" id="profForm">
           <label class="auth-field">

@@ -34,7 +34,17 @@ export function highlightRail(routeKey) {
   });
 }
 
+let routeCleanup = null;
+
+export function registerRouteCleanup(fn) {
+  routeCleanup = typeof fn === 'function' ? fn : null;
+}
+
 export async function dispatchRoute() {
+  if (routeCleanup) {
+    try { routeCleanup(); } catch {}
+    routeCleanup = null;
+  }
   hideLorePeek();
   // Clean up focus mode & reading progress bar unless reader re-enables them
   document.getElementById('readProgBar')?.classList.remove('visible');
@@ -57,12 +67,48 @@ export async function dispatchRoute() {
   for (const r of routes) {
     const m = path.match(r.pattern);
     if (m) {
-      await r.handler(m.slice(1));
-      window.scrollTo({ top: 0, behavior: 'instant' });
+      try {
+        await r.handler(m.slice(1));
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      } catch (err) {
+        console.error('Route error:', err);
+        const main = document.getElementById('appMain');
+        if (main) {
+          main.innerHTML = `
+            <div class="wrap" style="padding:48px 24px;max-width:640px">
+              <div class="panel" style="padding:26px">
+                <div class="eyebrow" style="margin-bottom:6px">Archive Notice</div>
+                <h1 class="display" style="font-size:1.65rem;margin:0 0 10px">Could not load this view</h1>
+                <p style="color:var(--dim);margin:0 0 18px">A network or data error interrupted loading. Please check your connection and try again.</p>
+                <div style="display:flex;gap:10px;flex-wrap:wrap">
+                  <button type="button" class="btn primary" id="routeRetryBtn">Retry</button>
+                  <a class="btn ghost" href="#/">Return Home</a>
+                </div>
+              </div>
+            </div>
+          `;
+          document.getElementById('routeRetryBtn')?.addEventListener('click', () => dispatchRoute());
+        }
+      }
       return;
     }
   }
 
-  // Fallback to home
-  location.hash = '#/';
+  // Fallback 404 view
+  const main = document.getElementById('appMain');
+  if (main) {
+    setWorldTheme('site');
+    setBreadcrumbs([{ label: 'Land of Myths', href: '#/' }, { label: 'Not Found' }]);
+    document.title = 'Page Not Found — Land of Myths';
+    main.innerHTML = `
+      <div class="wrap" style="padding:48px 24px;max-width:640px">
+        <div class="panel" style="padding:26px">
+          <div class="eyebrow" style="margin-bottom:6px">404</div>
+          <h1 class="display" style="font-size:1.65rem;margin:0 0 10px">Page not found in the Archive</h1>
+          <p style="color:var(--dim);margin:0 0 18px">The requested chapter, world, or dossier could not be located.</p>
+          <a class="btn primary" href="#/">Return to Library</a>
+        </div>
+      </div>
+    `;
+  }
 }

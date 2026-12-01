@@ -159,6 +159,17 @@ export async function renderReader(bookKey, chParam) {
         </div>
       </nav>
 
+      <!-- 1-Tap Chapter Reactions -->
+      <section class="panel ch-reactions" id="chReactions" aria-label="Chapter reactions">
+        <span class="ch-rx-lbl">How did this chapter hit?</span>
+        <div class="ch-rx-row">
+          <button type="button" class="pill-btn ch-rx-btn" data-rx="peak">🔥 Peak <b data-rxc="peak">0</b></button>
+          <button type="button" class="pill-btn ch-rx-btn" data-rx="twist">🤯 Plot Twist <b data-rxc="twist">0</b></button>
+          <button type="button" class="pill-btn ch-rx-btn" data-rx="heart">💔 Heartbreak <b data-rxc="heart">0</b></button>
+          <button type="button" class="pill-btn ch-rx-btn" data-rx="chills">🥶 Chills <b data-rxc="chills">0</b></button>
+        </div>
+      </section>
+
       <!-- Interactive Reader Marginalia -->
       <section class="panel margin-notes-box" aria-label="Personal reading notes">
         <div style="display:flex;align-items:baseline;justify-content:space-between;gap:12px">
@@ -222,6 +233,29 @@ export async function renderReader(bookKey, chParam) {
 
   const sheetEl = document.getElementById('readerSheet');
   applyTypography(sheetEl, typo);
+
+  // 1-Tap Chapter Reactions
+  const rxKey = `lom-rx-${bookKey}-${ch.n}`;
+  let rxPicked = {};
+  try { rxPicked = JSON.parse(localStorage.getItem(rxKey) || '{}'); } catch {}
+  function syncReactions() {
+    document.querySelectorAll('#chReactions [data-rx]').forEach(btn => {
+      const k = btn.getAttribute('data-rx');
+      const on = !!rxPicked[k];
+      btn.classList.toggle('on', on);
+      const b = btn.querySelector('[data-rxc]');
+      if (b) b.textContent = on ? '1' : '0';
+    });
+  }
+  syncReactions();
+  document.getElementById('chReactions')?.addEventListener('click', e => {
+    const btn = e.target.closest('[data-rx]');
+    if (!btn) return;
+    const k = btn.getAttribute('data-rx');
+    rxPicked[k] = !rxPicked[k];
+    try { localStorage.setItem(rxKey, JSON.stringify(rxPicked)); } catch {}
+    syncReactions();
+  });
 
   // Surface switcher
   document.getElementById('sheetSwitch')?.addEventListener('click', e => {
