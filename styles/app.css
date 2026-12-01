@@ -1752,3 +1752,4 @@ html[data-persona="error"] .world-card {
   border-color: rgba(231, 129, 148, 0.28);
 }
 .chap-card.is-locked { opacity: 0.6; border-style: dashed; }
+.auth-oauth-row { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }

@@ -45,9 +45,19 @@ export async function renderProfile() {
   const name = prof.display_name || api.displayName(user);
   const bio = prof.bio ?? user.user_metadata?.bio ?? '';
   const avatarUrl = prof.avatar_url || user.user_metadata?.avatar_url || '';
+  const socials = user.user_metadata?.socials || {};
   const role = prof.role || 'reader';
   const ini = name.charAt(0).toUpperCase();
   const isRecovery = sessionStorage.getItem('lom-pw-recovery') === '1';
+
+  const socialHtml = [
+    { key: 'instagram', label: 'Instagram', icon: '📸' },
+    { key: 'github', label: 'GitHub', icon: '⌘' },
+    { key: 'facebook', label: 'Facebook', icon: '📘' },
+    { key: 'spotify', label: 'Spotify', icon: '🎵' }
+  ].filter(sItem => socials[sItem.key]).map(sItem =>
+    `<a class="pill-btn" href="${esc(socials[sItem.key])}" target="_blank" rel="noopener noreferrer">${sItem.icon} ${esc(sItem.label)}</a>`
+  ).join('');
 
   let chCount = 0, bmCount = 0, noteCount = 0;
   const lvl = getReaderLevel();
@@ -68,6 +78,7 @@ export async function renderProfile() {
           </div>
           <div class="muted" style="font-size:.86rem;margin-top:4px">${esc(user.email || '')}</div>
           <p id="pgBioPreview" style="margin:10px 0 0;color:var(--ink-2);font-size:.94rem;line-height:1.55" ${bio ? '' : 'hidden'}>${esc(bio)}</p>
+          <div id="pgSocialBadges" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px" ${socialHtml ? '' : 'hidden'}>${socialHtml}</div>
           <div class="prof-pfp-row" style="margin-top:14px">
             <input type="file" id="pgAvatarFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
             <button type="button" class="btn-sm primary" id="pgAvatarPick">Upload Profile Picture</button>
@@ -100,6 +111,32 @@ export async function renderProfile() {
               <span class="prof-bio-count" id="pgBioCount">${bio.length} / 300</span>
             </label>
             <button type="submit" class="btn primary" id="pgSaveBtn">Save Profile</button>
+          </form>
+        </section>
+
+        <section class="panel" style="padding:22px">
+          <div class="sec-head" style="margin-bottom:14px">
+            <h2 style="font-size:1.25rem">Connected Socials</h2>
+            <span class="count">Instagram · GitHub · Facebook · Spotify</span>
+          </div>
+          <form class="auth-form" id="pgSocialForm">
+            <label class="auth-field">
+              <span>📸 Instagram (@handle or URL)</span>
+              <input type="text" id="pgSocIg" value="${esc(socials.instagram || '')}" placeholder="https://instagram.com/yourhandle or @yourhandle">
+            </label>
+            <label class="auth-field">
+              <span>⌘ GitHub (@username or URL)</span>
+              <input type="text" id="pgSocGh" value="${esc(socials.github || '')}" placeholder="https://github.com/username or @username">
+            </label>
+            <label class="auth-field">
+              <span>📘 Facebook (profile URL or handle)</span>
+              <input type="text" id="pgSocFb" value="${esc(socials.facebook || '')}" placeholder="https://facebook.com/yourprofile">
+            </label>
+            <label class="auth-field">
+              <span>🎵 Spotify (profile URL)</span>
+              <input type="text" id="pgSocSp" value="${esc(socials.spotify || '')}" placeholder="https://open.spotify.com/user/...">
+            </label>
+            <button type="submit" class="btn primary" id="pgSocialBtn">Save Connected Socials</button>
           </form>
         </section>
 
@@ -313,6 +350,56 @@ export async function renderProfile() {
     } finally {
       btn.disabled = false;
       btn.textContent = 'Save Profile';
+    }
+  });
+
+  // Save Connected Socials
+  function normSocialUrl(raw, prefix) {
+    const v = String(raw || '').trim();
+    if (!v) return '';
+    if (/^https?:\/\//i.test(v)) return v;
+    return prefix + v.replace(/^@+/, '');
+  }
+  document.getElementById('pgSocialForm')?.addEventListener('submit', async e => {
+    e.preventDefault();
+    const nextSocials = {
+      instagram: normSocialUrl(document.getElementById('pgSocIg')?.value, 'https://instagram.com/'),
+      github: normSocialUrl(document.getElementById('pgSocGh')?.value, 'https://github.com/'),
+      facebook: normSocialUrl(document.getElementById('pgSocFb')?.value, 'https://facebook.com/'),
+      spotify: normSocialUrl(document.getElementById('pgSocSp')?.value, 'https://open.spotify.com/user/')
+    };
+    const btn = document.getElementById('pgSocialBtn');
+    btn.disabled = true;
+    btn.textContent = 'Saving…';
+    try {
+      const ses = await api.ensureFreshSession();
+      if (!ses) throw new Error('Please sign in again.');
+      const r = await api.sbFetch('/auth/v1/user', {
+        method: 'PUT',
+        headers: { Authorization: `Bearer ${ses.access_token}` },
+        body: JSON.stringify({ data: { socials: nextSocials } })
+      });
+      const d = await r.json();
+      if (!r.ok) throw new Error(d.msg || 'Could not save socials.');
+      ses.user = d;
+      api.saveSession(ses);
+      const badges = [
+        { key: 'instagram', label: 'Instagram', icon: '📸' },
+        { key: 'github', label: 'GitHub', icon: '⌘' },
+        { key: 'facebook', label: 'Facebook', icon: '📘' },
+        { key: 'spotify', label: 'Spotify', icon: '🎵' }
+      ].filter(x => nextSocials[x.key]).map(x =>
+        `<a class="pill-btn" href="${esc(nextSocials[x.key])}" target="_blank" rel="noopener noreferrer">${x.icon} ${esc(x.label)}</a>`
+      ).join('');
+      const wrap = document.getElementById('pgSocialBadges');
+      if (wrap) { wrap.innerHTML = badges; wrap.hidden = !badges; }
+      showNotice('Connected socials saved.', 'ok');
+      toast('Social links updated');
+    } catch (err) {
+      showNotice(err.message, 'err');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Save Connected Socials';
     }
   });
 

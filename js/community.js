@@ -333,15 +333,17 @@ function resizeAvatarToJpegBlob(file, size = 256) {
 
 function detectOAuthProviders() {
   const { enabled } = getCfg();
-  if (!enabled) return Promise.resolve({ github: false, google: false });
+  if (!enabled) return Promise.resolve({ github: false, google: false, facebook: false, spotify: false });
   if (!oauthProvidersPromise) {
     oauthProvidersPromise = sbFetch('/auth/v1/settings')
       .then(r => (r.ok ? r.json() : {}))
       .then(d => ({
         github: !!(d?.external?.github),
-        google: !!(d?.external?.google)
+        google: !!(d?.external?.google),
+        facebook: !!(d?.external?.facebook),
+        spotify: !!(d?.external?.spotify)
       }))
-      .catch(() => ({ github: false, google: false }));
+      .catch(() => ({ github: false, google: false, facebook: false, spotify: false }));
   }
   return oauthProvidersPromise;
 }
@@ -498,12 +500,12 @@ export function syncAuthUI() {
       if (!enabled) {
         setNotice('Reader accounts connect through Supabase. Add your Project URL and public anonKey in config.js (see SUPABASE_SETUP.md) to activate sign-in.');
       } else {
+        oauth.hidden = false;
         detectOAuthProviders().then(ext => {
-          const gh = oauth.querySelector('[data-oauth="github"]');
-          const gg = oauth.querySelector('[data-oauth="google"]');
-          if (gh) gh.hidden = !ext.github;
-          if (gg) gg.hidden = !ext.google;
-          oauth.hidden = !(ext.github || ext.google);
+          ['google', 'github', 'facebook', 'spotify'].forEach(p => {
+            const btn = oauth.querySelector(`[data-oauth="${p}"]`);
+            if (btn) btn.title = ext[p] ? `Continue with ${p}` : `Requires enabling ${p} OAuth in Supabase Dashboard`;
+          });
         });
       }
     }
@@ -710,11 +712,17 @@ export function initAuthModal() {
   });
 
   document.querySelectorAll('[data-oauth]').forEach(btn => {
-    btn.addEventListener('click', () => {
+    btn.addEventListener('click', async () => {
       const { url, enabled } = getCfg();
       if (!enabled) return;
       const prov = btn.getAttribute('data-oauth');
-      const redir = location.href.split('#')[0];
+      const ext = await detectOAuthProviders();
+      if (!ext[prov]) {
+        const label = prov.charAt(0).toUpperCase() + prov.slice(1);
+        setNotice(`${label} sign-in needs ${label} OAuth (Client ID & Secret) enabled in Supabase Dashboard → Authentication → Providers.`, 'err');
+        return;
+      }
+      const redir = `${location.origin}${location.pathname}`;
       location.href = `${url}/auth/v1/authorize?provider=${encodeURIComponent(prov)}&redirect_to=${encodeURIComponent(redir)}`;
     });
   });
