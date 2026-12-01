@@ -1,6 +1,7 @@
 // Full-Page Reader Profile (#/profile) — PFP, Display Name, Bio, Stats, Cloud Sync & Password.
 
 import { esc, toast } from '../components.js';
+import { READER_ROLES, getReaderLevel, getPersonaPref, setPersonaPref } from '../state.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
 import { getProfileHelpers, openAuthModal } from '../community.js';
 
@@ -49,14 +50,9 @@ export async function renderProfile() {
   const isRecovery = sessionStorage.getItem('lom-pw-recovery') === '1';
 
   let chCount = 0, bmCount = 0, noteCount = 0;
-  try {
-    for (let i = 0; i < localStorage.length; i++) {
-      const k = localStorage.key(i) || '';
-      if (k.startsWith('lom-pos-')) chCount += Object.keys(JSON.parse(localStorage.getItem(k) || '{}')).length;
-      else if (k.startsWith('lom-bm-')) bmCount += (JSON.parse(localStorage.getItem(k) || '[]')).length;
-      else if (k.startsWith('lom-notes-')) noteCount += (JSON.parse(localStorage.getItem(k) || '[]')).length;
-    }
-  } catch {}
+  const lvl = getReaderLevel();
+  chCount = lvl.chCount; bmCount = lvl.bmCount; noteCount = lvl.noteCount;
+  const activePersona = getPersonaPref();
 
   main.innerHTML = `
     <div class="wrap profile-wrap">
@@ -110,13 +106,39 @@ export async function renderProfile() {
         <div style="display:flex;flex-direction:column;gap:18px">
           <section class="panel" style="padding:22px">
             <div class="sec-head" style="margin-bottom:14px">
-              <h2 style="font-size:1.25rem">Reading Sanctuary</h2>
+              <h2 style="font-size:1.25rem">Level ${lvl.level} · ${esc(lvl.title)}</h2>
               <button type="button" class="btn-sm ghost" id="pgSyncBtn">☁ Sync Progress</button>
             </div>
-            <div class="prof-stats" style="margin:0;grid-template-columns:repeat(3,1fr)">
+            <div class="lvl-bar-wrap">
+              <div class="lvl-bar-top">
+                <span>${lvl.xp} Total XP</span>
+                <span>${lvl.intoLevel} / ${lvl.nextXp} XP to Lv. ${lvl.level + 1}</span>
+              </div>
+              <div class="desk-track"><i style="width:${lvl.pct}%"></i></div>
+            </div>
+            <div class="prof-stats" style="margin:12px 0 0;grid-template-columns:repeat(3,1fr)">
               <div><strong id="pgStatCh">${chCount}</strong><span>Chapters Read</span></div>
               <div><strong id="pgStatBm">${bmCount}</strong><span>Bookmarks</span></div>
               <div><strong id="pgStatNt">${noteCount}</strong><span>Margin Notes</span></div>
+            </div>
+          </section>
+
+          <section class="panel" style="padding:22px">
+            <div class="sec-head" style="margin-bottom:12px">
+              <h2 style="font-size:1.25rem">Reader Role &amp; Window Font</h2>
+              <span class="count">Each role changes font &amp; perk</span>
+            </div>
+            <div class="role-grid" id="pgRoleGrid">
+              ${READER_ROLES.map(r => `
+                <button type="button" class="role-card${r.key === activePersona ? ' on' : ''}" data-pick-role="${r.key}">
+                  <div class="role-card-top">
+                    <span>${r.icon} <strong>${esc(r.name)}</strong></span>
+                    <small>${esc(r.fontLabel)}</small>
+                  </div>
+                  <div class="role-perk">Perk: ${esc(r.perk)}</div>
+                  <p>${esc(r.desc)}</p>
+                </button>
+              `).join('')}
             </div>
           </section>
 
@@ -159,6 +181,22 @@ export async function renderProfile() {
   const bioCnt = document.getElementById('pgBioCount');
   bioIn?.addEventListener('input', () => {
     if (bioCnt) bioCnt.textContent = `${bioIn.value.length} / 300`;
+  });
+
+  // Reader Role Picker (changes window font + unique feature)
+  document.getElementById('pgRoleGrid')?.addEventListener('click', e => {
+    const card = e.target.closest('[data-pick-role]');
+    if (!card) return;
+    const roleKey = card.getAttribute('data-pick-role');
+    setPersonaPref(roleKey);
+    document.querySelectorAll('#pgRoleGrid [data-pick-role]').forEach(c => {
+      c.classList.toggle('on', c.getAttribute('data-pick-role') === roleKey);
+    });
+    const picked = READER_ROLES.find(r => r.key === roleKey);
+    if (picked) {
+      showNotice(`Role switched to ${picked.name} (${picked.fontLabel}) — Perk active: ${picked.perk}`, 'ok');
+      toast(`${picked.icon} ${picked.name} activated`);
+    }
   });
 
   // Upload PFP

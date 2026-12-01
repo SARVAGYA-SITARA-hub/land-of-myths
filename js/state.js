@@ -233,3 +233,87 @@ export function setSheetPref(val) {
   document.documentElement.setAttribute('data-sheet', val);
   try { localStorage.setItem('lom-sheet', val); } catch {}
 }
+
+// Reader Roles (Archetypes) & Level System
+export const READER_ROLES = [
+  {
+    key: 'archivist',
+    name: 'Archivist',
+    icon: '📜',
+    fontLabel: 'Classic Manuscript Serif',
+    perk: 'Citation Copier',
+    desc: 'Unlocks a 1-click Copy Citation button inside the Chapter Reader.'
+  },
+  {
+    key: 'seer',
+    name: 'Seer',
+    icon: '👁',
+    fontLabel: 'Crisp Geometric Sans',
+    perk: 'Fate-Thread Sight',
+    desc: 'Reveals live completion % and next-unread chapter badges on Library cards.'
+  },
+  {
+    key: 'shadow',
+    name: 'Shadow',
+    icon: '🗡',
+    fontLabel: 'Noir Terminal Mono',
+    perk: 'Spoiler Veil Piercer',
+    desc: 'Unlocks a 1-click Reveal All Spoilers button in reader discussions.'
+  },
+  {
+    key: 'wayfarer',
+    name: 'Wayfarer',
+    icon: '🧭',
+    fontLabel: 'Editorial Humanist',
+    perk: 'Cosmic Jump Compass',
+    desc: 'Unlocks a Surprise Me (Random Chapter) portal in the topbar & sidebar.'
+  }
+];
+
+export function getPersonaPref() {
+  try {
+    const v = localStorage.getItem('lom-persona');
+    if (READER_ROLES.some(r => r.key === v)) return v;
+  } catch {}
+  return 'seer';
+}
+
+export function setPersonaPref(val) {
+  const safe = READER_ROLES.some(r => r.key === val) ? val : 'seer';
+  document.documentElement.setAttribute('data-persona', safe);
+  try { localStorage.setItem('lom-persona', safe); } catch {}
+  document.dispatchEvent(new CustomEvent('lom-persona-change', { detail: { persona: safe } }));
+  return safe;
+}
+
+export function getReaderStats() {
+  let chCount = 0, bmCount = 0, noteCount = 0, rxCount = 0;
+  try {
+    for (let i = 0; i < localStorage.length; i++) {
+      const k = localStorage.key(i) || '';
+      if (k.startsWith('lom-pos-')) chCount += Object.keys(JSON.parse(localStorage.getItem(k) || '{}')).length;
+      else if (k.startsWith('lom-bm-')) bmCount += (JSON.parse(localStorage.getItem(k) || '[]')).length;
+      else if (k.startsWith('lom-notes-')) {
+        const obj = JSON.parse(localStorage.getItem(k) || '{}');
+        noteCount += Array.isArray(obj) ? obj.length : Object.values(obj).reduce((s, a) => s + (Array.isArray(a) ? a.length : 0), 0);
+      } else if (k.startsWith('lom-rx-')) {
+        const rx = JSON.parse(localStorage.getItem(k) || '{}');
+        rxCount += Object.values(rx).filter(Boolean).length;
+      }
+    }
+  } catch {}
+  return { chCount, bmCount, noteCount, rxCount };
+}
+
+const LEVEL_TITLES = [
+  'Wanderer', 'Scribe', 'Lorekeeper', 'Seer', 'Archivist', 'Ascendant', 'Mythic'
+];
+
+export function getReaderLevel() {
+  const st = getReaderStats();
+  const xp = st.chCount * 25 + st.bmCount * 10 + st.noteCount * 15 + st.rxCount * 5;
+  const level = Math.floor(xp / 100) + 1;
+  const intoLevel = xp % 100;
+  const title = LEVEL_TITLES[Math.min(LEVEL_TITLES.length - 1, level - 1)];
+  return { ...st, xp, level, title, intoLevel, nextXp: 100, pct: intoLevel };
+}

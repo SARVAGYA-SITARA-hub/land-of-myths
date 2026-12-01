@@ -1,6 +1,6 @@
 // Home View — Sanctuary Hero, 3D Interactive Sigil, Four-World Deck, Writing Desk.
 
-import { getLibrary, getMostRecentRead, getBookmarks } from '../state.js';
+import { getLibrary, getMostRecentRead, getBookmarks, getBookPositions, getPersonaPref } from '../state.js';
 import { esc } from '../components.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
 import { newsletterHtml, mountNewsletter } from '../community.js';
@@ -33,8 +33,12 @@ export async function renderHome() {
     </div>
   ` : '';
 
+  const isSeer = getPersonaPref() === 'seer';
   const cardsHtml = mainBooks.map(b => {
     const bms = getBookmarks(b.key).length;
+    const readCount = isSeer ? Object.keys(getBookPositions(b.key)).length : 0;
+    const readPct = isSeer && b.chaptersCount ? Math.round((readCount / b.chaptersCount) * 100) : 0;
+    const seerTag = isSeer && b.chaptersCount ? ` · 👁 ${readPct}%` : '';
     const firstCh = b.chapters.length ? b.chapters[0].n : null;
     const readLink = firstCh !== null ? `#/read/${b.key}/${firstCh}` : `#/book/${b.key}`;
     return `
@@ -53,7 +57,7 @@ export async function renderHome() {
             ${(b.moodTags || []).slice(0, 3).map(t => `<span class="wc-tag">${esc(t)}</span>`).join('')}
           </div>
           <div class="wc-foot">
-            <span>${b.chaptersCount} ch · ${b.words.toLocaleString()} w · ${b.loreCount} lore${bms ? ` · ★ ${bms}` : ''}</span>
+            <span>${b.chaptersCount} ch · ${b.words.toLocaleString()} w · ${b.loreCount} lore${bms ? ` · ★ ${bms}` : ''}${seerTag}</span>
             <div class="wc-actions">
               <a class="btn-sm ghost" href="#/lore/${esc(b.key)}">Codex</a>
               <a class="btn-sm primary" href="${readLink}">${firstCh !== null ? 'Read' : 'Explore'}</a>

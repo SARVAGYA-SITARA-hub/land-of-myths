@@ -1,8 +1,8 @@
 // Application Entrypoint — Wires Router, Canvas, Switches, Shortcuts, and Views.
 
 import { initSkyCanvas } from './canvas.js';
-import { setMotionPref, setSurfacePref, setSheetPref } from './state.js';
-import { initCommandPalette, openCommandPalette, initLorePeek, initLightbox } from './components.js';
+import { setMotionPref, setSurfacePref, setSheetPref, getPersonaPref, setPersonaPref, getLibrary } from './state.js';
+import { initCommandPalette, openCommandPalette, initLorePeek, initLightbox, toast } from './components.js';
 import { initAuthModal } from './community.js';
 import { addRoute, dispatchRoute } from './router.js';
 import { renderHome } from './views/home.js';
@@ -172,12 +172,25 @@ addRoute(/^\/rights$/, () => renderRights());
 addRoute(/^\/profile$/, () => renderProfile());
 
 // Bootstrap
+setPersonaPref(getPersonaPref());
 initSkyCanvas();
 initShellPreferences();
 initCommandPalette();
 initLorePeek();
 initLightbox();
 initAuthModal();
+
+document.getElementById('wayfarerJumpBtn')?.addEventListener('click', async () => {
+  try {
+    const lib = await getLibrary();
+    const readable = (lib.books || []).filter(b => (b.chapters || []).length > 0);
+    if (!readable.length) return;
+    const book = readable[Math.floor(Math.random() * readable.length)];
+    const ch = book.chapters[Math.floor(Math.random() * book.chapters.length)];
+    toast(`Wayfarer Jump → ${book.short} Ch. ${ch.n}`);
+    location.hash = `#/read/${book.key}/${ch.n}`;
+  } catch {}
+});
 
 window.addEventListener('hashchange', dispatchRoute);
 dispatchRoute();

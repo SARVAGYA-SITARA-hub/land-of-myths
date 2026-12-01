@@ -81,6 +81,7 @@ export async function renderReader(bookKey, chParam) {
             <button type="button" data-sheet-val="night" class="${currentSheet === 'night' ? 'on' : ''}">Night</button>
           </div>
           <button type="button" class="rt-btn" id="toggleStudioBtn">Aa Studio</button>
+          <button type="button" class="rt-btn archivist-cite-btn" id="archivistCiteBtn" title="Archivist Perk: Copy chapter citation">📜 Cite</button>
           <button type="button" class="rt-btn" id="toggleFocusBtn" title="Focus mode (f)">⛶ Focus</button>
         </div>
       </div>
@@ -219,6 +220,11 @@ export async function renderReader(bookKey, chParam) {
     const mins = Math.max(1, Math.round(words / 220));
     metaPill.textContent = `${mins} min read · ${words.toLocaleString()} words`;
   }
+
+  document.getElementById('archivistCiteBtn')?.addEventListener('click', () => {
+    const cite = `"${ch.title}" — ${bookMeta.title}, Ch. ${ch.n} (${location.href})`;
+    navigator.clipboard?.writeText(cite).then(() => toast('📜 Citation copied'));
+  });
 
   // Floating Scroll-to-Top button for long chapters
   const topBtn = document.createElement('button');

@@ -953,6 +953,7 @@ export function commentsHtml(pageId, bookKey = '', heading = 'Reader Discussion'
           <h2 id="cmtHeading">${esc(heading)} <span class="badge" id="cmtCount">0</span></h2>
         </div>
         <div class="cmt-tools">
+          <button type="button" class="cmt-acct-pill shadow-pierce-btn" id="shadowPierceBtn" title="Shadow Perk: Reveal all spoilers">🗡 Reveal Spoilers</button>
           <div class="cmt-sort" role="group" aria-label="Sort comments">
             <button type="button" class="on" data-cmt-sort="newest">Newest</button>
             <button type="button" data-cmt-sort="top">Top</button>
@@ -1230,6 +1231,12 @@ export function mountComments() {
       wrap.querySelectorAll('[data-cmt-sort]').forEach(b => b.classList.toggle('on', b === btn));
       render();
     });
+  });
+
+  document.getElementById('shadowPierceBtn')?.addEventListener('click', () => {
+    listEl.querySelectorAll('.cmt-body.spoiler-hidden').forEach(el => el.classList.remove('spoiler-hidden'));
+    listEl.querySelectorAll('[data-reveal]').forEach(el => el.remove());
+    toast('🗡 All spoilers revealed');
   });
 
   cForm?.addEventListener('submit', async e => {
