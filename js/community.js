@@ -804,6 +804,34 @@ export function initAuthModal() {
 // ==========================================================================
 // Comments Block HTML + Mounter
 // ==========================================================================
+const CMT_EMOJIS = [
+  '❤️', '🔥', '✨', '😭', '😱', '🤯', '👏', '🫡', '💀', '🥀', '🌙', '⚔️',
+  '😂', '🥹', '😎', '🤔', '😤', '🥺', '😈', '🤫', '👀', '🙏', '💯', '👑',
+  '📖', '📜', '🕯️', '👁️', '🪶', '🩸', '🌌', '⭐', '🌑', '🗝️', '🎭', '⚡'
+];
+
+const CMT_GIFS = [
+  { label: 'Mind Blown', url: 'https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif' },
+  { label: 'Applause', url: 'https://media.giphy.com/media/l3q2XhfQ8oCkm1Ts4/giphy.gif' },
+  { label: 'Shocked', url: 'https://media.giphy.com/media/PUBxelwT57jsQ/giphy.gif' },
+  { label: 'Popcorn', url: 'https://media.giphy.com/media/tFK8urY6XHj2w/giphy.gif' },
+  { label: 'Crying', url: 'https://media.giphy.com/media/d2lcHJTG5Tscg/giphy.gif' },
+  { label: 'Suspicious', url: 'https://media.giphy.com/media/ANbD1CCdA3iI8/giphy.gif' },
+  { label: 'Salute', url: 'https://media.giphy.com/media/l4pMattUYTTM7qpIk/giphy.gif' },
+  { label: 'Plot Twist', url: 'https://media.giphy.com/media/3o7btPCcdNniyf0ArS/giphy.gif' }
+];
+
+function renderCommentBodyHtml(rawBody) {
+  const gifs = [];
+  const textOnly = String(rawBody || '').replace(/\[gif:(https:\/\/[^\s\]]+)\]/gi, (_, u) => {
+    if (gifs.length < 2) gifs.push(u);
+    return '';
+  }).trim();
+  const safeText = textOnly ? esc(censorObsceneText(textOnly).text) : '';
+  const gifsHtml = gifs.map(u => `<div class="cmt-gif-wrap"><img class="cmt-gif" src="${esc(u)}" alt="Reaction GIF" loading="lazy"></div>`).join('');
+  return `${safeText}${gifsHtml}`;
+}
+
 export function commentsHtml(pageId, bookKey = '', heading = 'Reader Discussion') {
   return `
     <section class="cmt-wrap" id="comments" data-page-id="${esc(pageId)}" data-book-key="${esc(bookKey)}" aria-labelledby="cmtHeading">
@@ -832,13 +860,40 @@ export function commentsHtml(pageId, bookKey = '', heading = 'Reader Discussion'
           <button type="button" id="cmtCancelReply" style="background:none;border:0;color:var(--dim);cursor:pointer">&times;</button>
         </div>
         <textarea id="cmtInput" rows="3" maxlength="2000" placeholder="Share a thought, theory, or reaction…"></textarea>
+        <div class="cmt-gif-preview" id="cmtGifPreview" hidden>
+          <img id="cmtGifPreviewImg" src="" alt="Selected GIF">
+          <span id="cmtGifPreviewLbl">GIF attached</span>
+          <button type="button" class="btn-sm ghost" id="cmtGifClear">✕ Remove</button>
+        </div>
         <div class="cmt-compose-foot">
           <label class="cmt-spoiler-chk">
             <input type="checkbox" id="cmtSpoiler">
             <span>Contains spoilers</span>
           </label>
+          <button type="button" class="btn-sm ghost" id="cmtEmojiBtn" title="Insert emoji">😊 Emoji</button>
+          <button type="button" class="btn-sm ghost" id="cmtGifBtn" title="Attach GIF">GIF</button>
           <span class="cmt-char" id="cmtChar">0 / 2000</span>
           <button type="submit" class="btn-sm primary" id="cmtSend">Post comment</button>
+        </div>
+        <div class="cmt-picker" id="cmtEmojiPanel" hidden>
+          <div class="cmt-emoji-grid">
+            ${CMT_EMOJIS.map(em => `<button type="button" class="cmt-emoji-btn" data-emoji="${em}">${em}</button>`).join('')}
+          </div>
+        </div>
+        <div class="cmt-picker" id="cmtGifPanel" hidden>
+          <div class="cmt-gif-bar">
+            <input type="search" id="cmtGifSearch" placeholder="Filter GIFs (e.g. Mind Blown, Crying)…">
+            <input type="url" id="cmtGifUrl" placeholder="Or paste https://… GIF URL">
+            <button type="button" class="btn-sm ghost" id="cmtGifUrlAdd">Attach</button>
+          </div>
+          <div class="cmt-gif-grid" id="cmtGifGrid">
+            ${CMT_GIFS.map(g => `
+              <button type="button" class="cmt-gif-card" data-gif-url="${esc(g.url)}" data-gif-lbl="${esc(g.label)}">
+                <img src="${esc(g.url)}" alt="${esc(g.label)}" loading="lazy">
+                <span>${esc(g.label)}</span>
+              </button>
+            `).join('')}
+          </div>
         </div>
       </form>
 
@@ -874,8 +929,84 @@ export function mountComments() {
   let replyParentId = null;
   let likedIds = {};
   let loadedRows = [];
+  let selectedGif = '';
 
   syncAuthUI();
+
+  const emojiBtn = document.getElementById('cmtEmojiBtn');
+  const gifBtn = document.getElementById('cmtGifBtn');
+  const emojiPanel = document.getElementById('cmtEmojiPanel');
+  const gifPanel = document.getElementById('cmtGifPanel');
+  const gifPreview = document.getElementById('cmtGifPreview');
+  const gifPreviewImg = document.getElementById('cmtGifPreviewImg');
+  const gifPreviewLbl = document.getElementById('cmtGifPreviewLbl');
+  const gifSearch = document.getElementById('cmtGifSearch');
+  const gifUrlIn = document.getElementById('cmtGifUrl');
+
+  function setSelectedGif(url, lbl = 'GIF attached') {
+    selectedGif = url || '';
+    if (gifPreview && gifPreviewImg) {
+      if (selectedGif) {
+        gifPreviewImg.src = selectedGif;
+        if (gifPreviewLbl) gifPreviewLbl.textContent = lbl;
+        gifPreview.hidden = false;
+      } else {
+        gifPreviewImg.removeAttribute('src');
+        gifPreview.hidden = true;
+      }
+    }
+  }
+
+  emojiBtn?.addEventListener('click', () => {
+    const next = emojiPanel.hidden;
+    emojiPanel.hidden = !next;
+    if (gifPanel) gifPanel.hidden = true;
+  });
+  gifBtn?.addEventListener('click', () => {
+    const next = gifPanel.hidden;
+    gifPanel.hidden = !next;
+    if (emojiPanel) emojiPanel.hidden = true;
+  });
+  document.getElementById('cmtGifClear')?.addEventListener('click', () => setSelectedGif(''));
+
+  emojiPanel?.addEventListener('click', e => {
+    const b = e.target.closest('[data-emoji]');
+    if (!b || !cInput) return;
+    const em = b.getAttribute('data-emoji');
+    const start = cInput.selectionStart ?? cInput.value.length;
+    const end = cInput.selectionEnd ?? cInput.value.length;
+    cInput.value = cInput.value.slice(0, start) + em + cInput.value.slice(end);
+    const pos = start + em.length;
+    cInput.focus();
+    cInput.setSelectionRange(pos, pos);
+    if (cChar) cChar.textContent = `${cInput.value.length} / 2000`;
+  });
+
+  gifSearch?.addEventListener('input', () => {
+    const q = gifSearch.value.trim().toLowerCase();
+    document.querySelectorAll('#cmtGifGrid .cmt-gif-card').forEach(card => {
+      const lbl = (card.getAttribute('data-gif-lbl') || '').toLowerCase();
+      card.hidden = !!(q && !lbl.includes(q));
+    });
+  });
+
+  document.getElementById('cmtGifGrid')?.addEventListener('click', e => {
+    const card = e.target.closest('[data-gif-url]');
+    if (!card) return;
+    setSelectedGif(card.getAttribute('data-gif-url'), card.getAttribute('data-gif-lbl') || 'GIF attached');
+    if (gifPanel) gifPanel.hidden = true;
+  });
+
+  document.getElementById('cmtGifUrlAdd')?.addEventListener('click', () => {
+    const raw = (gifUrlIn?.value || '').trim();
+    if (!/^https:\/\/[^\s\]]+$/i.test(raw)) {
+      toast('Enter a valid https:// GIF URL');
+      return;
+    }
+    setSelectedGif(raw, 'Custom GIF');
+    if (gifUrlIn) gifUrlIn.value = '';
+    if (gifPanel) gifPanel.hidden = true;
+  });
 
   cInput?.addEventListener('input', () => {
     if (cChar) cChar.textContent = `${cInput.value.length} / 2000`;
@@ -930,7 +1061,7 @@ export function mountComments() {
             <span class="cmt-time">${esc(fmtDate(c.created_at))}</span>
           </div>
           ${sp}
-          <div class="cmt-body${c.is_spoiler ? ' spoiler-hidden' : ''}">${esc(safeBody)}</div>
+          <div class="cmt-body${c.is_spoiler ? ' spoiler-hidden' : ''}">${renderCommentBodyHtml(c.body)}</div>
           <div class="cmt-actions">
             <button type="button" class="cmt-act${liked ? ' liked' : ''}" data-cmt-like="${esc(c.id)}">♥ ${c.likes_count || 0}</button>
             ${rep}${editBtn}${del}
@@ -991,8 +1122,11 @@ export function mountComments() {
     e.preventDefault();
     if (!enabled) return;
     const rawText = cInput.value.trim();
-    if (!rawText) return;
-    const { text, censored } = censorObsceneText(rawText);
+    if (!rawText && !selectedGif) return;
+    const { text: cleanText, censored } = censorObsceneText(rawText);
+    const body = selectedGif
+      ? (cleanText ? `${cleanText}\n[gif:${selectedGif}]` : `[gif:${selectedGif}]`)
+      : cleanText;
     cSend.disabled = true;
     try {
       const s = await ensureFreshSession();
@@ -1002,13 +1136,16 @@ export function mountComments() {
         headers: { Authorization: `Bearer ${s.access_token}`, Prefer: 'return=representation' },
         body: JSON.stringify({
           page_id: pageId, book_key: bookKey, parent_id: replyParentId || null,
-          user_id: s.user.id, author_name: displayName(s.user), body: text,
+          user_id: s.user.id, author_name: displayName(s.user), body,
           is_spoiler: !!cSpoiler?.checked
         })
       });
       const d = await r.json();
       if (!r.ok) throw new Error(d?.message || 'Could not post comment.');
       cInput.value = '';
+      setSelectedGif('');
+      if (emojiPanel) emojiPanel.hidden = true;
+      if (gifPanel) gifPanel.hidden = true;
       if (cChar) cChar.textContent = '0 / 2000';
       if (cSpoiler) cSpoiler.checked = false;
       replyParentId = null;
