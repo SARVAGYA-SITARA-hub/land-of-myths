@@ -29,6 +29,7 @@ export async function renderAtlas() {
             ${esc(m.title)}
           </button>
         `).join('')}
+        <a class="book-tab" href="#/cosmos" style="margin-left:auto">◎ Orbital Cosmos View →</a>
       </div>
 
       <div class="atlas-stage" id="atlasStage">

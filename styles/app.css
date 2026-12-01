@@ -1402,3 +1402,95 @@ html[data-sheet="paper"] .prose p:first-of-type::first-letter { color: #7a5c28; 
   .gazette-grid { grid-template-columns: 1fr; }
   .gazette-side { border-left: 0; padding-left: 0; border-top: 1px solid var(--line-soft); padding-top: 18px; }
 }
+
+/* ==========================================================================
+   Cosmos & Orbital Satellite Viewpoint
+   ========================================================================== */
+.cosmos-wrap { padding: 28px 24px 56px; max-width: 1120px; }
+.cosmos-head {
+  display: flex; align-items: flex-end; justify-content: space-between;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 16px;
+}
+.cosmos-mode-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+.cosmos-mode-bar .pill-btn.on { border-color: var(--accent); background: var(--accent-soft); color: var(--accent-2); }
+.cosmos-sat-strip {
+  display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px;
+  margin-bottom: 16px;
+}
+.cosmos-sat-pill {
+  display: flex; align-items: center; gap: 10px; padding: 10px 13px;
+  border-radius: 12px; cursor: pointer; text-align: left;
+  background: var(--panel); backdrop-filter: var(--blur); -webkit-backdrop-filter: var(--blur);
+  border: 1px solid var(--line-soft); color: var(--ink-2);
+  transition: border-color .16s, background .16s, transform .16s;
+}
+.cosmos-sat-pill:hover { border-color: var(--line); transform: translateY(-1px); }
+.cosmos-sat-pill.on { border-color: var(--sat-c, var(--accent)); background: var(--accent-soft); }
+.cosmos-sat-pill small { display: block; font-size: 0.64rem; letter-spacing: 0.1em; color: var(--dim); text-transform: uppercase; }
+.cosmos-sat-pill strong { font-size: 0.86rem; color: var(--fg); }
+.sat-dot {
+  width: 10px; height: 10px; border-radius: 50%; flex: none;
+  background: var(--sat-c, var(--accent)); box-shadow: 0 0 10px var(--sat-c, var(--accent));
+}
+
+.cosmos-stage {
+  position: relative; height: 470px; overflow: hidden;
+  background: radial-gradient(circle at 50% 45%, rgba(18, 26, 44, 0.55), rgba(5, 7, 12, 0.92));
+}
+.cosmos-canvas { width: 100%; height: 100%; display: block; cursor: grab; }
+.cosmos-canvas:active { cursor: grabbing; }
+
+.cosmos-hud-top {
+  position: absolute; top: 14px; left: 16px; right: 16px;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+  pointer-events: none;
+}
+.cosmos-telemetry { font-family: var(--font-mono); font-size: 0.72rem; color: var(--dim); }
+.cosmos-hud-controls {
+  position: absolute; bottom: 14px; left: 16px; right: 16px;
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+}
+.cosmos-reticle {
+  position: absolute; inset: 18px; pointer-events: none;
+}
+.reticle-corner {
+  position: absolute; width: 18px; height: 18px; border-color: rgba(255,255,255,0.22); border-style: solid;
+}
+.reticle-corner.tl { top: 0; left: 0; border-width: 1.5px 0 0 1.5px; }
+.reticle-corner.tr { top: 0; right: 0; border-width: 1.5px 1.5px 0 0; }
+.reticle-corner.bl { bottom: 0; left: 0; border-width: 0 0 1.5px 1.5px; }
+.reticle-corner.br { bottom: 0; right: 0; border-width: 0 1.5px 1.5px 0; }
+
+.cosmos-pins-layer { position: absolute; inset: 0; pointer-events: none; }
+.cosmos-pin {
+  position: absolute; transform: translate(-50%, -50%); pointer-events: auto;
+  display: inline-flex; align-items: center; gap: 6px; padding: 4px 9px; border-radius: 999px;
+  background: rgba(8, 11, 18, 0.78); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); color: var(--fg); font-size: 0.72rem; cursor: pointer;
+  white-space: nowrap; transition: transform .15s, border-color .15s, background .15s;
+}
+.cosmos-pin:hover, .cosmos-pin.on {
+  transform: translate(-50%, -50%) scale(1.06);
+  border-color: var(--accent-2); background: var(--accent-soft); color: var(--accent-2);
+}
+.cpin-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-2); box-shadow: 0 0 6px var(--accent-2); }
+
+.cosmos-dossier { margin-top: 16px; padding: 18px 22px; }
+.cosmos-dos-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.cosmos-mini-card {
+  display: flex; align-items: center; gap: 12px; padding: 11px 14px; border-radius: 10px;
+  background: rgba(255,255,255,0.03); border: 1px solid var(--line-soft);
+  color: var(--fg); text-align: left; cursor: pointer; transition: border-color .15s, background .15s;
+}
+.cosmos-mini-card:hover { border-color: var(--line); background: var(--panel-hover); }
+.cosmos-mini-card small { display: block; font-size: 0.73rem; color: var(--dim); }
+.cosmos-go { margin-left: auto; font-size: 0.78rem; color: var(--accent-2); font-weight: 600; }
+.cosmos-dos-sat { display: flex; align-items: center; justify-content: space-between; gap: 18px; flex-wrap: wrap; }
+
+@media (max-width: 900px) {
+  .cosmos-sat-strip, .cosmos-dos-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .cosmos-stage { height: 390px; }
+}
+@media (max-width: 600px) {
+  .cosmos-sat-strip, .cosmos-dos-grid { grid-template-columns: 1fr; }
+}
