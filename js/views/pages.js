@@ -137,7 +137,7 @@ export async function renderAbout() {
           <p style="color:var(--ink-2)">Four serials, each with its own cosmology. They are deliberately kept apart — no shared universe, no crossover, no reading order beyond what you feel like today. A power system in one book is not a rule in another.</p>
           <p style="color:var(--ink-2)">Everything here is published as it is written. Each book is written beside its own master bible — the private vault where names, dates, and rules are kept straight. The public Codex entries here are drawn from those bibles, filtered to avoid spoiling unrevealed twists.</p>
           <h3>Elsewhere</h3>
-          <p><a href="${esc(lib.site.discordUrl)}" target="_blank" rel="noopener noreferrer">◈ Nakshatra on Discord</a> · <a href="https://www.linkedin.com/in/sohham-sarswat-b65631453/" target="_blank" rel="noopener noreferrer">in Author on LinkedIn</a> · <a href="feed.xml" target="_blank" rel="noopener">RSS / Atom Feed</a></p>
+          <p><a href="${esc(lib.site.discordUrl)}" target="_blank" rel="noopener noreferrer">◈ Nakshatra on Discord</a> · <a href="https://www.linkedin.com/in/sohham-sarswat-b24707327/" target="_blank" rel="noopener noreferrer">in Author on LinkedIn</a> · <a href="feed.xml" target="_blank" rel="noopener">RSS / Atom Feed</a></p>
         </div>
 
         <aside class="panel" style="padding:24px 26px">
@@ -147,7 +147,7 @@ export async function renderAbout() {
           </ul>
           <hr style="border:0;border-top:1px solid var(--line-soft);margin:18px 0">
           <div class="eyebrow">Follow Along</div>
-          <p style="font-size:.86rem;color:var(--dim);margin:0">There is nothing to buy. Use the <a href="feed.xml" target="_blank" rel="noopener">Atom feed</a> in any RSS reader, connect on <a href="https://www.linkedin.com/in/sohham-sarswat-b65631453/" target="_blank" rel="noopener noreferrer">LinkedIn</a>, or join <a href="${esc(lib.site.discordUrl)}" target="_blank" rel="noopener noreferrer">Discord</a> to discuss theories.</p>
+          <p style="font-size:.86rem;color:var(--dim);margin:0">There is nothing to buy. Use the <a href="feed.xml" target="_blank" rel="noopener">Atom feed</a> in any RSS reader, connect on <a href="https://www.linkedin.com/in/sohham-sarswat-b24707327/" target="_blank" rel="noopener noreferrer">LinkedIn</a>, or join <a href="${esc(lib.site.discordUrl)}" target="_blank" rel="noopener noreferrer">Discord</a> to discuss theories.</p>
         </aside>
       </div>
       ${newsletterHtml('all', 'Subscribe to New Chapter Dispatches')}
