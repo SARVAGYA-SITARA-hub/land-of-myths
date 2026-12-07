@@ -6,7 +6,7 @@ import {
   getBookmarks, toggleBookmark, getMarginNotes, addMarginNote, deleteMarginNote,
   getTypoPrefs, saveTypoPrefs, setSheetPref, isChapterUnlocked
 } from '../state.js';
-import { esc, toast, showLorePeek } from '../components.js';
+import { esc, toast, showLorePeek, openLightbox } from '../components.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
 import { commentsHtml, mountComments } from '../community.js';
 
@@ -107,6 +107,7 @@ export async function renderReader(bookKey, chParam) {
           </div>
           <button type="button" class="rt-btn" id="toggleStudioBtn">Aa Studio</button>
           <button type="button" class="rt-btn archivist-cite-btn" id="archivistCiteBtn" title="Archivist Perk: Copy chapter citation">📜 Cite</button>
+          <button type="button" class="rt-btn" id="shareChapBtn" title="Share this chapter">↗ Share</button>
           <button type="button" class="rt-btn" id="toggleFocusBtn" title="Focus mode (f)">⛶ Focus</button>
         </div>
       </div>
@@ -228,15 +229,42 @@ export async function renderReader(bookKey, chParam) {
     </aside>
   `;
 
-  // Prevent drop cap when first paragraph starts with '[' or '"'
+  // Prevent drop cap when first paragraph starts with quotes, brackets, or em-dash
   const proseEl = document.getElementById('readerProse');
   const firstP = proseEl?.querySelector('p');
   if (firstP) {
     const txt = firstP.textContent.trim();
-    if (txt.startsWith('[') || txt.startsWith('"') || txt.startsWith('“')) {
+    if (/^[[\]"“”'‘’—(]/.test(txt)) {
       firstP.classList.add('no-drop');
     }
   }
+
+  // Click any chapter illustration to inspect in full-screen lightbox
+  const chapImgs = [...document.querySelectorAll('#readerSheet .reader-illus img, #readerSheet .prose-illus img')];
+  if (chapImgs.length) {
+    const plates = chapImgs.map(img => ({
+      src: img.getAttribute('src'),
+      alt: img.getAttribute('alt') || ch.title,
+      caption: img.closest('figure')?.querySelector('figcaption')?.textContent?.trim() || img.getAttribute('alt') || ch.title,
+      bookTitle: bookMeta.short
+    }));
+    chapImgs.forEach((img, i) => {
+      img.style.cursor = 'zoom-in';
+      img.addEventListener('click', () => openLightbox(plates, i));
+    });
+  }
+
+  document.getElementById('shareChapBtn')?.addEventListener('click', async () => {
+    const shareData = {
+      title: `${ch.title} — ${bookMeta.short}`,
+      text: `Read Chapter ${ch.n} of ${bookMeta.title} on Land of Myths`,
+      url: location.href
+    };
+    if (navigator.share) {
+      try { await navigator.share(shareData); return; } catch {}
+    }
+    navigator.clipboard?.writeText(location.href).then(() => toast('Chapter link copied'));
+  });
 
   // Word count & estimated reading time pill
   const metaPill = document.getElementById('readMetaPill');

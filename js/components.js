@@ -43,10 +43,17 @@ const QUICK_ACTIONS = [
   { t: 'Rights & Permissions', k: 'Action · Legal', r: '#/rights', s: 'Copyright & fan-work guidelines' }
 ];
 
+function normSearchText(s) {
+  return String(s || '')
+    .toLowerCase()
+    .replace(/[\u201c\u201d]/g, '"')
+    .replace(/[\u2018\u2019]/g, "'");
+}
+
 function renderCmdResults(q) {
   const listEl = document.getElementById('cmdResults');
   if (!listEl) return;
-  const needle = q.trim().toLowerCase();
+  const needle = normSearchText(q.trim());
 
   getSearchIndex().then(index => {
     let pool = [];
@@ -67,9 +74,9 @@ function renderCmdResults(q) {
     } else {
       const scored = [];
       for (const item of pool) {
-        const tLow = item.t.toLowerCase();
-        const sLow = (item.s || '').toLowerCase();
-        const kLow = (item.k || '').toLowerCase();
+        const tLow = normSearchText(item.t);
+        const sLow = normSearchText(item.s);
+        const kLow = normSearchText(item.k);
         let score = 0;
         if (tLow.startsWith(needle)) score += 100;
         else if (tLow.includes(needle)) score += 60;

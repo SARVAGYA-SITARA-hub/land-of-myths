@@ -51,9 +51,26 @@ function htmlToEditableText(html) {
   return parts.join('\n\n');
 }
 
+function escProse(str) {
+  return String(str ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
+function toSmartTypography(text) {
+  return String(text || '')
+    .replace(/---/g, '—')
+    .replace(/--/g, '—')
+    .replace(/(^|[\s(\[—])"(?=\S)/g, '$1“')
+    .replace(/"/g, '”')
+    .replace(/(^|[\s(\[—“])'(?=\S)/g, '$1‘')
+    .replace(/'/g, '’');
+}
+
 function editableTextToHtml(raw) {
   const blocks = String(raw || '').split(/\n\s*\n/).map(b => b.trim()).filter(Boolean);
-  const inlineFmt = s => esc(s)
+  const inlineFmt = s => escProse(s)
     .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
   return blocks.map(b => {
@@ -62,10 +79,13 @@ function editableTextToHtml(raw) {
     if (imgMatch && isSafeImgSrc(imgMatch[2])) {
       const cap = imgMatch[1].trim();
       const src = esc(imgMatch[2].trim());
-      return `<figure class="prose-illus"><img src="${src}" alt="${esc(cap || 'Chapter illustration')}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
+      return `<figure class="prose-illus"><img src="${src}" alt="${esc(cap || 'Chapter illustration')}" loading="lazy">${cap ? `<figcaption>${escProse(cap)}</figcaption>` : ''}</figure>`;
     }
     if (b.startsWith('## ')) return `<h2>${inlineFmt(b.slice(3))}</h2>`;
-    if (b.startsWith('> ')) return `<blockquote><p>${inlineFmt(b.slice(2))}</p></blockquote>`;
+    if (b.startsWith('> ')) {
+      const qBody = b.split('\n').map(l => l.replace(/^>\s?/, '')).join('\n');
+      return `<blockquote><p>${inlineFmt(qBody).replace(/\n/g, '<br>')}</p></blockquote>`;
+    }
     return `<p>${inlineFmt(b).replace(/\n/g, '<br>')}</p>`;
   }).join('');
 }
@@ -164,6 +184,9 @@ export async function renderAdmin() {
           <button type="button" class="btn-sm ghost" data-fmt="quote" title="Blockquote">❝ Quote</button>
           <button type="button" class="btn-sm ghost" data-fmt="heading" title="Section heading">H2</button>
           <button type="button" class="btn-sm ghost" data-fmt="break" title="Scene break">*** Break</button>
+          <button type="button" class="btn-sm ghost" id="admSmartQuotesBtn" title="Convert straight quotes &amp; -- to curly quotes &amp; em-dashes">“ ” Smart Quotes</button>
+          <input type="file" id="admImportFile" accept=".txt,.md,.markdown,text/plain,text/markdown" hidden>
+          <button type="button" class="btn-sm ghost" id="admImportBtn" title="Import chapter text from .txt or .md file">📄 Import .txt/.md</button>
           <input type="file" id="admInlineImgFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
           <button type="button" class="btn-sm ghost" id="admInlineImgBtn" title="Upload &amp; insert inline illustration at cursor">🖼+ Inline Art</button>
           <button type="button" class="btn-sm ghost" id="admPreviewBtn" style="margin-left:auto">👁 Preview</button>
@@ -245,6 +268,7 @@ export async function renderAdmin() {
             <input type="text" id="admGazDate" placeholder="Dateline" required>
           </div>
           <input type="text" id="admGazHead" placeholder="Parody headline…" required>
+          <input type="text" id="admGazQuote" placeholder="Optional pull quote…">
           <textarea id="admGazBody" rows="3" placeholder="Lead story paragraph…" required></textarea>
           <button type="submit" class="btn-sm primary">Copy Issue JSON</button>
         </form>
@@ -295,10 +319,33 @@ export async function renderAdmin() {
     }
   }
 
-  function updateEditorStats() {
-    const words = (chBodyIn.value || '').trim().split(/\s+/).filter(Boolean).length;
+  function draftKey(bookKey, chVal) {
+    return `lom-adm-draft-${bookKey}-${chVal}`;
+  }
+
+  function saveDraft() {
+    try {
+      const key = draftKey(bookSel.value, chSel.value);
+      localStorage.setItem(key, JSON.stringify({
+        num: chNumIn.value,
+        title: chTitleIn.value,
+        adv: !!chAdvIn?.checked,
+        body: chBodyIn.value,
+        illus: currentIllustrationUrl,
+        at: Date.now()
+      }));
+    } catch {}
+  }
+
+  function clearDraft(bookKey = bookSel.value, chVal = chSel.value) {
+    try { localStorage.removeItem(draftKey(bookKey, chVal)); } catch {}
+  }
+
+  function updateEditorStats(draftNote = '') {
+    const raw = chBodyIn.value || '';
+    const words = raw.trim().split(/\s+/).filter(Boolean).length;
     const mins = Math.max(1, Math.round(words / 220));
-    chStats.textContent = `${words.toLocaleString()} words · ~${mins} min read`;
+    chStats.textContent = `${words.toLocaleString()} words · ${raw.length.toLocaleString()} chars · ~${mins} min read${draftNote ? ` · ${draftNote}` : ''}`;
     return { words, mins };
   }
 
@@ -334,15 +381,65 @@ export async function renderAdmin() {
         openReaderA.href = `#/read/${bookKey}/${ch.n}`;
       }
     }
+    let note = '';
+    try {
+      const saved = JSON.parse(localStorage.getItem(draftKey(bookKey, val)) || 'null');
+      if (saved && (saved.body || saved.title)) {
+        chNumIn.value = saved.num ?? chNumIn.value;
+        chTitleIn.value = saved.title ?? chTitleIn.value;
+        if (chAdvIn && typeof saved.adv === 'boolean') chAdvIn.checked = saved.adv;
+        chBodyIn.value = saved.body ?? chBodyIn.value;
+        if (saved.illus !== undefined) setIllus(saved.illus);
+        note = 'Draft restored';
+      }
+    } catch {}
     if (previewMode) {
       chPreview.innerHTML = editableTextToHtml(chBodyIn.value);
     }
-    updateEditorStats();
+    updateEditorStats(note);
   }
 
   bookSel.addEventListener('change', () => loadBookForStudio(bookSel.value));
   chSel.addEventListener('change', () => loadChapterIntoEditor(chSel.value));
-  chBodyIn.addEventListener('input', updateEditorStats);
+  const onEditorInput = () => { saveDraft(); updateEditorStats('Draft saved'); };
+  chBodyIn.addEventListener('input', onEditorInput);
+  chTitleIn.addEventListener('input', onEditorInput);
+  chNumIn.addEventListener('input', onEditorInput);
+  chAdvIn?.addEventListener('change', onEditorInput);
+
+  // Smart Quotes & Em-Dashes
+  document.getElementById('admSmartQuotesBtn')?.addEventListener('click', () => {
+    const s = chBodyIn.selectionStart ?? 0;
+    const e = chBodyIn.selectionEnd ?? 0;
+    if (e > s) {
+      const sel = chBodyIn.value.slice(s, e);
+      chBodyIn.value = chBodyIn.value.slice(0, s) + toSmartTypography(sel) + chBodyIn.value.slice(e);
+    } else {
+      chBodyIn.value = toSmartTypography(chBodyIn.value);
+    }
+    if (previewMode) chPreview.innerHTML = editableTextToHtml(chBodyIn.value);
+    onEditorInput();
+    toast('Applied literary quotes & em-dashes');
+  });
+
+  // Import .txt / .md file into editor
+  const importFile = document.getElementById('admImportFile');
+  document.getElementById('admImportBtn')?.addEventListener('click', () => importFile?.click());
+  importFile?.addEventListener('change', async () => {
+    const file = importFile.files?.[0];
+    importFile.value = '';
+    if (!file) return;
+    let text = (await file.text()).replace(/^\uFEFF/, '').replace(/\r\n/g, '\n');
+    const firstHeading = text.match(/^#\s+(.+)\n+/);
+    if (firstHeading) {
+      if (!chTitleIn.value.trim()) chTitleIn.value = firstHeading[1].trim();
+      text = text.slice(firstHeading[0].length);
+    }
+    chBodyIn.value = text.trim();
+    if (previewMode) chPreview.innerHTML = editableTextToHtml(chBodyIn.value);
+    onEditorInput();
+    toast(`Imported ${file.name}`);
+  });
 
   // Formatting buttons
   document.querySelectorAll('.adm-toolbar [data-fmt]').forEach(btn => {
@@ -491,6 +588,8 @@ export async function renderAdmin() {
         const d = await res.json().catch(() => ({}));
         throw new Error(d?.message || 'Could not save chapter — run the chapters SQL migration first.');
       }
+      clearDraft(bookKey, chSel.value);
+      clearDraft(bookKey, String(chNum));
       invalidateBookCache(bookKey);
       await loadBookForStudio(bookKey);
       chSel.value = String(chNum);
@@ -524,6 +623,8 @@ export async function renderAdmin() {
         })
       });
       if (!res.ok) throw new Error('Could not delete chapter.');
+      clearDraft(bookKey, chSel.value);
+      clearDraft(bookKey, String(chNum));
       invalidateBookCache(bookKey);
       await loadBookForStudio(bookKey);
       toast(`Chapter ${chNum} deleted`);
@@ -677,7 +778,11 @@ export async function renderAdmin() {
     .catch(() => {});
 
   document.getElementById('admCopyCsv')?.addEventListener('click', () => {
-    const csv = ['email,source,created_at', ...subRows.map(s => `${s.email},${s.source || ''},${s.created_at || ''}`)].join('\n');
+    const csvCell = v => {
+      const s = String(v ?? '');
+      return /[",\r\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+    };
+    const csv = ['email,source,created_at', ...subRows.map(s => [csvCell(s.email), csvCell(s.source || ''), csvCell(s.created_at || '')].join(','))].join('\n');
     navigator.clipboard?.writeText(csv).then(() => toast('Subscriber CSV copied'));
   });
 
@@ -685,6 +790,7 @@ export async function renderAdmin() {
   document.getElementById('admGazForm')?.addEventListener('submit', e => {
     e.preventDefault();
     const book = document.getElementById('admGazBook').value;
+    const quoteText = document.getElementById('admGazQuote')?.value.trim() || '';
     const obj = {
       id: `issue-${Date.now()}-${book}`,
       number: document.getElementById('admGazNum').value.trim(),
@@ -696,8 +802,8 @@ export async function renderAdmin() {
       headline: document.getElementById('admGazHead').value.trim(),
       subhead: 'Fresh dispatch from the Author Command Center.',
       byline: 'By Sarvagya Sitara',
-      lead: [document.getElementById('admGazBody').value.trim()],
-      pullQuote: '""',
+      lead: document.getElementById('admGazBody').value.split(/\n\s*\n/).map(p => p.trim()).filter(Boolean),
+      pullQuote: quoteText,
       loreRefs: [],
       briefs: []
     };
