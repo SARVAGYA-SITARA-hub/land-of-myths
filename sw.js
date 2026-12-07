@@ -1,10 +1,10 @@
 // Land of Myths — Lightweight PWA Service Worker Foundation (Offline & Fast Cache).
-const CACHE_NAME = 'lom-shell-v3';
+const CACHE_NAME = 'lom-shell-v4';
 const SHELL_ASSETS = [
   './',
   './index.html',
-  './styles/tokens.css?v=3',
-  './styles/app.css?v=3',
+  './styles/tokens.css?v=4',
+  './styles/app.css?v=4',
   './assets/sigil/sigil-icon.png',
   './site.webmanifest'
 ];

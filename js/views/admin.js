@@ -6,6 +6,11 @@ import { getLibrary, getBookChapters, invalidateBookCache } from '../state.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
 import { getAuthContext, openAuthModal, censorObsceneText } from '../community.js';
 
+function isSafeImgSrc(src) {
+  const s = String(src || '').trim();
+  return /^https?:\/\//i.test(s) || /^assets\//i.test(s);
+}
+
 function htmlToEditableText(html) {
   if (!html) return '';
   const div = document.createElement('div');
@@ -20,6 +25,15 @@ function htmlToEditableText(html) {
     if (node.nodeType !== 1) return;
     const tag = node.tagName.toLowerCase();
     if (tag === 'hr') { parts.push('***'); return; }
+    if (tag === 'figure' || tag === 'img') {
+      const img = tag === 'img' ? node : node.querySelector('img');
+      const src = img?.getAttribute('src') || '';
+      if (src) {
+        const cap = node.querySelector?.('figcaption')?.textContent?.trim() || img.getAttribute('alt') || '';
+        parts.push(`![${cap}](${src})`);
+        return;
+      }
+    }
     let inner = node.innerHTML
       .replace(/<strong>([\s\S]*?)<\/strong>/gi, '**$1**')
       .replace(/<b>([\s\S]*?)<\/b>/gi, '**$1**')
@@ -44,6 +58,12 @@ function editableTextToHtml(raw) {
     .replace(/\*([^*]+)\*/g, '<em>$1</em>');
   return blocks.map(b => {
     if (b === '***' || b === '---') return '<hr>';
+    const imgMatch = b.match(/^!\[([^\]]*)\]\(([^)\s]+)\)$/);
+    if (imgMatch && isSafeImgSrc(imgMatch[2])) {
+      const cap = imgMatch[1].trim();
+      const src = esc(imgMatch[2].trim());
+      return `<figure class="prose-illus"><img src="${src}" alt="${esc(cap || 'Chapter illustration')}" loading="lazy">${cap ? `<figcaption>${esc(cap)}</figcaption>` : ''}</figure>`;
+    }
     if (b.startsWith('## ')) return `<h2>${inlineFmt(b.slice(3))}</h2>`;
     if (b.startsWith('> ')) return `<blockquote><p>${inlineFmt(b.slice(2))}</p></blockquote>`;
     return `<p>${inlineFmt(b).replace(/\n/g, '<br>')}</p>`;
@@ -144,17 +164,45 @@ export async function renderAdmin() {
           <button type="button" class="btn-sm ghost" data-fmt="quote" title="Blockquote">❝ Quote</button>
           <button type="button" class="btn-sm ghost" data-fmt="heading" title="Section heading">H2</button>
           <button type="button" class="btn-sm ghost" data-fmt="break" title="Scene break">*** Break</button>
+          <input type="file" id="admInlineImgFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+          <button type="button" class="btn-sm ghost" id="admInlineImgBtn" title="Upload &amp; insert inline illustration at cursor">🖼+ Inline Art</button>
           <button type="button" class="btn-sm ghost" id="admPreviewBtn" style="margin-left:auto">👁 Preview</button>
         </div>
 
-        <textarea id="admChBody" class="adm-editor" rows="12" placeholder="Write your chapter here… Separate paragraphs with a blank line. Use **bold**, *italic*, > quote, ## heading, or *** for scene breaks."></textarea>
+        <textarea id="admChBody" class="adm-editor" rows="12" placeholder="Write your chapter here… Separate paragraphs with a blank line. Use **bold**, *italic*, > quote, ## heading, *** for scene breaks, or ![caption](url) for inline art."></textarea>
         <div id="admChPreview" class="prose adm-preview" hidden></div>
 
         <div class="adm-studio-actions">
           <button type="button" class="btn primary" id="admSaveCh">Save / Publish Chapter</button>
+          <button type="button" class="btn ghost" id="admExportJson" title="Download clean JSON for data/books/">⬇ Export Book JSON</button>
           <button type="button" class="btn ghost" id="admDelCh" hidden style="color:#f0a1b1">Delete Chapter</button>
           <a class="btn ghost" id="admOpenReader" href="#/book/chronicles" style="margin-left:auto">Open in Reader →</a>
         </div>
+      </section>
+
+      <!-- Art Atelier Studio -->
+      <section class="panel" style="padding:22px;margin-bottom:18px">
+        <div class="sec-head" style="margin-bottom:14px">
+          <h2 style="font-size:1.3rem">Art Atelier Studio (Upload Gallery Illustrations)</h2>
+          <span class="count" id="admPlateCount">Loading…</span>
+        </div>
+        <div class="adm-studio-top" style="grid-template-columns:1fr 1.6fr auto">
+          <label class="auth-field">
+            <span>World / Novel</span>
+            <select id="admPlateBook">
+              ${books.map(b => `<option value="${esc(b.key)}">${esc(b.short || b.title)}</option>`).join('')}
+            </select>
+          </label>
+          <label class="auth-field">
+            <span>Plate Caption</span>
+            <input type="text" id="admPlateCaption" maxlength="200" placeholder="e.g. Arin Valen in the Archive…">
+          </label>
+          <div style="display:flex;align-items:flex-end">
+            <input type="file" id="admPlateFile" accept="image/png,image/jpeg,image/webp,image/gif" hidden>
+            <button type="button" class="btn primary" id="admPlateUploadBtn">🖼 Upload to Atelier</button>
+          </div>
+        </div>
+        <div id="admPlateList" class="adm-list" style="margin-top:14px;max-height:260px;overflow-y:auto"></div>
       </section>
 
       <div class="admin-grid">
@@ -323,6 +371,56 @@ export async function renderAdmin() {
     e.currentTarget.textContent = previewMode ? '✎ Edit' : '👁 Preview';
   });
 
+  async function uploadImageToBucket(file, path) {
+    if (file.size > 5 * 1024 * 1024) throw new Error('Illustration must be 5 MB or smaller');
+    const up = await fetch(`${ctx.url}/storage/v1/object/illustrations/${path}`, {
+      method: 'POST',
+      headers: {
+        apikey: ctx.key,
+        Authorization: `Bearer ${ctx.session.access_token}`,
+        'x-upsert': 'true',
+        'Content-Type': file.type || 'image/jpeg'
+      },
+      body: file
+    });
+    if (!up.ok) {
+      const d = await up.json().catch(() => ({}));
+      throw new Error(d?.message || 'Upload failed — ensure illustrations bucket exists.');
+    }
+    return `${ctx.url}/storage/v1/object/public/illustrations/${path}`;
+  }
+
+  // Inline Chapter Illustration upload
+  const inlineImgBtn = document.getElementById('admInlineImgBtn');
+  const inlineImgFile = document.getElementById('admInlineImgFile');
+  inlineImgBtn?.addEventListener('click', () => inlineImgFile?.click());
+  inlineImgFile?.addEventListener('change', async () => {
+    const file = inlineImgFile.files?.[0];
+    inlineImgFile.value = '';
+    if (!file) return;
+    inlineImgBtn.disabled = true;
+    inlineImgBtn.textContent = 'Uploading…';
+    try {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const path = `${encodeURIComponent(bookSel.value)}/inline-${Date.now()}.${ext}`;
+      const pubUrl = await uploadImageToBucket(file, path);
+      const caption = (prompt('Optional caption for this inline illustration:', '') ?? '').trim();
+      const s = chBodyIn.selectionStart ?? chBodyIn.value.length;
+      const e = chBodyIn.selectionEnd ?? chBodyIn.value.length;
+      const ins = `\n\n![${caption}](${pubUrl})\n\n`;
+      chBodyIn.value = chBodyIn.value.slice(0, s) + ins + chBodyIn.value.slice(e);
+      chBodyIn.focus();
+      if (previewMode) chPreview.innerHTML = editableTextToHtml(chBodyIn.value);
+      updateEditorStats();
+      toast('Inline illustration inserted');
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      inlineImgBtn.disabled = false;
+      inlineImgBtn.textContent = '🖼+ Inline Art';
+    }
+  });
+
   // Chapter Illustration upload
   illusPick.addEventListener('click', () => illusFile.click());
   illusClear.addEventListener('click', () => setIllus(''));
@@ -330,27 +428,12 @@ export async function renderAdmin() {
     const file = illusFile.files?.[0];
     illusFile.value = '';
     if (!file) return;
-    if (file.size > 5 * 1024 * 1024) { toast('Illustration must be 5 MB or smaller'); return; }
     illusPick.disabled = true;
     illusPick.textContent = 'Uploading…';
     try {
       const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
       const path = `${encodeURIComponent(bookSel.value)}/ch-${Number(chNumIn.value || 1)}-${Date.now()}.${ext}`;
-      const up = await fetch(`${ctx.url}/storage/v1/object/illustrations/${path}`, {
-        method: 'POST',
-        headers: {
-          apikey: ctx.key,
-          Authorization: `Bearer ${ctx.session.access_token}`,
-          'x-upsert': 'true',
-          'Content-Type': file.type || 'image/jpeg'
-        },
-        body: file
-      });
-      if (!up.ok) {
-        const d = await up.json().catch(() => ({}));
-        throw new Error(d?.message || 'Upload failed — ensure illustrations bucket exists.');
-      }
-      const pubUrl = `${ctx.url}/storage/v1/object/public/illustrations/${path}`;
+      const pubUrl = await uploadImageToBucket(file, path);
       setIllus(pubUrl);
       toast('Illustration uploaded');
     } catch (err) {
@@ -359,6 +442,19 @@ export async function renderAdmin() {
       illusPick.disabled = false;
       illusPick.textContent = '🖼 Upload Chapter Illustration';
     }
+  });
+
+  // Export clean Book JSON (for snapshotting live chapters into data/books/)
+  document.getElementById('admExportJson')?.addEventListener('click', () => {
+    const bookKey = bookSel.value;
+    const payload = { key: bookKey, chapters: currentChapters };
+    const blob = new Blob([JSON.stringify(payload)], { type: 'application/json' });
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = `${bookKey}.json`;
+    a.click();
+    setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+    toast(`Exported ${bookKey}.json (${currentChapters.length} chapters)`);
   });
 
   // Save / Publish Chapter
@@ -437,6 +533,94 @@ export async function renderAdmin() {
   });
 
   loadBookForStudio(bookSel.value);
+
+  // ---------- Art Atelier Studio Logic ----------
+  const plateBook = document.getElementById('admPlateBook');
+  const plateCap = document.getElementById('admPlateCaption');
+  const plateFile = document.getElementById('admPlateFile');
+  const plateBtn = document.getElementById('admPlateUploadBtn');
+  const plateList = document.getElementById('admPlateList');
+  const plateCount = document.getElementById('admPlateCount');
+
+  async function loadLivePlates() {
+    try {
+      const r = await fetch(`${ctx.url}/rest/v1/gallery_plates?select=id,book_key,src,caption,created_at&order=created_at.desc`, { headers });
+      const rows = r.ok ? await r.json() : [];
+      if (plateCount) plateCount.textContent = `${rows.length} live plate${rows.length === 1 ? '' : 's'}`;
+      if (!plateList) return;
+      if (!rows.length) {
+        plateList.innerHTML = '<div class="muted">No live-uploaded Art Atelier plates yet.</div>';
+        return;
+      }
+      plateList.innerHTML = rows.map(p => `
+        <div class="adm-item" data-plate-id="${esc(p.id)}">
+          <img class="adm-plate-thumb" src="${esc(p.src)}" alt="${esc(p.caption)}" loading="lazy">
+          <div style="min-width:0;flex:1">
+            <div style="font-size:.76rem;color:var(--accent-2)"><strong>${esc(p.book_key)}</strong></div>
+            <div style="font-size:.84rem;color:var(--ink-2);word-break:break-word">${esc(p.caption)}</div>
+          </div>
+          <button type="button" class="btn-sm ghost" data-plate-del="${esc(p.id)}">Delete</button>
+        </div>
+      `).join('');
+    } catch {
+      if (plateCount) plateCount.textContent = 'Unavailable';
+    }
+  }
+
+  plateBtn?.addEventListener('click', () => {
+    if (!plateCap?.value.trim()) {
+      toast('Enter a caption before uploading a plate.');
+      plateCap?.focus();
+      return;
+    }
+    plateFile?.click();
+  });
+
+  plateFile?.addEventListener('change', async () => {
+    const file = plateFile.files?.[0];
+    plateFile.value = '';
+    if (!file) return;
+    const caption = plateCap.value.trim();
+    const bookKey = plateBook.value;
+    plateBtn.disabled = true;
+    plateBtn.textContent = 'Uploading…';
+    try {
+      const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+      const path = `atelier/${encodeURIComponent(bookKey)}/${Date.now()}.${ext}`;
+      const pubUrl = await uploadImageToBucket(file, path);
+      const res = await fetch(`${ctx.url}/rest/v1/gallery_plates`, {
+        method: 'POST',
+        headers: { ...headers, Prefer: 'return=representation' },
+        body: JSON.stringify({ book_key: bookKey, src: pubUrl, caption, alt: caption })
+      });
+      if (!res.ok) throw new Error('Could not save plate metadata.');
+      plateCap.value = '';
+      invalidateBookCache();
+      await loadLivePlates();
+      toast('Illustration added to Art Atelier!');
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      plateBtn.disabled = false;
+      plateBtn.textContent = '🖼 Upload to Atelier';
+    }
+  });
+
+  plateList?.addEventListener('click', async e => {
+    const btn = e.target.closest('[data-plate-del]');
+    if (!btn || !confirm('Remove this illustration from Art Atelier?')) return;
+    const id = btn.getAttribute('data-plate-del');
+    const res = await fetch(`${ctx.url}/rest/v1/gallery_plates?id=eq.${encodeURIComponent(id)}`, { method: 'DELETE', headers });
+    if (res.ok) {
+      btn.closest('[data-plate-id]')?.remove();
+      invalidateBookCache();
+      toast('Plate removed');
+    } else {
+      toast('Could not remove plate');
+    }
+  });
+
+  loadLivePlates();
 
   // ---------- Comments Queue ----------
   fetch(`${ctx.url}/rest/v1/comments?select=id,page_id,author_name,body,created_at&order=created_at.desc&limit=40`, { headers })

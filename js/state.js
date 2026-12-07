@@ -61,25 +61,61 @@ function mergeChaptersList(baseChapters, liveRows) {
   return [...map.values()].sort((a, b) => a.n - b.n);
 }
 
+async function fetchLivePlates() {
+  const cfg = window.SITE_AUTH || {};
+  const url = (cfg.url || '').replace(/\/+$/, '');
+  const key = cfg.anonKey || '';
+  if (!url || !key || url.includes('YOUR_PROJECT_ID')) return [];
+  try {
+    const r = await fetch(`${url}/rest/v1/gallery_plates?select=id,book_key,src,caption,alt,created_at&order=created_at.desc`, {
+      headers: { apikey: key, Authorization: `Bearer ${key}` }
+    });
+    if (!r.ok) return [];
+    const rows = await r.json();
+    return Array.isArray(rows) ? rows : [];
+  } catch {
+    return [];
+  }
+}
+
 export function invalidateBookCache(bookKey = '') {
   cache.library = null;
+  cache.search = null;
   if (bookKey) delete cache.books[bookKey];
   else cache.books = {};
 }
 
 export async function getLibrary() {
   if (!cache.library) {
-    const [lib, liveAll] = await Promise.all([
+    const [lib, liveAll, livePlates] = await Promise.all([
       fetchJson('data/library.json'),
-      fetchLiveChapters('')
+      fetchLiveChapters(''),
+      fetchLivePlates()
     ]);
-    if (liveAll.length && Array.isArray(lib.books)) {
+    if (Array.isArray(lib.books)) {
       for (const b of lib.books) {
         const rows = liveAll.filter(r => r.book_key === b.key);
         if (rows.length) {
           b.chapters = mergeChaptersList(b.chapters, rows);
           b.chaptersCount = b.chapters.length;
           b.words = b.chapters.reduce((s, c) => s + (c.words || 0), 0);
+        }
+        const plateRows = livePlates.filter(p => p.book_key === b.key);
+        if (plateRows.length) {
+          const existing = Array.isArray(b.plates) ? b.plates : [];
+          const seen = new Set(existing.map(p => p.src));
+          const merged = plateRows
+            .filter(p => !seen.has(p.src))
+            .map(p => ({
+              id: p.id,
+              src: p.src,
+              caption: p.caption,
+              alt: p.alt || p.caption,
+              book: b.key,
+              bookTitle: b.short || b.title,
+              isLive: true
+            }));
+          b.plates = [...merged, ...existing];
         }
       }
     }
@@ -89,7 +125,38 @@ export async function getLibrary() {
 }
 
 export async function getSearchIndex() {
-  if (!cache.search) cache.search = await fetchJson('data/search.json');
+  if (!cache.search) {
+    const [base, lib] = await Promise.all([
+      fetchJson('data/search.json'),
+      getLibrary().catch(() => null)
+    ]);
+    if (!lib || !Array.isArray(lib.books)) {
+      cache.search = base;
+    } else {
+      const byRoute = new Map(base.map(item => [item.r, item]));
+      const validChapterRoutes = new Set();
+      for (const b of lib.books) {
+        const label = `${b.short || b.title} · chapter`;
+        for (const c of (b.chapters || [])) {
+          const r = `#/read/${b.key}/${c.n}`;
+          validChapterRoutes.add(r);
+          const prev = byRoute.get(r);
+          const title = `${c.n}. ${c.title}`;
+          if (!prev) {
+            byRoute.set(r, { k: label, t: title, r, s: `${b.short || b.title} Chapter ${c.n}: ${c.title}` });
+          } else if (prev.t !== title) {
+            byRoute.set(r, { ...prev, t: title });
+          }
+        }
+      }
+      cache.search = [...byRoute.values()].filter(item => {
+        if (item.k && item.k.includes('chapter') && item.r?.startsWith('#/read/')) {
+          return validChapterRoutes.has(item.r);
+        }
+        return true;
+      });
+    }
+  }
   return cache.search;
 }
 
