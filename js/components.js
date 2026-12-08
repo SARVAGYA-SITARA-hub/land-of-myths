@@ -36,6 +36,7 @@ const QUICK_ACTIONS = [
   { t: 'Start Here — Door Matcher', k: 'Action · Guide', r: '#/start', s: 'Interactive guide to pick your first novel' },
   { t: 'World Atlas (Interactive Map)', k: 'Action · Atlas', r: '#/atlas', s: 'Pan and zoom Eldoris & Continent terrain maps' },
   { t: 'Art Atelier', k: 'Action · Gallery', r: '#/gallery', s: 'Inspect character plates and ancient murals' },
+  { t: 'Comics — Visual Editions', k: 'Action · Comics', r: '#/comics', s: 'Read comic panels and webtoon strips instead of prose' },
   { t: 'Chronicles Lore Codex', k: 'Action · Codex', r: '#/lore/chronicles', s: 'Explore Arin Valen, Eldoris, Karmic Coins & EDIT' },
   { t: 'Against the Heavens Codex', k: 'Action · Codex', r: '#/lore/atth', s: 'Ajax Wilhelmshire, Zhen Shuri & Dual Nurture' },
   { t: 'Killer Petals Codex', k: 'Action · Codex', r: '#/lore/killerpetals', s: 'Santino, Asherforth & the Rose' },

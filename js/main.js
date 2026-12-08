@@ -15,6 +15,7 @@ import { renderFranchise } from './views/franchise.js';
 import { renderAdmin } from './views/admin.js';
 import { renderProfile } from './views/profile.js';
 import { renderGallery } from './views/gallery.js';
+import { renderComics, renderComicReader } from './views/comics.js';
 import { renderGazette } from './views/gazette.js';
 import { renderStart, renderAbout, renderRights } from './views/pages.js';
 
@@ -165,6 +166,8 @@ addRoute(/^\/cosmos(?:\/([a-z0-9]+))?$/, ([world]) => renderCosmos(world || ''))
 addRoute(/^\/franchise\/([a-z0-9]+)$/, () => renderFranchise());
 addRoute(/^\/admin$/, () => renderAdmin());
 addRoute(/^\/gallery(?:\/([a-z0-9]+))?$/, ([book]) => renderGallery(book || 'all'));
+addRoute(/^\/comics\/([a-z0-9]+)\/(\d+)\/?$/, ([book, ep]) => renderComicReader(book, ep));
+addRoute(/^\/comics(?:\/([a-z0-9]+))?\/?$/, ([book]) => renderComics(book || 'all'));
 addRoute(/^\/feed(?:\/([a-z0-9-]+))?$/, ([id]) => renderGazette(id || ''));
 addRoute(/^\/start$/, () => renderStart());
 addRoute(/^\/about$/, () => renderAbout());

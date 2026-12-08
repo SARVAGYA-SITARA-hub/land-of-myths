@@ -2,7 +2,7 @@
 // Moderation Queue, Newsletter Subscribers & Gazette JSON Builder.
 
 import { esc, toast } from '../components.js';
-import { getLibrary, getBookChapters, invalidateBookCache } from '../state.js';
+import { getLibrary, getBookChapters, getComicEpisodes, invalidateBookCache } from '../state.js';
 import { setWorldTheme, setBreadcrumbs, highlightRail } from '../router.js';
 import { getAuthContext, openAuthModal, censorObsceneText } from '../community.js';
 
@@ -226,6 +226,54 @@ export async function renderAdmin() {
           </div>
         </div>
         <div id="admPlateList" class="adm-list" style="margin-top:14px;max-height:260px;overflow-y:auto"></div>
+      </section>
+
+      <!-- Comic Studio -->
+      <section class="panel" style="padding:22px;margin-bottom:18px">
+        <div class="sec-head" style="margin-bottom:14px">
+          <h2 style="font-size:1.3rem">Comic Studio (Post &amp; Manage Visual Episodes)</h2>
+          <span class="count" id="admComicCount">Loading…</span>
+        </div>
+        <div class="adm-studio-top">
+          <label class="auth-field">
+            <span>World / Series</span>
+            <select id="admComicBook">
+              ${books.map(b => `<option value="${esc(b.key)}">${esc(b.short || b.title)}</option>`).join('')}
+              <option value="standalone">Standalone Comic</option>
+            </select>
+          </label>
+          <label class="auth-field">
+            <span>Episode</span>
+            <select id="admComicSel"><option value="__new__">+ New Episode</option></select>
+          </label>
+          <label class="auth-field">
+            <span>Episode #</span>
+            <input type="number" id="admComicNum" min="0" step="1" value="1">
+          </label>
+        </div>
+        <div style="display:grid;grid-template-columns:1fr 1.2fr;gap:10px;margin-top:10px">
+          <label class="auth-field">
+            <span>Episode Title</span>
+            <input type="text" id="admComicTitle" maxlength="200" placeholder="Enter comic episode title…">
+          </label>
+          <label class="auth-field">
+            <span>Short Summary (optional)</span>
+            <input type="text" id="admComicSummary" maxlength="260" placeholder="Brief hook for Readers who prefer comics…">
+          </label>
+        </div>
+        <div class="adm-illus-box" style="margin-top:12px">
+          <div class="adm-illus-controls">
+            <input type="file" id="admComicFiles" accept="image/png,image/jpeg,image/webp,image/gif" multiple hidden>
+            <button type="button" class="btn-sm ghost" id="admComicPick">◫ Add Comic Pages / Panels (Multi-select)</button>
+            <span class="muted" style="font-size:.76rem" id="admComicPageStatus">Upload 1 or more panels in reading order (max 5 MB each)</span>
+          </div>
+          <div id="admComicPages" class="adm-comic-pages"></div>
+        </div>
+        <div class="adm-studio-actions">
+          <button type="button" class="btn primary" id="admSaveComic">Publish Comic Episode</button>
+          <button type="button" class="btn ghost" id="admDelComic" hidden style="color:#f0a1b1">Delete Episode</button>
+          <a class="btn ghost" id="admOpenComics" href="#/comics" style="margin-left:auto">Open Comics Hub →</a>
+        </div>
       </section>
 
       <div class="admin-grid">
@@ -722,6 +770,195 @@ export async function renderAdmin() {
   });
 
   loadLivePlates();
+
+  // ---------- Comic Studio Logic ----------
+  const comicBook = document.getElementById('admComicBook');
+  const comicSel = document.getElementById('admComicSel');
+  const comicNum = document.getElementById('admComicNum');
+  const comicTitle = document.getElementById('admComicTitle');
+  const comicSum = document.getElementById('admComicSummary');
+  const comicFiles = document.getElementById('admComicFiles');
+  const comicPick = document.getElementById('admComicPick');
+  const comicPagesEl = document.getElementById('admComicPages');
+  const comicCount = document.getElementById('admComicCount');
+  const delComicBtn = document.getElementById('admDelComic');
+  const openComicsA = document.getElementById('admOpenComics');
+
+  let allComicEps = [];
+  let comicPages = [];
+
+  function renderComicPagesList() {
+    if (!comicPagesEl) return;
+    if (!comicPages.length) {
+      comicPagesEl.innerHTML = '';
+      return;
+    }
+    comicPagesEl.innerHTML = comicPages.map((p, i) => `
+      <div class="adm-comic-pg" data-cpg-idx="${i}">
+        <img class="adm-plate-thumb" src="${esc(p.url)}" alt="Page ${i + 1}">
+        <span style="font-size:.76rem;color:var(--dim);min-width:44px">Pg. ${i + 1}</span>
+        <input type="text" data-cpg-cap="${i}" value="${esc(p.caption || '')}" placeholder="Optional panel caption…">
+        <button type="button" class="btn-sm ghost" data-cpg-up="${i}" ${i === 0 ? 'disabled' : ''} title="Move up">↑</button>
+        <button type="button" class="btn-sm ghost" data-cpg-dn="${i}" ${i === comicPages.length - 1 ? 'disabled' : ''} title="Move down">↓</button>
+        <button type="button" class="btn-sm ghost" data-cpg-rm="${i}" style="color:#f0a1b1" title="Remove page">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function loadComicEpisodeIntoEditor(val) {
+    const bk = comicBook.value;
+    const eps = allComicEps.filter(e => e.book_key === bk);
+    if (val === '__new__') {
+      const nextNum = eps.length ? Math.max(...eps.map(e => Number(e.episode_num))) + 1 : 1;
+      comicNum.value = String(nextNum);
+      comicTitle.value = '';
+      comicSum.value = '';
+      comicPages = [];
+      delComicBtn.hidden = true;
+      openComicsA.href = `#/comics/${bk}`;
+    } else {
+      const ep = eps.find(e => Number(e.episode_num) === Number(val));
+      if (ep) {
+        comicNum.value = String(ep.episode_num);
+        comicTitle.value = ep.title || '';
+        comicSum.value = ep.summary || '';
+        comicPages = Array.isArray(ep.pages) ? ep.pages.map(p => ({ ...p })) : [];
+        delComicBtn.hidden = false;
+        openComicsA.href = `#/comics/${bk}/${ep.episode_num}`;
+      }
+    }
+    renderComicPagesList();
+  }
+
+  async function refreshComicStudio() {
+    invalidateBookCache();
+    allComicEps = await getComicEpisodes().catch(() => []);
+    if (comicCount) comicCount.textContent = `${allComicEps.length} episode${allComicEps.length === 1 ? '' : 's'} total`;
+    const eps = allComicEps.filter(e => e.book_key === comicBook.value);
+    comicSel.innerHTML = `<option value="__new__">+ New Episode</option>` +
+      eps.map(e => `<option value="${e.episode_num}">Ep. ${e.episode_num}: ${esc(e.title)}</option>`).join('');
+    loadComicEpisodeIntoEditor('__new__');
+  }
+
+  comicBook?.addEventListener('change', () => {
+    const eps = allComicEps.filter(e => e.book_key === comicBook.value);
+    comicSel.innerHTML = `<option value="__new__">+ New Episode</option>` +
+      eps.map(e => `<option value="${e.episode_num}">Ep. ${e.episode_num}: ${esc(e.title)}</option>`).join('');
+    loadComicEpisodeIntoEditor('__new__');
+  });
+  comicSel?.addEventListener('change', () => loadComicEpisodeIntoEditor(comicSel.value));
+
+  comicPick?.addEventListener('click', () => comicFiles?.click());
+  comicFiles?.addEventListener('change', async () => {
+    const files = [...(comicFiles.files || [])];
+    comicFiles.value = '';
+    if (!files.length) return;
+    comicPick.disabled = true;
+    comicPick.textContent = `Uploading 0/${files.length}…`;
+    try {
+      for (let i = 0; i < files.length; i++) {
+        comicPick.textContent = `Uploading ${i + 1}/${files.length}…`;
+        const file = files[i];
+        const ext = (file.name.split('.').pop() || 'jpg').toLowerCase().replace(/[^a-z0-9]/g, '');
+        const path = `comics/${encodeURIComponent(comicBook.value)}/ep-${Number(comicNum.value || 1)}-${Date.now()}-${i}.${ext}`;
+        const pubUrl = await uploadImageToBucket(file, path);
+        comicPages.push({ url: pubUrl, caption: '' });
+      }
+      renderComicPagesList();
+      toast(`Uploaded ${files.length} comic page${files.length === 1 ? '' : 's'}`);
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      comicPick.disabled = false;
+      comicPick.textContent = '◫ Add Comic Pages / Panels (Multi-select)';
+    }
+  });
+
+  comicPagesEl?.addEventListener('input', e => {
+    const inp = e.target.closest('[data-cpg-cap]');
+    if (!inp) return;
+    const i = Number(inp.getAttribute('data-cpg-cap'));
+    if (comicPages[i]) comicPages[i].caption = inp.value;
+  });
+
+  comicPagesEl?.addEventListener('click', e => {
+    const up = e.target.closest('[data-cpg-up]');
+    const dn = e.target.closest('[data-cpg-dn]');
+    const rm = e.target.closest('[data-cpg-rm]');
+    if (up) {
+      const i = Number(up.getAttribute('data-cpg-up'));
+      if (i > 0) { [comicPages[i - 1], comicPages[i]] = [comicPages[i], comicPages[i - 1]]; renderComicPagesList(); }
+    } else if (dn) {
+      const i = Number(dn.getAttribute('data-cpg-dn'));
+      if (i < comicPages.length - 1) { [comicPages[i], comicPages[i + 1]] = [comicPages[i + 1], comicPages[i]]; renderComicPagesList(); }
+    } else if (rm) {
+      const i = Number(rm.getAttribute('data-cpg-rm'));
+      comicPages.splice(i, 1);
+      renderComicPagesList();
+    }
+  });
+
+  document.getElementById('admSaveComic')?.addEventListener('click', async e => {
+    const btn = e.currentTarget;
+    const bk = comicBook.value;
+    const epNum = Number(comicNum.value);
+    const title = comicTitle.value.trim();
+    if (!title || Number.isNaN(epNum) || epNum < 0) {
+      toast('Enter a valid episode number and title.');
+      return;
+    }
+    if (!comicPages.length) {
+      toast('Upload at least 1 comic page/panel.');
+      return;
+    }
+    btn.disabled = true;
+    btn.textContent = 'Publishing…';
+    try {
+      const res = await fetch(`${ctx.url}/rest/v1/comic_episodes?on_conflict=book_key,episode_num`, {
+        method: 'POST',
+        headers: { ...headers, Prefer: 'resolution=merge-duplicates,return=representation' },
+        body: JSON.stringify({
+          book_key: bk,
+          episode_num: epNum,
+          title,
+          summary: comicSum.value.trim(),
+          pages: comicPages,
+          updated_at: new Date().toISOString()
+        })
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({}));
+        throw new Error(d?.message || 'Could not publish comic episode.');
+      }
+      await refreshComicStudio();
+      comicSel.value = String(epNum);
+      loadComicEpisodeIntoEditor(String(epNum));
+      toast(`Comic Episode ${epNum} published!`);
+    } catch (err) {
+      toast(err.message);
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'Publish Comic Episode';
+    }
+  });
+
+  delComicBtn?.addEventListener('click', async () => {
+    const bk = comicBook.value;
+    const epNum = Number(comicNum.value);
+    if (!confirm(`Delete Comic Episode ${epNum} from ${bk}?`)) return;
+    const res = await fetch(`${ctx.url}/rest/v1/comic_episodes?book_key=eq.${encodeURIComponent(bk)}&episode_num=eq.${epNum}`, {
+      method: 'DELETE',
+      headers
+    });
+    if (res.ok) {
+      await refreshComicStudio();
+      toast(`Comic Episode ${epNum} deleted`);
+    } else {
+      toast('Could not delete comic episode');
+    }
+  });
+
+  refreshComicStudio();
 
   // ---------- Comments Queue ----------
   fetch(`${ctx.url}/rest/v1/comments?select=id,page_id,author_name,body,created_at&order=created_at.desc&limit=40`, { headers })

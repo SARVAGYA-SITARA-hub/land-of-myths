@@ -3,6 +3,7 @@
 const cache = {
   library: null,
   search: null,
+  comics: null,
   books: {},
   lore: {}
 };
@@ -81,8 +82,31 @@ async function fetchLivePlates() {
 export function invalidateBookCache(bookKey = '') {
   cache.library = null;
   cache.search = null;
+  cache.comics = null;
   if (bookKey) delete cache.books[bookKey];
   else cache.books = {};
+}
+
+export async function getComicEpisodes(bookKey = '') {
+  if (!cache.comics) {
+    const cfg = window.SITE_AUTH || {};
+    const url = (cfg.url || '').replace(/\/+$/, '');
+    const key = cfg.anonKey || '';
+    if (!url || !key || url.includes('YOUR_PROJECT_ID')) {
+      cache.comics = [];
+    } else {
+      try {
+        const r = await fetch(`${url}/rest/v1/comic_episodes?select=id,book_key,episode_num,title,summary,pages,created_at,updated_at&order=episode_num.asc`, {
+          headers: { apikey: key, Authorization: `Bearer ${key}` }
+        });
+        const rows = r.ok ? await r.json() : [];
+        cache.comics = Array.isArray(rows) ? rows : [];
+      } catch {
+        cache.comics = [];
+      }
+    }
+  }
+  return bookKey ? cache.comics.filter(ep => ep.book_key === bookKey) : cache.comics;
 }
 
 export async function getLibrary() {
